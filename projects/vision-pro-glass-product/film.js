@@ -8,13 +8,218 @@ const H = 1920;
 let renderer, scene, camera;
 let keyLight, rimLight, topLight, sweepLight, accentLight;
 let productGroup;
-let frontGlass, aluminumFrame, eyesightPlate;
+let frontGlass, innerShield, aluminumFrame;
 let leftLensModule, rightLensModule, dualChipBoard, rearSeal;
-let crownKnob, topCaptureButton, leftAudioPod, rightAudioPod;
+let crownKnob, topCaptureButton;
+let leftAudioStrap, rightAudioStrap, headbandGroup;
 let causticRings = [];
-let uiCanvas, uiCtx, uiTexture;
 let g2d, covCanvas;
 let CUES = [];
+
+// ─────────────────────────────────────────────────────────────
+// GEOMETRY HELPERS FOR AUTHENTIC APPLE VISION PRO CONTOUR
+// ─────────────────────────────────────────────────────────────
+
+// Evaluates point on Vision Pro ski-goggle perimeter for angle theta
+function evalVisorPoint(theta, scaleX = 1.0, scaleY = 1.0) {
+  const rx = 1.66 * scaleX;
+  const ry = 0.84 * scaleY;
+  const ct = Math.cos(theta);
+  const st = Math.sin(theta);
+
+  const x = rx * Math.sign(ct) * Math.pow(Math.abs(ct), 0.64);
+  let y = ry * Math.sign(st) * Math.pow(Math.abs(st), 0.64);
+
+  if (st > 0) {
+    y += 0.04 * scaleY * Math.exp(-Math.pow(x / (0.85 * scaleX), 2)) * st;
+  }
+  if (st < 0) {
+    const noseArch = 0.36 * scaleY * Math.exp(-Math.pow(x / (0.56 * scaleX), 2)) * Math.pow(-st, 0.85);
+    y += noseArch;
+  }
+  return [x, y];
+}
+
+// Smooth Z surface curvature (wraps horizontally around face + gentle vertical dome)
+function visorWrapZ(x, y, wrapX = 0.16, wrapY = 0.045) {
+  return -wrapX * (x * x) - wrapY * (y * y);
+}
+
+// Builds a dense, artifact-free curved 3D shell mesh (zero long cap triangles!)
+function createSmoothCurvedVisorShell({
+  scaleX = 1.0,
+  scaleY = 1.0,
+  radialSteps = 22,
+  angularSteps = 128,
+  domeHeight = 0.18,
+  wrapX = 0.16,
+  wrapY = 0.045,
+  rimThickness = 0.0
+}) {
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  // Center vertex (r = 0) placed cleanly at optical center above nose bridge
+  const centerY = 0.10 * scaleY;
+  positions.push(0, centerY, domeHeight);
+  uvs.push(0.5, 0.5);
+
+  // Concentric rings from inner to outer perimeter
+  for (let rIdx = 1; rIdx <= radialSteps; rIdx++) {
+    const r = rIdx / radialSteps; // 0 -> 1
+    const dome = domeHeight * Math.cos(r * Math.PI * 0.5);
+    const rimDrop = rIdx === radialSteps && rimThickness > 0 ? -rimThickness : 0;
+
+    for (let aIdx = 0; aIdx < angularSteps; aIdx++) {
+      const theta = (aIdx / angularSteps) * Math.PI * 2;
+      const [px, py] = evalVisorPoint(theta, scaleX * r, scaleY * r);
+      const yOffset = (1 - r) * centerY;
+      const fy = py + yOffset;
+      const fz = visorWrapZ(px, fy, wrapX, wrapY) + dome + rimDrop;
+
+      positions.push(px, fy, fz);
+      uvs.push(0.5 + (px / (3.4 * scaleX)), 0.5 + (fy / (1.8 * scaleY)));
+    }
+  }
+
+  // First fan around center vertex
+  for (let aIdx = 0; aIdx < angularSteps; aIdx++) {
+    const nextA = (aIdx + 1) % angularSteps;
+    indices.push(0, 1 + aIdx, 1 + nextA);
+  }
+
+  // Quad strips between concentric rings
+  for (let rIdx = 1; rIdx < radialSteps; rIdx++) {
+    const ringStart = 1 + (rIdx - 1) * angularSteps;
+    const nextRingStart = 1 + rIdx * angularSteps;
+
+    for (let aIdx = 0; aIdx < angularSteps; aIdx++) {
+      const nextA = (aIdx + 1) % angularSteps;
+      const a = ringStart + aIdx;
+      const b = nextRingStart + aIdx;
+      const c = nextRingStart + nextA;
+      const d = ringStart + nextA;
+      indices.push(a, b, c);
+      indices.push(a, c, d);
+    }
+  }
+
+  // Optional crisp rounded outer edge lip (so glass has visible crystal bevel edge in exploded view)
+  if (rimThickness > 0) {
+    const outerStart = 1 + (radialSteps - 1) * angularSteps;
+    const backStart = positions.length / 3;
+    for (let aIdx = 0; aIdx < angularSteps; aIdx++) {
+      const theta = (aIdx / angularSteps) * Math.PI * 2;
+      const [px, py] = evalVisorPoint(theta, scaleX * 0.99, scaleY * 0.99);
+      const fz = visorWrapZ(px, py, wrapX, wrapY) - rimThickness * 1.4;
+      positions.push(px, py, fz);
+      uvs.push(aIdx / angularSteps, 0);
+    }
+    for (let aIdx = 0; aIdx < angularSteps; aIdx++) {
+      const nextA = (aIdx + 1) % angularSteps;
+      const a = outerStart + aIdx;
+      const b = backStart + aIdx;
+      const c = backStart + nextA;
+      const d = outerStart + nextA;
+      indices.push(a, b, c);
+      indices.push(a, c, d);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createVisionProShape(scaleX = 1.0, scaleY = 1.0, segments = 128) {
+  const shape = new THREE.Shape();
+  for (let i = 0; i <= segments; i++) {
+    const theta = (i / segments) * Math.PI * 2;
+    const [x, y] = evalVisorPoint(theta, scaleX, scaleY);
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
+  }
+  shape.closePath();
+  return shape;
+}
+
+function createVisionProHolePath(scaleX = 1.0, scaleY = 1.0, segments = 128) {
+  const path = new THREE.Path();
+  for (let i = 0; i <= segments; i++) {
+    const theta = (i / segments) * Math.PI * 2;
+    const [x, y] = evalVisorPoint(theta, scaleX, scaleY);
+    if (i === 0) path.moveTo(x, y);
+    else path.lineTo(x, y);
+  }
+  path.closePath();
+  return path;
+}
+
+function bendVisorGeometry(geo, wrapX = 0.16, wrapY = 0.045) {
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    pos.setZ(i, z + visorWrapZ(x, y, wrapX, wrapY));
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  return geo;
+}
+
+// Procedural dark-field softbox studio environment for crisp curved glass reflections
+function buildStudioEnvironment(renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x040508);
+
+  // Overhead wide arched studio softbox (creates signature Apple Vision Pro top brow sheen)
+  const topSoftbox = new THREE.Mesh(
+    new THREE.PlaneGeometry(16, 4.2),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+  );
+  topSoftbox.position.set(0, 6.4, 3.8);
+  topSoftbox.rotation.x = Math.PI * 0.34;
+  envScene.add(topSoftbox);
+
+  // Secondary upper-left vertical strip softbox
+  const leftKeyStrip = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.0, 11),
+    new THREE.MeshBasicMaterial({ color: 0xe6eeff, side: THREE.DoubleSide })
+  );
+  leftKeyStrip.position.set(-6.5, 2.2, 4.5);
+  leftKeyStrip.lookAt(0, 0, 0);
+  envScene.add(leftKeyStrip);
+
+  // Right vertical crisp rim strip
+  const rightRimStrip = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.2, 10),
+    new THREE.MeshBasicMaterial({ color: 0xd4e2ff, side: THREE.DoubleSide })
+  );
+  rightRimStrip.position.set(6.8, 1.5, 3.0);
+  rightRimStrip.lookAt(0, 0, 0);
+  envScene.add(rightRimStrip);
+
+  // Subtle soft bottom fill so curved bottom glass bezel stays clearly defined
+  const lowBounce = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 3),
+    new THREE.MeshBasicMaterial({ color: 0x353e52, side: THREE.DoubleSide })
+  );
+  lowBounce.position.set(0, -5.5, 3.5);
+  lowBounce.lookAt(0, 0, 0);
+  envScene.add(lowBounce);
+
+  const envRT = pmrem.fromScene(envScene, 0.04);
+  pmrem.dispose();
+  return envRT.texture;
+}
 
 // ─────────────────────────────────────────────────────────────
 // INITIALIZATION
@@ -23,7 +228,6 @@ export async function initFilm(c3d, cov, overlayContext) {
   g2d = overlayContext;
   covCanvas = cov;
 
-  // Load subtitle cues
   try {
     const res = await fetch('cues.json');
     CUES = await res.json();
@@ -40,223 +244,234 @@ export async function initFilm(c3d, cov, overlayContext) {
   });
   renderer.setSize(W, H);
   renderer.setPixelRatio(1);
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
 
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x060709);
+  scene.environment = buildStudioEnvironment(renderer);
 
   // 2. CAMERA SETUP (9:16 vertical field of view)
-  camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 100);
-  camera.position.set(0, 0, 8.8);
-  camera.lookAt(0, -0.2, 0);
+  camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100);
+  camera.position.set(0, 0.2, 11.2);
+  camera.lookAt(0, -0.1, -0.8);
 
-  // 3. PHYSICAL STUDIO STRIP LIGHTS
-  keyLight = new THREE.DirectionalLight(0xffffff, 5.0);
-  keyLight.position.set(-4, 3, 5);
+  // 3. STUDIO LIGHTS
+  keyLight = new THREE.DirectionalLight(0xffffff, 2.6);
+  keyLight.position.set(-4.5, 4.2, 5.5);
   scene.add(keyLight);
 
-  rimLight = new THREE.DirectionalLight(0xffffff, 4.0);
-  rimLight.position.set(5, 2, -4);
+  rimLight = new THREE.DirectionalLight(0xdde8ff, 2.2);
+  rimLight.position.set(5.0, 2.5, -4.0);
   scene.add(rimLight);
 
-  topLight = new THREE.DirectionalLight(0xeef4ff, 2.0);
-  topLight.position.set(0, 7, 2);
+  topLight = new THREE.DirectionalLight(0xf5f8ff, 2.2);
+  topLight.position.set(0, 7.5, 2.5);
   scene.add(topLight);
 
-  // Orbiting sweep strip light
-  sweepLight = new THREE.DirectionalLight(0xffffff, 5.0);
-  sweepLight.position.set(0, 1, 6);
+  sweepLight = new THREE.DirectionalLight(0xffffff, 3.0);
+  sweepLight.position.set(0, 2.5, 6.0);
   scene.add(sweepLight);
 
-  // Rim accent light grazing from side
-  accentLight = new THREE.PointLight(0x62dcff, 2.8, 14);
-  accentLight.position.set(3.2, -0.8, 2.5);
+  accentLight = new THREE.PointLight(0x88b4ff, 1.2, 9);
+  accentLight.position.set(2.8, 0.6, 3.2);
   scene.add(accentLight);
 
-  // 4. DYNAMIC EYESIGHT & INTERNAL UI CANVAS TEXTURE
-  uiCanvas = document.createElement('canvas');
-  uiCanvas.width = 2048;
-  uiCanvas.height = 1024;
-  uiCtx = uiCanvas.getContext('2d');
-  uiTexture = new THREE.CanvasTexture(uiCanvas);
-  uiTexture.generateMipmaps = true;
-
-  // 5. HERO OBJECT: APPLE VISION PRO VISOR GEOMETRY (Proportioned for 9:16 Vertical Framing)
+  // 4. HERO OBJECT: AUTHENTIC APPLE VISION PRO
   productGroup = new THREE.Group();
   scene.add(productGroup);
 
-  const vw = 3.4;  // Visor width (compact for 9:16 portrait)
-  const vh = 1.8;  // Visor height
-  const vr = 0.78; // Visor corner radius (smooth organic pebble curve)
-
-  // Geometric Helper: Smooth rounded rectangle shape for consistent visor contour
-  function createRoundedShape(w, h, r) {
-    const s = new THREE.Shape();
-    const x = -w / 2, y = -h / 2;
-    s.moveTo(x + r, y);
-    s.lineTo(x + w - r, y);
-    s.quadraticCurveTo(x + w, y, x + w, y + r);
-    s.lineTo(x + w, y + h - r);
-    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    s.lineTo(x + r, y + h);
-    s.quadraticCurveTo(x, y + h, x, y + h - r);
-    s.lineTo(x, y + r);
-    s.quadraticCurveTo(x, y, x + r, y);
-    return s;
-  }
-
-  function createRoundedPath(w, h, r) {
-    const p = new THREE.Path();
-    const x = -w / 2, y = -h / 2;
-    p.moveTo(x + r, y);
-    p.lineTo(x + w - r, y);
-    p.quadraticCurveTo(x + w, y, x + w, y + r);
-    p.lineTo(x + w, y + h - r);
-    p.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    p.lineTo(x + r, y + h);
-    p.quadraticCurveTo(x, y + h, x, y + h - r);
-    p.lineTo(x, y + r);
-    p.quadraticCurveTo(x, y, x + r, y);
-    return p;
-  }
-
-  function normalizeShapeGeometryUVs(geo) {
-    geo.computeBoundingBox();
-    const bb = geo.boundingBox;
-    const bw = bb.max.x - bb.min.x;
-    const bh = bb.max.y - bb.min.y;
-    const pos = geo.attributes.position;
-    const uvs = [];
-    for (let i = 0; i < pos.count; i++) {
-      const px = pos.getX(i);
-      const py = pos.getY(i);
-      uvs.push((px - bb.min.x) / bw, (py - bb.min.y) / bh);
-    }
-    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-    geo.uvsNeedUpdate = true;
-  }
-
-  // A. Front 3D Formed Visor Glass
-  const glassShape = createRoundedShape(vw, vh, vr);
-
-  const glassExtrudeSettings = {
-    steps: 2,
-    depth: 0.10,
-    bevelEnabled: true,
-    bevelThickness: 0.05,
-    bevelSize: 0.05,
-    bevelSegments: 6
-  };
-  const glassGeo = new THREE.ExtrudeGeometry(glassShape, glassExtrudeSettings);
-  glassGeo.center();
-
-  // Ultra-Clear Precision Optical Glass (Crystal center, reflective rim bevels)
-  const clearGlassMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0xffffff),
-    transparent: true,
-    opacity: 0.14,
-    roughness: 0.02,
-    metalness: 0.0,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.02,
-    reflectivity: 0.98,
-    depthWrite: false
+  // A. Front 3D Formed Smoked Laminated Optical Glass (Smooth radial dome mesh, zero facet artifacts!)
+  const glassGeo = createSmoothCurvedVisorShell({
+    scaleX: 0.99,
+    scaleY: 0.99,
+    radialSteps: 24,
+    angularSteps: 140,
+    domeHeight: 0.20,
+    wrapX: 0.16,
+    wrapY: 0.045,
+    rimThickness: 0.04
   });
 
-  frontGlass = new THREE.Mesh(glassGeo, clearGlassMat);
-  frontGlass.position.z = 0.22;
+  const smokedGlassMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0x090b10),
+    transparent: true,
+    opacity: 0.68,
+    roughness: 0.02,
+    metalness: 0.08,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.015,
+    reflectivity: 1.0,
+    envMapIntensity: 2.3,
+    depthWrite: false
+  });
+  frontGlass = new THREE.Mesh(glassGeo, smokedGlassMat);
+  frontGlass.position.z = 0.18;
   frontGlass.renderOrder = 10;
   productGroup.add(frontGlass);
 
-  // B. Satin Aerospace Aluminum Chassis (Hollow Bezel Midframe)
-  const outerBandShape = createRoundedShape(vw + 0.08, vh + 0.08, vr + 0.04);
-  const innerBandHole = createRoundedPath(vw - 0.06, vh - 0.06, vr - 0.02);
-  outerBandShape.holes.push(innerBandHole);
+  // B. Internal Glossy Jet-Black Optical Shield (Smooth radial curved backing — hides internal PCB when closed!)
+  const shieldGeo = createSmoothCurvedVisorShell({
+    scaleX: 0.955,
+    scaleY: 0.945,
+    radialSteps: 20,
+    angularSteps: 128,
+    domeHeight: 0.10,
+    wrapX: 0.16,
+    wrapY: 0.045,
+    rimThickness: 0.0
+  });
 
-  const bandExtrudeSettings = {
+  const shieldMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0x030406),
+    roughness: 0.08,
+    metalness: 0.28,
+    clearcoat: 0.95,
+    clearcoatRoughness: 0.04,
+    envMapIntensity: 1.25
+  });
+  innerShield = new THREE.Mesh(shieldGeo, shieldMat);
+  innerShield.position.z = 0.06;
+  innerShield.renderOrder = 6;
+  productGroup.add(innerShield);
+
+  // Subtle lower optical tracking sensor ports (authentic dark glass rim sensors)
+  const camDotGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.02, 20);
+  camDotGeo.rotateX(Math.PI / 2);
+  const camDotMat = new THREE.MeshStandardMaterial({
+    color: 0x0a0d14,
+    roughness: 0.15,
+    metalness: 0.9
+  });
+  [
+    [-0.90, -0.45, -0.09],
+    [-0.46, -0.39, 0.01],
+    [0.46, -0.39, 0.01],
+    [0.90, -0.45, -0.09]
+  ].forEach(([cx, cy, czOff]) => {
+    const camDot = new THREE.Mesh(camDotGeo, camDotMat);
+    camDot.position.set(cx, cy, 0.06 + czOff);
+    innerShield.add(camDot);
+  });
+
+  // C. CNC Aerospace Aluminum Midframe (Curved Brushed Silver Alloy Bezel)
+  const outerBezelShape = createVisionProShape(1.035, 1.04, 140);
+  const innerBezelHole = createVisionProHolePath(0.955, 0.94, 140);
+  outerBezelShape.holes.push(innerBezelHole);
+
+  const bezelGeo = new THREE.ExtrudeGeometry(outerBezelShape, {
     steps: 1,
-    depth: 0.36,
+    depth: 0.34,
     bevelEnabled: true,
     bevelThickness: 0.03,
-    bevelSize: 0.03,
-    bevelSegments: 4
-  };
-  const bandGeo = new THREE.ExtrudeGeometry(outerBandShape, bandExtrudeSettings);
-  bandGeo.center();
+    bevelSize: 0.025,
+    bevelSegments: 5
+  });
+  bezelGeo.center();
+  bendVisorGeometry(bezelGeo, 0.16, 0.045);
 
   const aluminumMat = new THREE.MeshStandardMaterial({
-    color: 0x98a0ab,
-    roughness: 0.28,
-    metalness: 0.88
+    color: 0xc2cad4,
+    roughness: 0.24,
+    metalness: 0.88,
+    envMapIntensity: 1.5
   });
-  aluminumFrame = new THREE.Mesh(bandGeo, aluminumMat);
-  aluminumFrame.position.z = 0;
-  aluminumFrame.renderOrder = 3;
+  aluminumFrame = new THREE.Mesh(bezelGeo, aluminumMat);
+  aluminumFrame.position.z = -0.04;
+  aluminumFrame.renderOrder = 4;
   productGroup.add(aluminumFrame);
 
-  // Digital Crown (Top Right)
-  const crownGeo = new THREE.CylinderGeometry(0.10, 0.10, 0.16, 32);
-  crownGeo.rotateZ(Math.PI / 2);
-  crownKnob = new THREE.Mesh(crownGeo, aluminumMat);
-  crownKnob.position.set(1.15, vh / 2 + 0.05, 0.02);
+  // Digital Crown (Top Right Brow)
+  const crownGroup = new THREE.Group();
+  const crownBodyGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.14, 32);
+  crownBodyGeo.rotateZ(Math.PI / 2);
+  crownGroup.add(new THREE.Mesh(crownBodyGeo, aluminumMat));
+  const knurlGeo = new THREE.TorusGeometry(0.108, 0.008, 8, 28);
+  knurlGeo.rotateY(Math.PI / 2);
+  for (let k = -0.04; k <= 0.04; k += 0.02) {
+    const knurl = new THREE.Mesh(knurlGeo, new THREE.MeshStandardMaterial({ color: 0x7c848f, metalness: 0.8, roughness: 0.35 }));
+    knurl.position.x = k;
+    crownGroup.add(knurl);
+  }
+  crownKnob = crownGroup;
+  crownKnob.position.set(1.02, 0.77, -0.18);
+  crownKnob.rotation.z = -0.24;
   productGroup.add(crownKnob);
 
-  // Top Capture Button (Top Left)
-  const topBtnGeo = new THREE.BoxGeometry(0.32, 0.07, 0.12);
+  // Top Capture Button (Top Left Brow)
+  const topBtnGeo = new THREE.CapsuleGeometry(0.042, 0.20, 8, 16);
+  topBtnGeo.rotateZ(Math.PI / 2);
   topCaptureButton = new THREE.Mesh(topBtnGeo, aluminumMat);
-  topCaptureButton.position.set(-1.15, vh / 2 + 0.04, 0.02);
+  topCaptureButton.position.set(-1.02, 0.78, -0.18);
+  topCaptureButton.rotation.z = 0.24;
   productGroup.add(topCaptureButton);
 
-  // Audio Pod Stems (Left & Right)
-  const audioStemGeo = new THREE.BoxGeometry(0.30, 0.20, 0.65);
-  const audioPodMat = new THREE.MeshStandardMaterial({
-    color: 0x828a95,
-    roughness: 0.32,
-    metalness: 0.82
+  // D. Dual-Silicon Logic Board (Apple M2 + R1 Coprocessor — visible only when separated in Exploded View)
+  const boardGeo = createSmoothCurvedVisorShell({
+    scaleX: 0.86,
+    scaleY: 0.82,
+    radialSteps: 14,
+    angularSteps: 96,
+    domeHeight: 0.02,
+    wrapX: 0.16,
+    wrapY: 0.045
   });
-  leftAudioPod = new THREE.Mesh(audioStemGeo, audioPodMat);
-  leftAudioPod.position.set(-vw / 2 - 0.12, -0.08, -0.2);
-  productGroup.add(leftAudioPod);
-
-  rightAudioPod = new THREE.Mesh(audioStemGeo, audioPodMat);
-  rightAudioPod.position.set(vw / 2 + 0.12, -0.08, -0.2);
-  productGroup.add(rightAudioPod);
-
-  // C. Internal Layer: EyeSight Display Plate
-  const plateShape = createRoundedShape(vw - 0.16, vh - 0.16, vr - 0.08);
-  const plateGeo = new THREE.ShapeGeometry(plateShape);
-  normalizeShapeGeometryUVs(plateGeo);
-  const eyesightMat = new THREE.MeshBasicMaterial({
-    map: uiTexture,
-    side: THREE.DoubleSide,
-    depthWrite: true
+  const boardMat = new THREE.MeshStandardMaterial({
+    color: 0x0e1219,
+    roughness: 0.30,
+    metalness: 0.82,
+    side: THREE.DoubleSide
   });
-  eyesightPlate = new THREE.Mesh(plateGeo, eyesightMat);
-  eyesightPlate.position.z = 0.08;
-  eyesightPlate.renderOrder = 5;
-  productGroup.add(eyesightPlate);
+  dualChipBoard = new THREE.Mesh(boardGeo, boardMat);
+  dualChipBoard.position.z = -0.14;
+  dualChipBoard.renderOrder = 3;
+  productGroup.add(dualChipBoard);
 
-  // D. Dual Catadioptric 3-Element Pancake Lens Modules (Left & Right)
-  function createPancakeModule(isLeft) {
+  // Apple M2 & R1 Silicon Packages on curved PCB
+  const chipGeo = new THREE.BoxGeometry(0.56, 0.56, 0.045);
+  const chipMat = new THREE.MeshStandardMaterial({
+    color: 0x1e2430,
+    roughness: 0.18,
+    metalness: 0.94,
+    envMapIntensity: 1.6
+  });
+  const m2Chip = new THREE.Mesh(chipGeo, chipMat);
+  m2Chip.position.set(-0.62, -0.02, -0.04);
+  m2Chip.rotation.y = 0.18;
+  dualChipBoard.add(m2Chip);
+
+  const r1Chip = new THREE.Mesh(chipGeo, chipMat);
+  r1Chip.position.set(0.62, -0.02, -0.04);
+  r1Chip.rotation.y = -0.18;
+  dualChipBoard.add(r1Chip);
+
+  const traceMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.95, roughness: 0.2 });
+  for (let i = -4; i <= 4; i++) {
+    const trace = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.68, 0.01), traceMat);
+    const tx = i * 0.22;
+    trace.position.set(tx, -0.02, 0.01 - 0.16 * tx * tx);
+    dualChipBoard.add(trace);
+  }
+
+  // E. Dual Catadioptric 3-Element Pancake Lens Modules (Facing backwards into Light Seal)
+  function createPancakeModule() {
     const mod = new THREE.Group();
-    // Lens Barrel Outer Ring (Facing backwards towards -Z / eye-side)
-    const barrelGeo = new THREE.CylinderGeometry(0.50, 0.50, 0.14, 36);
+
+    const barrelGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.16, 40);
     barrelGeo.rotateX(Math.PI / 2);
     const barrelMat = new THREE.MeshStandardMaterial({
-      color: 0x14171d,
+      color: 0x15181f,
       roughness: 0.35,
-      metalness: 0.75
+      metalness: 0.78
     });
     const barrel = new THREE.Mesh(barrelGeo, barrelMat);
-    barrel.position.z = -0.06;
+    barrel.position.z = -0.05;
     mod.add(barrel);
 
-    // Precision Catadioptric Glass Lens Element (Thin optical disc)
-    const lensGeo = new THREE.CylinderGeometry(0.44, 0.44, 0.04, 32);
+    const lensGeo = new THREE.CylinderGeometry(0.40, 0.40, 0.035, 36);
     lensGeo.rotateX(Math.PI / 2);
     const lensMat = new THREE.MeshPhysicalMaterial({
-      color: 0xa98bff,
+      color: 0x89a8ff,
       transparent: true,
       opacity: 0.55,
       roughness: 0.02,
@@ -264,273 +479,246 @@ export async function initFilm(c3d, cov, overlayContext) {
       reflectivity: 0.98
     });
     const lens = new THREE.Mesh(lensGeo, lensMat);
-    lens.position.z = -0.04;
+    lens.position.z = -0.12;
     mod.add(lens);
 
-    // Concentric Optical Antireflective Ridge Ring
-    const ridgeGeo = new THREE.TorusGeometry(0.32, 0.010, 16, 32);
-    const ridgeMat = new THREE.MeshBasicMaterial({ color: 0x62dcff });
+    const ridgeGeo = new THREE.TorusGeometry(0.28, 0.008, 12, 36);
+    const ridgeMat = new THREE.MeshStandardMaterial({ color: 0x62dcff, emissive: 0x184866, emissiveIntensity: 0.7 });
     const ridge = new THREE.Mesh(ridgeGeo, ridgeMat);
-    ridge.position.z = -0.07;
+    ridge.position.z = -0.14;
     mod.add(ridge);
 
-    // Stamp-Sized Micro-OLED Silicon Display (23 Million Pixels)
-    const oledGeo = new THREE.PlaneGeometry(0.52, 0.52);
-    const oledMat = new THREE.MeshBasicMaterial({
-      color: 0x62dcff,
-      side: THREE.DoubleSide
-    });
+    const oledGeo = new THREE.PlaneGeometry(0.48, 0.48);
+    const oledMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, side: THREE.DoubleSide });
     const oledScreen = new THREE.Mesh(oledGeo, oledMat);
-    oledScreen.position.z = 0.02; // Inside the barrel behind the lens
+    oledScreen.position.z = 0.02;
     mod.add(oledScreen);
-
-    // IR Eye-Tracking LED Ring
-    const ringGeo = new THREE.TorusGeometry(0.45, 0.012, 16, 32);
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0xfa243c });
-    const irRing = new THREE.Mesh(ringGeo, ringMat);
-    irRing.position.z = -0.12;
-    mod.add(irRing);
 
     return mod;
   }
 
-  leftLensModule = createPancakeModule(true);
-  leftLensModule.position.set(-0.80, 0, -0.22);
+  leftLensModule = createPancakeModule();
+  leftLensModule.position.set(-0.74, -0.02, -0.24);
+  leftLensModule.rotation.y = 0.14;
   leftLensModule.renderOrder = 4;
   productGroup.add(leftLensModule);
 
-  rightLensModule = createPancakeModule(false);
-  rightLensModule.position.set(0.80, 0, -0.22);
+  rightLensModule = createPancakeModule();
+  rightLensModule.position.set(0.74, -0.02, -0.24);
+  rightLensModule.rotation.y = -0.14;
   rightLensModule.renderOrder = 4;
   productGroup.add(rightLensModule);
 
-  // E. Dual-Chip Logic Board (Apple M2 + R1 Sensor Coprocessor)
-  const boardShape = createRoundedShape(vw - 0.22, vh - 0.22, vr - 0.08);
-  const boardGeo = new THREE.ShapeGeometry(boardShape);
-  const boardMat = new THREE.MeshStandardMaterial({
-    color: 0x0a0c10,
-    roughness: 0.25,
-    metalness: 0.82,
-    side: THREE.DoubleSide
-  });
-  dualChipBoard = new THREE.Mesh(boardGeo, boardMat);
-  dualChipBoard.position.z = -0.16;
-  dualChipBoard.renderOrder = 3;
-  productGroup.add(dualChipBoard);
+  // F. Contoured Grey Woven Fabric Light Seal (Deep cushioned rear enclosure matching photo)
+  const outerSealShape = createVisionProShape(1.015, 1.015, 120);
+  const innerSealHole = createVisionProHolePath(0.84, 0.80, 120);
+  outerSealShape.holes.push(innerSealHole);
 
-  // Apple M2 Chip
-  const m2Geo = new THREE.BoxGeometry(0.65, 0.65, 0.04);
-  const m2Mat = new THREE.MeshStandardMaterial({
-    color: 0x151922,
-    roughness: 0.2,
-    metalness: 0.95
-  });
-  const m2Chip = new THREE.Mesh(m2Geo, m2Mat);
-  m2Chip.position.set(-0.65, -0.15, 0.02);
-  dualChipBoard.add(m2Chip);
-
-  // Apple R1 Real-time Sensor Chip
-  const r1Chip = new THREE.Mesh(m2Geo, m2Mat.clone());
-  r1Chip.position.set(0.65, -0.15, 0.02);
-  dualChipBoard.add(r1Chip);
-
-  // Gold Interconnect Circuit Traces
-  const traceGeo = new THREE.PlaneGeometry(0.035, 1.0);
-  const traceMat = new THREE.MeshBasicMaterial({ color: 0xd4af37 });
-  for (let i = -5; i <= 5; i++) {
-    const trace = new THREE.Mesh(traceGeo, traceMat);
-    trace.position.set(i * 0.26, -0.1, 0.015);
-    dualChipBoard.add(trace);
-  }
-
-  // 12 Sensor Nodes (Pulsing LEDs for 12 cameras & LiDAR)
-  const sensorGeo = new THREE.SphereGeometry(0.032, 16, 16);
-  const sensorMat = new THREE.MeshBasicMaterial({ color: 0x00f2fe });
-  for (let s = 0; s < 12; s++) {
-    const sMesh = new THREE.Mesh(sensorGeo, sensorMat);
-    const ang = (s / 12) * Math.PI * 2;
-    sMesh.position.set(Math.cos(ang) * 1.3, Math.sin(ang) * 0.65, 0.025);
-    dualChipBoard.add(sMesh);
-  }
-
-  // F. Rear Soft Knit Light Seal
-  const sealShape = createRoundedShape(vw - 0.18, vh - 0.18, vr - 0.08);
-  const sealExtrudeSettings = {
-    steps: 1,
-    depth: 0.14,
+  const sealGeo = new THREE.ExtrudeGeometry(outerSealShape, {
+    steps: 2,
+    depth: 0.56,
     bevelEnabled: true,
-    bevelThickness: 0.02,
-    bevelSize: 0.02,
-    bevelSegments: 3
-  };
-  const sealGeo = new THREE.ExtrudeGeometry(sealShape, sealExtrudeSettings);
+    bevelThickness: 0.05,
+    bevelSize: 0.04,
+    bevelSegments: 5
+  });
   sealGeo.center();
+  bendVisorGeometry(sealGeo, 0.16, 0.045);
+
   const sealMat = new THREE.MeshStandardMaterial({
-    color: 0x22262d,
-    roughness: 0.85,
-    metalness: 0.1
+    color: 0x676d77,
+    roughness: 0.90,
+    metalness: 0.04,
+    envMapIntensity: 0.75
   });
   rearSeal = new THREE.Mesh(sealGeo, sealMat);
-  rearSeal.position.z = -0.32;
+  rearSeal.position.z = -0.52;
   rearSeal.renderOrder = 2;
   productGroup.add(rearSeal);
 
-  // 6. PROCEDURAL CAUSTIC RINGS ON REFLECTIVE FLOOR
-  const floorGeo = new THREE.PlaneGeometry(30, 30);
-  const floorMat = new THREE.MeshStandardMaterial({
-    color: 0x050608,
-    roughness: 0.12,
-    metalness: 0.92
+  // G. Rigid Side Audio Straps & Speaker Pods + Dual Knit Ribbed Head Band (Matching photo!)
+  const strapMat = new THREE.MeshStandardMaterial({
+    color: 0xcfd4dc,
+    roughness: 0.36,
+    metalness: 0.18,
+    envMapIntensity: 0.9
+  });
+  const podMat = new THREE.MeshStandardMaterial({
+    color: 0xc4cad3,
+    roughness: 0.40,
+    metalness: 0.15
+  });
+
+  function createAudioTemple(sideSign) {
+    const temple = new THREE.Group();
+
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(sideSign * 1.62, 0.02, -0.36),
+      new THREE.Vector3(sideSign * 1.65, 0.02, -0.92),
+      new THREE.Vector3(sideSign * 1.59, 0.02, -1.45),
+      new THREE.Vector3(sideSign * 1.48, 0.02, -1.92)
+    ]);
+
+    const armGeo = new THREE.TubeGeometry(curve, 28, 0.15, 18, false);
+    armGeo.scale(0.45, 1.55, 1.0);
+    const pos = armGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      pos.setX(i, pos.getX(i) + sideSign * 0.87);
+    }
+    pos.needsUpdate = true;
+    armGeo.computeVertexNormals();
+
+    const armMesh = new THREE.Mesh(armGeo, strapMat);
+    temple.add(armMesh);
+
+    // Sleek elongated temple audio pod bulge blending flush into arm (like photo)
+    const speakerPodGeo = new THREE.CapsuleGeometry(0.16, 0.34, 10, 20);
+    speakerPodGeo.rotateX(Math.PI / 2);
+    speakerPodGeo.scale(0.55, 1.12, 1.0);
+    const speakerPod = new THREE.Mesh(speakerPodGeo, podMat);
+    speakerPod.position.set(sideSign * 1.64, 0.02, -0.98);
+    temple.add(speakerPod);
+
+    // Rear strap latch / Dual Knit hub connector
+    const hubGeo = new THREE.CapsuleGeometry(0.11, 0.18, 8, 16);
+    const hub = new THREE.Mesh(hubGeo, podMat);
+    hub.position.set(sideSign * 1.49, 0.02, -1.90);
+    temple.add(hub);
+
+    return temple;
+  }
+
+  leftAudioStrap = createAudioTemple(-1);
+  rightAudioStrap = createAudioTemple(1);
+  productGroup.add(leftAudioStrap);
+  productGroup.add(rightAudioStrap);
+
+  // Dual Knit Head Band (Plush closely-packed ribbed knit cushions matching photo!)
+  headbandGroup = new THREE.Group();
+  const knitLightMat = new THREE.MeshStandardMaterial({
+    color: 0xd5dae2,
+    roughness: 0.88,
+    metalness: 0.03,
+    envMapIntensity: 0.65
+  });
+  const knitSpineMat = new THREE.MeshStandardMaterial({
+    color: 0x9aa1ab,
+    roughness: 0.88,
+    metalness: 0.04
+  });
+
+  // 1) Rear Ribbed Knit Loop
+  const rearBandCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-1.48, 0.02, -1.92),
+    new THREE.Vector3(-1.35, -0.04, -2.50),
+    new THREE.Vector3(-0.75, -0.07, -2.86),
+    new THREE.Vector3(0.0, -0.06, -2.98),
+    new THREE.Vector3(0.75, -0.07, -2.86),
+    new THREE.Vector3(1.35, -0.04, -2.50),
+    new THREE.Vector3(1.48, 0.02, -1.92)
+  ]);
+
+  const rearSpineGeo = new THREE.TubeGeometry(rearBandCurve, 48, 0.095, 12, false);
+  rearSpineGeo.scale(1.0, 2.3, 1.0);
+  headbandGroup.add(new THREE.Mesh(rearSpineGeo, knitSpineMat));
+
+  // Plush tightly-packed pillowy ribs along rear loop (height along Y, thin along tangent)
+  const rearRibGeo = new THREE.SphereGeometry(0.13, 14, 12);
+  rearRibGeo.scale(0.44, 1.95, 0.72); // X=tangent thickness, Y=band height, Z=radial pillow depth
+  for (let i = 1; i < 42; i++) {
+    const u = i / 42;
+    const pt = rearBandCurve.getPointAt(u);
+    const tangent = rearBandCurve.getTangentAt(u).normalize();
+    const up = new THREE.Vector3(0, 1, 0);
+    const radialOut = new THREE.Vector3().crossVectors(tangent, up).normalize();
+    const orthoUp = new THREE.Vector3().crossVectors(radialOut, tangent).normalize();
+    const rib = new THREE.Mesh(rearRibGeo, knitLightMat);
+    rib.position.copy(pt);
+    const basis = new THREE.Matrix4().makeBasis(tangent, orthoUp, radialOut);
+    rib.quaternion.setFromRotationMatrix(basis);
+    headbandGroup.add(rib);
+  }
+
+  // Fit Dial knob on right rear temple hub
+  const fitDialGeo = new THREE.CylinderGeometry(0.10, 0.10, 0.09, 24);
+  fitDialGeo.rotateZ(Math.PI / 2);
+  const fitDial = new THREE.Mesh(fitDialGeo, strapMat);
+  fitDial.position.set(1.55, 0.02, -1.96);
+  headbandGroup.add(fitDial);
+
+  // 2) Top Arch Ribbed Knit Strap (Plush closely-packed transverse ribs matching photo!)
+  const topBandCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-1.48, 0.06, -1.86),
+    new THREE.Vector3(-1.30, 0.70, -1.72),
+    new THREE.Vector3(-0.70, 1.08, -1.52),
+    new THREE.Vector3(0.0, 1.20, -1.42),
+    new THREE.Vector3(0.70, 1.08, -1.52),
+    new THREE.Vector3(1.30, 0.70, -1.72),
+    new THREE.Vector3(1.48, 0.06, -1.86)
+  ]);
+
+  const topSpineGeo = new THREE.TubeGeometry(topBandCurve, 48, 0.085, 12, false);
+  headbandGroup.add(new THREE.Mesh(topSpineGeo, knitSpineMat));
+
+  // Each top rib is wide across strap depth (Z ~ 0.34), thin along arch tangent, sleek & rounded
+  const topRibGeo = new THREE.SphereGeometry(0.125, 14, 12);
+  topRibGeo.scale(0.44, 0.68, 1.55); // X=tangent thickness, Y=strap thickness, Z=strap width
+  for (let i = 1; i < 38; i++) {
+    const u = i / 38;
+    const pt = topBandCurve.getPointAt(u);
+    const tangent = topBandCurve.getTangentAt(u).normalize();
+    const widthApprox = new THREE.Vector3(0, 0, 1);
+    const radialOut = new THREE.Vector3().crossVectors(tangent, widthApprox).normalize();
+    const orthoWidth = new THREE.Vector3().crossVectors(radialOut, tangent).normalize();
+    const rib = new THREE.Mesh(topRibGeo, knitLightMat);
+    rib.position.copy(pt);
+    const basis = new THREE.Matrix4().makeBasis(tangent, radialOut, orthoWidth);
+    rib.quaternion.setFromRotationMatrix(basis);
+    headbandGroup.add(rib);
+  }
+
+  productGroup.add(headbandGroup);
+
+  // 5. SEAMLESS INFINITE DARK-FIELD STUDIO FLOOR & SUBTLE CAUSTIC RINGS (NO HARD HORIZON!)
+  // Create radial fade canvas texture so the floor fades smoothly into #060709
+  const floorFadeCanvas = document.createElement('canvas');
+  floorFadeCanvas.width = 512;
+  floorFadeCanvas.height = 512;
+  const fctx = floorFadeCanvas.getContext('2d');
+  const fgrad = fctx.createRadialGradient(256, 256, 30, 256, 256, 250);
+  fgrad.addColorStop(0, 'rgba(20, 24, 34, 1.0)');
+  fgrad.addColorStop(0.55, 'rgba(10, 12, 18, 0.6)');
+  fgrad.addColorStop(1, 'rgba(6, 7, 9, 0.0)');
+  fctx.fillStyle = fgrad;
+  fctx.fillRect(0, 0, 512, 512);
+  const floorAlphaTex = new THREE.CanvasTexture(floorFadeCanvas);
+
+  const floorGeo = new THREE.CircleGeometry(7.5, 64);
+  const floorMat = new THREE.MeshBasicMaterial({
+    map: floorAlphaTex,
+    transparent: true,
+    opacity: 0.85,
+    depthWrite: false
   });
   const floor = new THREE.Mesh(floorGeo, floorMat);
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -3.2;
+  floor.position.set(0, -2.55, -0.8);
   scene.add(floor);
 
   for (let i = 0; i < 4; i++) {
-    const cGeo = new THREE.RingGeometry(0.8 + i * 0.4, 0.95 + i * 0.4, 64);
+    const cGeo = new THREE.RingGeometry(0.95 + i * 0.45, 0.985 + i * 0.45, 72);
     const cMat = new THREE.MeshBasicMaterial({
-      color: 0x62dcff,
+      color: 0x7cb8ff,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.4
+      opacity: 0.12
     });
     const cRing = new THREE.Mesh(cGeo, cMat);
     cRing.rotation.x = -Math.PI / 2;
-    cRing.position.y = -3.18;
+    cRing.position.set(0, -2.53, -0.8);
     scene.add(cRing);
     causticRings.push(cRing);
   }
-}
-
-// ─────────────────────────────────────────────────────────────
-// DYNAMIC EYESIGHT & INTERNAL SPATIAL UI TEXTURE
-// ─────────────────────────────────────────────────────────────
-function updateDynamicUITexture(t) {
-  const ctx = uiCtx;
-  const cw = uiCanvas.width;
-  const ch = uiCanvas.height;
-
-  ctx.clearRect(0, 0, cw, ch);
-
-  // 1. Deep Midnight & Iridescent Spatial Gradient
-  const grad = ctx.createLinearGradient(0, 0, cw, ch);
-  grad.addColorStop(0, '#060814');
-  grad.addColorStop(0.3, '#101b38');
-  grad.addColorStop(0.55, '#1e1b4b');
-  grad.addColorStop(0.8, '#13112c');
-  grad.addColorStop(1, '#05070e');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, cw, ch);
-
-  // Flowing organic chromatic light clouds (EyeSight Aura)
-  const auraX1 = cw * 0.35 + Math.sin(t * 1.6) * 120;
-  const auraY1 = ch * 0.5 + Math.cos(t * 1.3) * 60;
-  const radGrad1 = ctx.createRadialGradient(auraX1, auraY1, 40, auraX1, auraY1, 550);
-  radGrad1.addColorStop(0, 'rgba(98, 220, 255, 0.45)');
-  radGrad1.addColorStop(0.5, 'rgba(169, 139, 255, 0.25)');
-  radGrad1.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = radGrad1;
-  ctx.fillRect(0, 0, cw, ch);
-
-  const auraX2 = cw * 0.65 - Math.sin(t * 1.4) * 120;
-  const auraY2 = ch * 0.5 - Math.cos(t * 1.5) * 60;
-  const radGrad2 = ctx.createRadialGradient(auraX2, auraY2, 40, auraX2, auraY2, 550);
-  radGrad2.addColorStop(0, 'rgba(250, 36, 60, 0.35)');
-  radGrad2.addColorStop(0.5, 'rgba(169, 139, 255, 0.25)');
-  radGrad2.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = radGrad2;
-  ctx.fillRect(0, 0, cw, ch);
-
-  // 2. EyeSight 3D Holographic Gaze Aura (Two Glowing Ellipses)
-  const eyePulse = 0.85 + 0.15 * Math.sin(t * 3.5);
-  const leftEyeX = cw * 0.36 + Math.sin(t * 0.8) * 30;
-  const rightEyeX = cw * 0.64 + Math.sin(t * 0.8) * 30;
-  const eyeY = ch * 0.50 + Math.cos(t * 0.6) * 15;
-
-  function drawEyeAura(ex, ey) {
-    const eg = ctx.createRadialGradient(ex, ey, 20, ex, ey, 280);
-    eg.addColorStop(0, `rgba(98, 220, 255, ${0.75 * eyePulse})`);
-    eg.addColorStop(0.4, `rgba(169, 139, 255, ${0.45 * eyePulse})`);
-    eg.addColorStop(0.8, `rgba(250, 36, 60, ${0.15 * eyePulse})`);
-    eg.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = eg;
-    ctx.beginPath();
-    ctx.ellipse(ex, ey, 260, 160, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  drawEyeAura(leftEyeX, eyeY);
-  drawEyeAura(rightEyeX, eyeY);
-
-  // 3. Top System Telemetry Bar
-  ctx.save();
-  ctx.font = '700 24px "JetBrains Mono"';
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-  ctx.textAlign = 'left';
-  ctx.fillText('VISIONOS 2.0  //  SPATIAL COMPUTING ENGINE', 80, 85);
-
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#62DCFF';
-  ctx.fillText('DUAL MIKRO-OLED  •  23M PIXELS 4K PER EYE', cw - 80, 85);
-
-  // Thin separator
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(80, 110);
-  ctx.lineTo(cw - 80, 110);
-  ctx.stroke();
-  ctx.restore();
-
-  // 4. Center Technical Reticles & LiDAR Spatial Mesh
-  ctx.save();
-  ctx.strokeStyle = 'rgba(98, 220, 255, 0.25)';
-  ctx.lineWidth = 1;
-  const gridStep = 75;
-  for (let gx = 120; gx < cw - 120; gx += gridStep) {
-    for (let gy = 160; gy < ch - 160; gy += gridStep) {
-      const dCenter = Math.hypot(gx - cw / 2, gy - ch / 2);
-      if (dCenter > 250 && dCenter < 750) {
-        ctx.strokeRect(gx - 3, gy - 3, 6, 6);
-      }
-    }
-  }
-
-  // Camera tracking reticle
-  const reticleX = cw / 2 + Math.sin(t * 1.5) * 80;
-  const reticleY = ch / 2 + Math.cos(t * 1.2) * 40;
-  ctx.strokeStyle = '#62DCFF';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(reticleX, reticleY, 54, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(reticleX - 70, reticleY); ctx.lineTo(reticleX + 70, reticleY);
-  ctx.moveTo(reticleX, reticleY - 70); ctx.lineTo(reticleX, reticleY + 70);
-  ctx.stroke();
-  ctx.restore();
-
-  // 5. Bottom Acoustic & Sensor Frequency Stream
-  const eqY = ch - 140;
-  ctx.save();
-  ctx.font = '700 20px "JetBrains Mono"';
-  ctx.fillStyle = '#A98BFF';
-  ctx.textAlign = 'left';
-  ctx.fillText('AUDIO RAY TRACING  //  ACOUSTIC ROOM MAPPING BUFFER', 80, eqY - 15);
-
-  const numBars = 48;
-  const barWidth = (cw - 160) / numBars - 5;
-  for (let b = 0; b < numBars; b++) {
-    const bx = 80 + b * (barWidth + 5);
-    const bHeight = 12 + Math.abs(Math.sin(b * 0.35 + t * 8.5)) * 95 * Math.sin(b * 0.12 + t * 3.5);
-    ctx.fillStyle = b % 2 === 0 ? '#62DCFF' : '#FA243C';
-    roundRect(ctx, bx, eqY + (95 - bHeight), barWidth, bHeight, 3);
-    ctx.fill();
-  }
-  ctx.restore();
-
-  uiTexture.needsUpdate = true;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -555,24 +743,19 @@ function drawOverlay(t) {
     g2d.textAlign = 'center';
     g2d.fillText('A GLASS PRODUCT FILM  //  APPLE VISION PRO', W / 2, 70);
 
-    // Main Hero Title: APPLE VISION PRO (ultra-thin wide tracking)
     g2d.font = '200 82px "Inter Tight"';
     g2d.fillStyle = '#FFFFFF';
     g2d.letterSpacing = '18px';
     g2d.fillText('APPLE VISION PRO', W / 2 + 9, 145);
 
-    // Subtitle / Tagline kicker under title
     g2d.letterSpacing = '0px';
     g2d.font = '300 22px "Inter"';
-    g2d.fillStyle = 'rgba(169, 139, 255, 0.85)';
-    g2d.fillText('The Era of Spatial Computing  •  Apple M2 & R1 Architecture', W / 2, 185);
+    g2d.fillStyle = 'rgba(180, 198, 255, 0.82)';
+    g2d.fillText('The Era of Spatial Computing  •  Dual Silicon Architecture', W / 2, 185);
   }
   g2d.restore();
 
-  // 2. LIVE FROSTED GLASS SUBTITLE BAR AT BOTTOM
   drawFrostedSubtitles(t);
-
-  // 3. PERSISTENT AUDIO SPECS & LIVE TIME-INDICATOR FOOTER
   drawFooter(t);
 }
 
@@ -595,36 +778,31 @@ function drawFrostedSubtitles(t) {
   g2d.save();
   g2d.globalAlpha = alpha;
 
-  // Frosted Glass Bar Backdrop
-  g2d.fillStyle = 'rgba(18, 20, 28, 0.86)';
+  g2d.fillStyle = 'rgba(16, 18, 24, 0.88)';
   roundRect(g2d, M, barY, barW, barH, r);
   g2d.fill();
 
-  // Outer border with subtle glass stroke
   g2d.strokeStyle = 'rgba(255, 255, 255, 0.16)';
   g2d.lineWidth = 1.5;
   roundRect(g2d, M, barY, barW, barH, r);
   g2d.stroke();
 
-  // Top Accent Gradient Line (Coral -> Violet -> Cyan)
   const topGrad = g2d.createLinearGradient(M, barY, M + barW, barY);
-  topGrad.addColorStop(0, '#FA243C');
-  topGrad.addColorStop(0.5, '#A98BFF');
+  topGrad.addColorStop(0, '#8FA8FF');
+  topGrad.addColorStop(0.5, '#FFFFFF');
   topGrad.addColorStop(1, '#62DCFF');
   g2d.strokeStyle = topGrad;
-  g2d.lineWidth = 2.5;
+  g2d.lineWidth = 2.0;
   g2d.beginPath();
   g2d.moveTo(M + r, barY);
   g2d.lineTo(M + barW - r, barY);
   g2d.stroke();
 
-  // Lead tag
   g2d.font = '700 15px "JetBrains Mono"';
-  g2d.fillStyle = '#62DCFF';
+  g2d.fillStyle = '#8FBFFF';
   g2d.textAlign = 'left';
   g2d.fillText(current.lead || 'SPATIAL ARCHITECTURE', M + 32, barY + 36);
 
-  // Full subtitle text wrapped cleanly
   g2d.font = '400 23px "Inter"';
   g2d.fillStyle = '#FFFFFF';
 
@@ -656,7 +834,6 @@ function drawFooter(t) {
   const yBot = 1860;
 
   g2d.save();
-  // Thin footer separator
   g2d.strokeStyle = 'rgba(255, 255, 255, 0.12)';
   g2d.lineWidth = 1;
   g2d.beginPath();
@@ -664,22 +841,19 @@ function drawFooter(t) {
   g2d.lineTo(W - M, yBot - 20);
   g2d.stroke();
 
-  // Audio & system spec
   g2d.font = '600 13px "JetBrains Mono"';
   g2d.fillStyle = 'rgba(255, 255, 255, 0.45)';
   g2d.textAlign = 'left';
-  g2d.fillText('VISIONOS ENGINE  //  DUAL M2 & R1 SILICON  //  23M PIXELS 4K MIKRO-OLED', M, yBot);
+  g2d.fillText('SPATIAL OPTICS  //  DUAL SILICON  //  23M PIXELS 4K MIKRO-OLED', M, yBot);
 
-  // Timecode
   const secs = Math.floor(t);
   const frames = Math.floor((t % 1) * 24);
   const tc = `00:00:${secs.toString().padStart(2, '0')}:${frames.toString().padStart(2, '0')}`;
   g2d.textAlign = 'right';
   g2d.fillText(tc, W - M, yBot);
 
-  // Live pulsing cyan LED in footer
   const ledPulse = 0.5 + 0.5 * Math.sin(t * 8.0);
-  g2d.fillStyle = `rgba(98, 220, 255, ${0.4 + 0.6 * ledPulse})`;
+  g2d.fillStyle = `rgba(143, 191, 255, ${0.4 + 0.6 * ledPulse})`;
   g2d.beginPath();
   g2d.arc(W - M - 95, yBot - 5, 4, 0, Math.PI * 2);
   g2d.fill();
@@ -701,176 +875,150 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+function setUnifiedPositions() {
+  frontGlass.position.z = 0.18;
+  frontGlass.rotation.y = 0;
+  frontGlass.material.opacity = 0.68;
+  innerShield.position.z = 0.06;
+  innerShield.rotation.y = 0;
+  aluminumFrame.position.z = -0.04;
+  dualChipBoard.position.z = -0.14;
+  dualChipBoard.rotation.y = 0;
+  dualChipBoard.visible = false; // Completely hidden inside sealed unit so zero internal bleed!
+  leftLensModule.position.z = -0.24;
+  leftLensModule.rotation.y = 0.14;
+  leftLensModule.visible = false;
+  rightLensModule.position.z = -0.24;
+  rightLensModule.rotation.y = -0.14;
+  rightLensModule.visible = false;
+  rearSeal.position.z = -0.52;
+  leftAudioStrap.position.z = 0;
+  rightAudioStrap.position.z = 0;
+  headbandGroup.position.z = 0;
+}
+
 // ─────────────────────────────────────────────────────────────
 // 3D ANIMATION DISPATCHER (PER SCENE TIMELINE)
 // ─────────────────────────────────────────────────────────────
 export function renderFilm(t) {
-  // Update internal EyeSight canvas texture dynamically
-  updateDynamicUITexture(t);
+  crownKnob.rotation.x = t * 1.8;
 
-  // Rotate digital crown continuously
-  crownKnob.rotation.x = t * 2.5;
-
-  // Camera continuous smooth orbit
   const orbitSpeed = 0.08;
-  const baseCamX = Math.sin(t * orbitSpeed) * 0.8;
-  const baseCamY = Math.cos(t * orbitSpeed * 0.7) * 0.3;
+  const baseCamX = Math.sin(t * orbitSpeed) * 0.6;
 
-  // Orbiting sweep strip around object
-  const sweepAngle = t * 1.2;
-  sweepLight.position.set(Math.cos(sweepAngle) * 5, 2, Math.sin(sweepAngle) * 5);
+  const sweepAngle = t * 1.1;
+  sweepLight.position.set(Math.cos(sweepAngle) * 5.5, 2.5, Math.sin(sweepAngle) * 5.5);
 
-  // SCENE 0: SILHOUETTE & OPTICAL AWAKENING (0.0s – 12.0s)
+  causticRings.forEach((ring, idx) => {
+    const ringT = (t * 0.75 + idx * 0.45) % 2.2;
+    const rScale = 0.8 + ringT * 1.5;
+    ring.scale.set(rScale, rScale, 1);
+    ring.material.opacity = (1.0 - ringT / 2.2) * 0.14;
+  });
+
+  // SCENE 0: HERO 3/4 VIEW (0.0s – 12.0s) — Full Apple Vision Pro + Dual Knit Band centered cleanly
   if (t < 12.0) {
-    const pIntro = seg(t, 0, 10.0);
-    camera.position.set(baseCamX * 0.4, 0.2 + pIntro * 0.1, 9.4 - pIntro * 0.6);
-    camera.lookAt(0, -0.15, 0);
+    const pIntro = seg(t, 0, 11.0);
+    camera.position.set(baseCamX * 0.35, 0.75 + pIntro * 0.12, 13.8 - pIntro * 0.6);
+    camera.lookAt(0, -0.05, -1.2);
 
-    productGroup.rotation.y = -0.42 + pIntro * 0.35;
-    productGroup.rotation.x = 0.10 - pIntro * 0.06;
-    productGroup.position.set(0, -0.65, 0);
+    // Angle facing slightly right (+Y rotation) exactly matching reference photo!
+    productGroup.rotation.y = 0.56 - pIntro * 0.22;
+    productGroup.rotation.x = 0.08 - pIntro * 0.03;
+    productGroup.position.set(0.55, -0.18, 0);
 
-    // Keep parts unified
-    frontGlass.position.z = 0.22;
-    frontGlass.rotation.y = 0;
-    eyesightPlate.position.z = 0.08;
-    eyesightPlate.rotation.y = 0;
-    aluminumFrame.position.z = 0;
-    dualChipBoard.position.z = -0.16;
-    dualChipBoard.rotation.y = 0;
-    leftLensModule.position.z = -0.22;
-    leftLensModule.rotation.y = 0;
-    rightLensModule.position.z = -0.22;
-    rightLensModule.rotation.y = 0;
-    rearSeal.position.z = -0.32;
+    setUnifiedPositions();
   }
-  // SCENE 1: CATADIOPTRIC PANCAKE OPTICS (12.0s – 26.0s)
+  // SCENE 1: CURVED GLASS CONTOUR & BEVEL MACRO (12.0s – 26.0s)
   else if (t < 26.0) {
     const pS1 = seg(t, 12.0, 26.0);
-    // 3/4 macro push-in rack focus to internal pancake lens and micro-OLED
-    camera.position.set(0.5 + Math.sin(t * 0.3) * 0.12, 0.22, 6.8 - pS1 * 0.6);
-    camera.lookAt(0.15, 0.05, 0);
+    camera.position.set(-0.4 + Math.sin(t * 0.3) * 0.15, 0.55, 11.8 - pS1 * 0.5);
+    camera.lookAt(0, -0.05, -1.0);
 
-    productGroup.rotation.y = -0.52 + pS1 * 0.22;
-    productGroup.rotation.x = 0.16 + Math.cos(t * 0.3) * 0.05;
-    productGroup.position.set(0, -0.28, 0);
+    productGroup.rotation.y = 0.34 + pS1 * 0.30;
+    productGroup.rotation.x = 0.11 + Math.cos(t * 0.3) * 0.03;
+    productGroup.position.set(0.42, -0.16, 0);
 
-    // Subtle floating displacement between layers
-    frontGlass.position.z = 0.25 + Math.sin(t * 2.0) * 0.02;
-    eyesightPlate.position.z = 0.08;
-    aluminumFrame.position.z = 0;
-    dualChipBoard.position.z = -0.16;
-    leftLensModule.position.z = -0.22;
-    rightLensModule.position.z = -0.22;
-    rearSeal.position.z = -0.32;
+    setUnifiedPositions();
+    frontGlass.position.z = 0.20 + Math.sin(t * 2.0) * 0.015;
   }
   // SCENE 2: EXPLODED VIEW & THE DUAL-ENGINE SNAP (26.0s – 40.0s)
   else if (t < 40.0) {
-    // Explode parts along Z axis, hover, and SNAP shut on downbeat t = 38.0s!
     const tSnap = 38.0;
     let explodeFactor;
 
     if (t < 36.8) {
-      // Long ease-out separation
       explodeFactor = seg(t, 26.0, 31.0);
-    } else if (t < tSnap) {
-      // Hovering in suspense during reverse whoosh
+    } else if (t < 37.82) {
       explodeFactor = 1.0;
     } else {
-      // Very short ease-in snap shut on the beat!
-      explodeFactor = 1.0 - clamp((t - tSnap) / 0.18);
+      explodeFactor = 1.0 - E_IN(clamp((t - 37.82) / 0.18));
     }
 
-    // Dynamic 3/4 exploded camera view looking through the separated layers
-    camera.position.set(3.8 + baseCamX * 0.4, 0.6, 8.2);
-    camera.lookAt(0, -0.2, 0);
+    const postSnapDrift = t >= tSnap ? seg(t, tSnap, 40.0) : 0;
 
-    // 40° dynamic exploded view angle
-    productGroup.rotation.y = 0.82 + (1 - explodeFactor) * 0.08;
-    productGroup.rotation.x = 0.22;
-    productGroup.position.set(-0.35, -0.35, 0);
+    // Side-3/4 exploded angle so layers separate diagonally across screen width!
+    camera.position.set(baseCamX * 0.3, 1.35 + postSnapDrift * 0.25, 17.0 - postSnapDrift * 2.4);
+    camera.lookAt(0, -0.05, -1.2);
 
-    // Exploded layers displacement along Z axis
-    frontGlass.position.z = 0.22 + explodeFactor * 1.8;
-    eyesightPlate.position.z = 0.08 + explodeFactor * 0.9;
-    aluminumFrame.position.z = 0;
-    dualChipBoard.position.z = -0.16 - explodeFactor * 0.9;
-    leftLensModule.position.z = -0.22 - explodeFactor * 1.7;
-    rightLensModule.position.z = -0.22 - explodeFactor * 1.7;
-    rearSeal.position.z = -0.32 - explodeFactor * 2.5;
+    productGroup.rotation.y = -0.82 + (1 - explodeFactor) * 0.30 + postSnapDrift * 0.14;
+    productGroup.rotation.x = 0.12 - postSnapDrift * 0.04;
+    productGroup.position.set(-0.95 + (1 - explodeFactor) * 1.45, -0.15, 0);
 
-    // Subtle individual tilt during explosion
-    frontGlass.rotation.y = explodeFactor * 0.14;
-    dualChipBoard.rotation.y = -explodeFactor * 0.16;
-    leftLensModule.rotation.y = explodeFactor * 0.18;
-    rightLensModule.rotation.y = -explodeFactor * 0.18;
+    const isExploded = explodeFactor > 0.02;
+    dualChipBoard.visible = isExploded;
+    leftLensModule.visible = isExploded;
+    rightLensModule.visible = isExploded;
+    frontGlass.material.opacity = isExploded ? (0.40 + (1 - explodeFactor) * 0.28) : 0.68;
 
-    // Flash light on snap impact
+    frontGlass.position.z = 0.18 + explodeFactor * 2.15;
+    innerShield.position.z = 0.06 + explodeFactor * 1.15;
+    aluminumFrame.position.z = -0.04;
+    dualChipBoard.position.z = -0.14 - explodeFactor * 0.85;
+    leftLensModule.position.z = -0.24 - explodeFactor * 1.65;
+    rightLensModule.position.z = -0.24 - explodeFactor * 1.65;
+    rearSeal.position.z = -0.52 - explodeFactor * 2.35;
+    leftAudioStrap.position.z = -explodeFactor * 2.55;
+    rightAudioStrap.position.z = -explodeFactor * 2.55;
+    headbandGroup.position.z = -explodeFactor * 2.75;
+
+    frontGlass.rotation.y = explodeFactor * 0.05;
+    dualChipBoard.rotation.y = -explodeFactor * 0.05;
+    leftLensModule.rotation.y = 0.14 + explodeFactor * 0.08;
+    rightLensModule.rotation.y = -0.14 - explodeFactor * 0.08;
+
     if (t >= 38.0 && t <= 38.35) {
-      accentLight.intensity = 5.0;
-      topLight.intensity = 5.0;
+      accentLight.intensity = 2.6;
+      topLight.intensity = 3.8;
     } else {
-      accentLight.intensity = 2.8;
-      topLight.intensity = 2.0;
+      accentLight.intensity = 1.8;
+      topLight.intensity = 2.4;
     }
   }
-  // SCENE 3: SPATIAL AUDIO & RAY TRACING CAUSTICS (40.0s – 52.0s)
+  // SCENE 3: SPATIAL AUDIO & SIDE TEMPLES (40.0s – 52.0s)
   else if (t < 52.0) {
     const pS3 = seg(t, 40.0, 52.0);
-    // Top-down 40 deg view showing caustics on floor
-    camera.position.set(0, 2.2, 7.8);
-    camera.lookAt(0, -0.7, 0);
+    camera.position.set(1.6, 2.3, 12.6);
+    camera.lookAt(0, -0.15, -1.2);
 
-    productGroup.rotation.y = -0.2 + pS3 * 0.35;
-    productGroup.rotation.x = 0.32;
-    productGroup.position.set(0, -0.55, 0);
+    productGroup.rotation.y = 0.76 - pS3 * 0.36;
+    productGroup.rotation.x = 0.14;
+    productGroup.position.set(0.58, -0.20, 0);
 
-    // Unified visor
-    frontGlass.position.z = 0.22;
-    frontGlass.rotation.y = 0;
-    eyesightPlate.position.z = 0.08;
-    aluminumFrame.position.z = 0;
-    dualChipBoard.position.z = -0.16;
-    dualChipBoard.rotation.y = 0;
-    leftLensModule.position.z = -0.22;
-    leftLensModule.rotation.y = 0;
-    rightLensModule.position.z = -0.22;
-    rightLensModule.rotation.y = 0;
-    rearSeal.position.z = -0.32;
-
-    // Caustics expanding on floor
-    causticRings.forEach((ring, idx) => {
-      const ringT = (t * 1.2 + idx * 0.3) % 2.0;
-      const rScale = 0.6 + ringT * 4.0;
-      ring.scale.set(rScale, rScale, 1);
-      ring.material.opacity = (1.0 - ringT / 2.0) * 0.8;
-    });
+    setUnifiedPositions();
   }
   // SCENE 4: HERO VISOR & THE SPATIAL ERA (52.0s – 64.0s)
   else {
     const pEnd = seg(t, 52.0, 64.0);
-    // Majestic slow pull-back revealing full glowing product
-    camera.position.set(baseCamX * 0.4, 0.3, 9.2 + pEnd * 1.5);
-    camera.lookAt(0, -0.15, 0);
+    camera.position.set(baseCamX * 0.35, 0.72, 13.4 + pEnd * 0.9);
+    camera.lookAt(0, -0.05, -1.2);
 
-    productGroup.rotation.y = 0.15 + pEnd * 0.25;
-    productGroup.rotation.x = 0.05;
-    productGroup.position.set(0, -0.65, 0);
+    productGroup.rotation.y = 0.52 - pEnd * 0.18;
+    productGroup.rotation.x = 0.06;
+    productGroup.position.set(0.55, -0.18, 0);
 
-    frontGlass.position.z = 0.22;
-    frontGlass.rotation.y = 0;
-    eyesightPlate.position.z = 0.08;
-    eyesightPlate.rotation.y = 0;
-    aluminumFrame.position.z = 0;
-    dualChipBoard.position.z = -0.16;
-    dualChipBoard.rotation.y = 0;
-    leftLensModule.position.z = -0.22;
-    leftLensModule.rotation.y = 0;
-    rightLensModule.position.z = -0.22;
-    rightLensModule.rotation.y = 0;
-    rearSeal.position.z = -0.32;
+    setUnifiedPositions();
 
-    // Fade to black in last 0.8s
     if (t > 63.2) {
       const fadeAlpha = clamp((t - 63.2) / 0.8);
       g2d.fillStyle = `rgba(6, 7, 9, ${fadeAlpha})`;
@@ -878,9 +1026,6 @@ export function renderFilm(t) {
     }
   }
 
-  // Render 3D Scene
   renderer.render(scene, camera);
-
-  // Render 2D Overlays (Titles, Subtitles, Telemetry)
   drawOverlay(t);
 }

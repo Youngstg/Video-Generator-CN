@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v1",
+    "lead": "00 // HERMES AGENT",
+    "sceneStart": 0.0,
+    "t0": 1.0,
+    "t1": 14.84,
+    "dur": 13.84,
+    "text": "Kebanyakan asisten AI hanya hidup di satu tab browser dan langsung lupa segalanya begitu sesi berakhir. Kenalkan Hermes Agent dari Nous Research, agen AI open-source yang benar-benar tumbuh bersama Anda.",
+    "sub": "Kebanyakan AI lupa segalanya saat sesi ditutup. Hermes Agent dari Nous Research adalah agen open-source yang tumbuh bersama Anda."
+  },
+  {
+    "id": "v2",
+    "lead": "01 / 04",
+    "sceneStart": 18.0,
+    "t0": 19.0,
+    "t1": 29.79,
+    "dur": 10.79,
+    "text": "Satu. Siklus belajar mandiri. Saat menuntaskan tugas rumit, Hermes otomatis menyusun skill baru dalam format standar dan menyempurnakannya agar tidak perlu mengulang dari nol.",
+    "sub": "1. Siklus belajar mandiri: tugas rumit otomatis dirangkum menjadi skill modular yang terus disempurnakan."
+  },
+  {
+    "id": "v3",
+    "lead": "02 / 04",
+    "sceneStart": 32.0,
+    "t0": 33.0,
+    "t1": 45.06,
+    "dur": 12.06,
+    "text": "Dua. Memori transparan tanpa kotak hitam. Catatan tersimpan sebagai berkas markdown rapi yang bisa Anda baca dan edit, dipadukan pencarian instan SQLite FTS5.",
+    "sub": "2. Memori transparan: tersimpan dalam berkas markdown yang mudah diedit dengan pencarian instan SQLite FTS5."
+  },
+  {
+    "id": "v4",
+    "lead": "03 / 04",
+    "sceneStart": 48.0,
+    "t0": 49.0,
+    "t1": 59.91,
+    "dur": 10.91,
+    "text": "Tiga. Satu gateway lintas platform. Dari terminal CLI hingga Telegram, Discord, Slack, dan WhatsApp, semua terhubung dalam satu memori percakapan yang utuh.",
+    "sub": "3. Satu gateway untuk Terminal CLI, Telegram, Discord, Slack, dan WhatsApp dalam satu memori yang utuh."
+  },
+  {
+    "id": "v5",
+    "lead": "04 / 04",
+    "sceneStart": 62.0,
+    "t0": 63.0,
+    "t1": 73.58,
+    "dur": 10.58,
+    "text": "Empat. Bebas pilih model dan berjalan otonom. Sambungkan ke Claude, OpenRouter, atau model lokal di server sendiri lengkap dengan jadwal cron dua puluh empat jam.",
+    "sub": "4. Bebas model (cloud maupun lokal llama.cpp) lengkap dengan otomasi cron, terminal, dan browser 24 jam."
+  },
+  {
+    "id": "v6",
+    "lead": "HERMES AGENT",
+    "sceneStart": 76.0,
+    "t0": 77.0,
+    "t1": 83.91,
+    "dur": 6.91,
+    "text": "Bukan sekadar chatbot sesaat. Hermes adalah rekan rekayasa pribadi yang terus berevolusi di infrastruktur Anda.",
+    "sub": "Bukan sekadar chatbot sesaat. Hermes adalah agen pribadi yang terus berevolusi di infrastruktur Anda."
+  }
+]

@@ -31,3 +31,17 @@ projects/*/episode/internal/
 *.wav
 *.pcm
 
+# Exclude ep66-69 history, projects, and recovery scratch files
+projects/ep66-*/
+projects/ep67-*/
+projects/ep68-*/
+projects/ep69-*/
+recovered_ep*
+check_all_series.py
+normalize_series.py
+update_ep66_scripts.py
+validate_recovered_series.py
+parse_profile.py
+history.json
+
+

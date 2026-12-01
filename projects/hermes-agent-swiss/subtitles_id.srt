@@ -1,0 +1,24 @@
+1
+00:00:01,000 --> 00:00:15,140
+Kebanyakan AI lupa segalanya saat sesi ditutup. Hermes Agent dari Nous Research adalah agen open-source yang tumbuh bersama Anda.
+
+2
+00:00:19,000 --> 00:00:30,089
+1. Siklus belajar mandiri: tugas rumit otomatis dirangkum menjadi skill modular yang terus disempurnakan.
+
+3
+00:00:33,000 --> 00:00:45,359
+2. Memori transparan: tersimpan dalam berkas markdown yang mudah diedit dengan pencarian instan SQLite FTS5.
+
+4
+00:00:49,000 --> 00:01:00,209
+3. Satu gateway untuk Terminal CLI, Telegram, Discord, Slack, dan WhatsApp dalam satu memori yang utuh.
+
+5
+00:01:03,000 --> 00:01:13,879
+4. Bebas model (cloud maupun lokal llama.cpp) lengkap dengan otomasi cron, terminal, dan browser 24 jam.
+
+6
+00:01:17,000 --> 00:01:24,209
+Bukan sekadar chatbot sesaat. Hermes adalah agen pribadi yang terus berevolusi di infrastruktur Anda.
+

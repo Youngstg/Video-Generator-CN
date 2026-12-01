@@ -69,4 +69,4 @@ Berikut adalah rekaman lengkap seluruh 41 episode yang telah diproduksi dalam se
 | 63 | Kenapa Developer Modern Tinggalkan XAMPP & Pindah ke Docker? | laragon-xampp-vs-docker | 63_Laragon_XAMPP_vs_Docker.mp4 |
 | 64 | Kenapa Foto JPG Kalau Diedit & Disimpan Ulang Makin Hancur? | kompresi-lossy-jpg-rusak | 64_Kompresi_Lossy_JPG_Rusak.mp4 |
 | 65 | Kenapa HP Cepat Panas Kalau Dibawa Saat Mandi? | hp-panas-dibawa-mandi | 65_Kenapa_HP_Panas_Dibawa_Mandi.mp4 |
-| 66 | Kenapa Bodi Laptop Aluminium Bergetar Pas Dicas? | laptop-aluminium-getar-dicas | 66_Laptop_Aluminium_Bergetar_Dicas.mp4 |
+
