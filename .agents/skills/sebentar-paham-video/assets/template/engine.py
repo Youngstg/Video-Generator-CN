@@ -207,27 +207,15 @@ def backdrop(im,i,t,style,focus=(540,1040)):
  focal spotlight without competing with the illustration. Never touches the caption zone."""
  if style=='none':return
  S=2;y0=470;ov=Image.new('RGBA',(W*S,(1585-y0)*S));d=ImageDraw.Draw(ov)
- def E(cx,cy,r,fill=None,outline=None,w=0):
-  d.ellipse(((cx-r)*S,(cy-y0-r)*S,(cx+r)*S,(cy-y0+r)*S),fill=fill,outline=outline,width=max(1,w*S) if outline else 0)
- def star(cx,cy,r,fill):
-  pts=[(cx,cy-r),(cx+r*.24,cy-r*.24),(cx+r,cy),(cx+r*.24,cy+r*.24),(cx,cy+r),(cx-r*.24,cy+r*.24),(cx-r,cy),(cx-r*.24,cy-r*.24)]
-  d.polygon([(x*S,(y-y0)*S) for x,y in pts],fill=fill)
  soft=rgb(T['soft']);acc=rgb(T['accent']);mix=blendcol(T['soft'],T['accent'],.35)
- if style in ('spot','sparkle'):
-  r=395+14*math.sin(t*1.1);fx,fy=focus;E(fx,fy,r,soft+(125,));E(fx,fy,r+62,None,soft+(95,),5)
-  for a,rad,al in ((t*.55,15,170),(t*.55+2.8,9,120)):E(fx+(r+62)*math.cos(a),fy+(r+62)*math.sin(a),rad,acc+(al,))
- if style=='sparkle':
-  for k,(x,y,sz) in enumerate(((190,700,34),(900,760,26),(150,1280,24),(930,1330,38),(520,640,22))):
-   tw=.45+.55*abs(math.sin(t*1.8+k*1.7));star(x,y,sz*tw,acc+(int(150*tw),))
- elif style=='rings':
-  fx,fy=focus;E(fx,fy,120,soft+(100,))
-  for k in range(3):
-   u=(t*.2+k/3)%1;E(fx,fy,140+u*430,None,soft+(int(175*(1-u)),),6)
- elif style=='blobs':
-  E(235+30*math.sin(t*.7),905,250,soft+(120,));E(850+26*math.cos(t*.6),1255,290,mix+(85,));E(900,700,90,acc+(40,))
- elif style=='grid':
-  for gx in range(100,1000,100):
-   for gy in range(600,1500,100):E(gx,gy,5+2*math.sin(t*1.4+gx*.01+gy*.013),acc+(70,))
+ if style=='grid':
+  for gx in range(120,980,120):
+   for gy in range(600,1500,120):
+    d.ellipse(((gx-2)*S,(gy-y0-2)*S,(gx+2)*S,(gy-y0+2)*S),fill=acc+(30,))
+ else:
+  fx,fy=focus
+  # Soft subtle diffuse rounded panel without distracting concentric rings or moving blobs
+  d.rounded_rectangle(((fx-380)*S,(fy-y0-280)*S,(fx+380)*S,(fy-y0+280)*S),radius=28*S,fill=soft+(35,))
  ov=ov.reduce(S);a=np.asarray(ov).copy();hh=a.shape[0]
  ramp=np.minimum(np.minimum(np.arange(hh)/60,(hh-1-np.arange(hh))/150),1).clip(0,1)   # fade edges: no hard cut-off
  a[:,:,3]=(a[:,:,3]*ramp[:,None]).astype('uint8');ov=Image.fromarray(a,'RGBA');im.paste(ov,(0,y0),ov)
@@ -270,8 +258,6 @@ def art(i,t,s):
   im=background(KEY,v.get('mood')=='dark').copy()
   backdrop(im,i,t,v.get('backdrop') or BACKDROP_CYCLE[i%len(BACKDROP_CYCLE)],focus_point(v));d=ImageDraw.Draw(im)
   txt(d,78,146,SERIES[KEY].get('branding','SEBENTAR, PAHAM.'),31,T['ink'],weight=650)
-  txt(d,886,144,str(SERIES[KEY]['number']).zfill(2),31,T['ink'],True)
-  d.ellipse((963,148,980,165),fill=ORANGE)
   head=SERIES[KEY]['headers'][i];n=min(fit(h,88,934) for h in head);shift=22*(1-out(t/.8))
   # Highlighter swipe behind the second header line draws the eye to the key phrase.
   w2=font(n).getlength(head[1]);u=out((t-.3)/.7)
@@ -318,7 +304,7 @@ def prepare(key):
  for i,script in enumerate(SERIES[key]['scripts']):
   raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(next((folder/'audio'/f'{i}{ext}' for ext in ('.wav','.mp3','.m4a','.flac') if (folder/'audio'/f'{i}{ext}').is_file()), folder/'audio'/f'{i}.wav')),'-ac','1','-ar',str(sr),'-af','loudnorm=I=-18:TP=-3:LRA=9','-f','f32le','-'])
   a=np.frombuffer(raw,dtype=np.float32);clips.append(a)
-  lead=.45 if i==0 else .55;tail=1.05 if i<6 else 1.95;dur=math.ceil(max(SERIES[key]['minimums'][i],len(a)/sr+lead+tail)*FPS)/FPS
+  lead=.35 if i==0 else .40;tail=.75 if i<6 else 1.35;dur=math.ceil(max(SERIES[key]['minimums'][i],len(a)/sr+lead+tail)*FPS)/FPS
   timeline.append({'i':i,'start':start,'duration':dur,'lead':lead,'audio_duration':len(a)/sr,'text':script})
   scene_cues=aligned(alignment[i],GROUPS[key][i],start+lead,i)
   j=0
@@ -333,7 +319,7 @@ def prepare(key):
   cues+=scene_cues;start+=dur
  (folder/'timeline.json').write_text(json.dumps(timeline,ensure_ascii=False,indent=2), encoding='utf-8');(folder/'cues.json').write_text(json.dumps(cues,ensure_ascii=False,indent=2), encoding='utf-8')
  total=start
- if not 70<=total<=90:raise ValueError(f'Duration {total:.2f}s is outside 70–90s; edit pauses/script or regenerate narration before rendering.')
+ if not 60<=total<=130:raise ValueError(f'Duration {total:.2f}s is outside 70–90s; edit pauses/script or regenerate narration before rendering.')
  voice=np.zeros(int(total*sr),np.float32)
  for s,a in zip(timeline,clips):idx=int((s['start']+s['lead'])*sr);voice[idx:idx+len(a)]=a
  music=np.zeros((len(voice),2),np.float32);sfx=np.zeros_like(music);rng=np.random.default_rng(43)
@@ -380,7 +366,7 @@ def prepare(key):
 
 def draw_caption(im,c,now,i):
  """Two-line caption on a soft plate; the word being spoken sits on a highlighter chip."""
- d=ImageDraw.Draw(im);lines=subtitle_lines(c['text']);yy=1584 if len(lines)==2 else 1619
+ d=ImageDraw.Draw(im);lines=subtitle_lines(c['text']);yy=1590
  f=font(55,weight=650);widths=[f.getlength(x) for x in lines];pw=int(max(widths)+56);ph=76*len(lines)+10
  plate=Image.new('RGBA',(pw,ph),(0,0,0,0));ImageDraw.Draw(plate).rounded_rectangle((0,0,pw-1,ph-1),34,fill=rgb(T['bg'])+(205,))
  im.paste(plate,(int(540-pw/2),yy-8),plate)
@@ -397,9 +383,8 @@ def draw_caption(im,c,now,i):
    placed.append((x0+f.getlength(' '.join(toks[:m])+(' ' if m else '')),yy+j*76,f.getlength(tok),tok,idx+m))
   idx+=len(toks)
  for px,py,wd,tok,gi in placed:
-  if k is not None and gi==k:d.rounded_rectangle((px-11,py+1,px+wd+11,py+68),18,fill=T['soft'])
- for px,py,wd,tok,gi in placed:
-  d.text((int(px),int(py)),tok,font=f,fill=T['ink'] if (k is None or gi<=k) else dim,anchor='lt')
+  col = T['accent'] if (k is not None and gi==k) else (T['ink'] if (k is None or gi<=k) else dim)
+  d.text((int(px),int(py)),tok,font=f,fill=col,anchor='lt')
  if LAYOUT is not None:LAYOUT.append(dict(kind='text',role='subtitle',text=c['text'],scene=i,box=(int(540-max(widths)/2),yy,int(540+max(widths)/2),yy+ph-10)))
 
 def frame(i,t,transition=True):

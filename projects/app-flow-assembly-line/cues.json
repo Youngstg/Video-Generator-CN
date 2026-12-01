@@ -1,0 +1,42 @@
+[
+  {
+    "id": "v1",
+    "station": 1,
+    "text": "Di balik satu klik di layar ponsel, form input Anda langsung dipecah menjadi paket data HTTP, dibungkus enkripsi TLS, dan meluncur menembus jaringan.",
+    "start": 1.0,
+    "duration": 9.0638125,
+    "end": 10.0638125
+  },
+  {
+    "id": "v2",
+    "station": 2,
+    "text": "Di gerbang API Gateway, enkripsi dibuka, kuota rate-limit dihitung, dan tanda tangan digital JWT diverifikasi untuk memblokir paket berbahaya.",
+    "start": 11.5,
+    "duration": 9.0203125,
+    "end": 20.5203125
+  },
+  {
+    "id": "v3",
+    "station": 3,
+    "text": "Masuk ke backend, teks JSON dibongkar menjadi variabel memori, aturan bisnis divalidasi, dan ORM mencetak kueri SQL terstruktur.",
+    "start": 22.0,
+    "duration": 8.121854166666667,
+    "end": 30.121854166666665
+  },
+  {
+    "id": "v4",
+    "station": 4,
+    "text": "Di ruang database, mesin menelusuri indeks B-Tree, mengunci baris data, dan menulis transaksi ke log permanen dengan komit ACID.",
+    "start": 32.5,
+    "duration": 9.852625,
+    "end": 42.352625
+  },
+  {
+    "id": "v5",
+    "station": 6,
+    "text": "Hasil baris data dibungkus ulang menjadi respons JSON dua ratus OK, terbang kembali ke browser, dan GPU melukis layar Anda dalam sekejap mata.",
+    "start": 44.5,
+    "duration": 8.929729166666666,
+    "end": 53.42972916666667
+  }
+]

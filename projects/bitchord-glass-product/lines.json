@@ -1,0 +1,42 @@
+[
+  {
+    "id": "v1",
+    "lead": "PENGENALAN",
+    "start": 1.0,
+    "end": 11.01,
+    "text": "Bagaimana jika katalog tak terbatas YouTube Music bertemu dengan keanggunan desain Apple Music? Kenalkan BitChord, pemutar musik open-source generasi baru.",
+    "sub": "Katalog tak terbatas YouTube Music berpadu dengan keanggunan desain Apple Music: Kenalkan BitChord."
+  },
+  {
+    "id": "v2",
+    "lead": "ESTETIKA KACA",
+    "start": 13.0,
+    "end": 22.47,
+    "text": "Dibalut antarmuka kaca buram cair yang memukau. Warna gradien mengalir dinamis mengikuti cover album, ditemani lirik animasi yang bernapas sinkron kata demi kata.",
+    "sub": "Antarmuka kaca buram cair dengan gradien dinamis dan lirik animasi sinkron kata-per-kata."
+  },
+  {
+    "id": "v3",
+    "lead": "ARSITEKTUR AUDIO",
+    "start": 26.5,
+    "end": 37.2,
+    "text": "Bagi para penikmat audio, sasis kaca terbuka menampilkan mesin suara murni. Dukungan USB DAC bit-perfect dan integrasi streaming Hi-Res Lossless tanpa kompresi.",
+    "sub": "Mesin suara murni: Dukungan USB DAC bit-perfect dan integrasi streaming Hi-Res Lossless tanpa kompresi."
+  },
+  {
+    "id": "v4",
+    "lead": "FITUR PINTAR",
+    "start": 41.0,
+    "end": 49.66,
+    "text": "Transisi cerdas Automix mencocokkan tempo antar-lagu secara otomatis, sementara tombol Best Part langsung membawa Anda ke momen musik paling berkesan.",
+    "sub": "Transisi cerdas Automix mencocokkan tempo lagu, dan tombol Best Part melompat ke momen terbaik."
+  },
+  {
+    "id": "v5",
+    "lead": "KEBEBASAN MUSIK",
+    "start": 53.0,
+    "end": 61.48,
+    "text": "Tanpa iklan, tanpa biaya langganan, dan sepenuhnya open-source. BitChord adalah standar baru menikmati musik di genggaman Anda.",
+    "sub": "Tanpa iklan, tanpa biaya langganan, 100% open-source: BitChord adalah standar baru musik modern."
+  }
+]

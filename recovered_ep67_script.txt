@@ -1,0 +1,20 @@
+python -c "
+import glob, json, os
+
+chunks = sorted(glob.glob(r'C:\Users\USER\.gemini\antigravity\brain\82e8f68c-1a95-439c-9f2f-5b5d9cf783b9\.system_generated\logs\chunks\transcript_full\*.jsonl'))
+
+for chunk in chunks:
+    with open(chunk, 'r', encoding='utf-8', errors='ignore') as f:
+        for line in f:
+            if 'Sakelar Lampu atau Kipas Dinyalakan' in line:
+                try:
+                    obj = json.loads(line.strip())
+                    for tc in obj.get('tool_calls', []):
+                        for k, v in tc.get('args', {}).items():
+                            if 'Sakelar Lampu' in str(v) and 'scripts' in str(v):
+                                s = obj.get('step_index')
+                                print('Found script in', os.path.basename(chunk), 'step', s)
+                                with open('c:/Generate Video/recovered_ep67_script.txt', 'w', encoding='utf-8') as out:
+                                    out.write(str(v))
+                except: pass
+"

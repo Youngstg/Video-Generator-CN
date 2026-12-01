@@ -1,179 +1,252 @@
 {
-  "scope": "Partial recovered series history. Merge with newer project history; do not assume missing episodes never existed.",
-  "missing_details": "Exact mapping for 1–3, 7–8 and 19–26 is not included. Recover from artifacts before claiming these episodes did not exist.",
+  "scope": "Complete master history of Episodes 1 to 41 for Sebentar, Paham.",
+  "total_episodes": 41,
   "episodes": [
     {
+      "number": 1,
+      "title": "Mengirim Data Lewat Cahaya Lampu",
+      "filename": "01_Data_Lewat_Cahaya_Lampu",
+      "folder": "lifi-cahaya"
+    },
+    {
+      "number": 2,
+      "title": "99% Internet Dunia Lewat Bawah Laut",
+      "filename": "02_Internet_Bawah_Laut",
+      "folder": "kabel-bawah-laut"
+    },
+    {
+      "number": 3,
+      "title": "Bagaimana GPS Tahu Lokasi Tanpa Internet?",
+      "filename": "03_GPS_Tanpa_Internet",
+      "folder": "gps-tanpa-internet"
+    },
+    {
       "number": 4,
-      "filename": "04_QR_Rusak_Masih_Terbaca",
-      "title": "QR Rusak Masih Terbaca",
-      "angle": "QR Rusak Masih Terbaca",
-      "status": "recovered_artifact"
+      "title": "Kenapa Jam Komputer Reset ke 1 Januari 1970?",
+      "filename": "04_Jam_Komputer_1970",
+      "folder": "jam-komputer-1970"
     },
     {
       "number": 5,
-      "filename": "05_GPS_dan_Teori_Einstein",
-      "title": "GPS dan Teori Einstein",
-      "angle": "GPS dan Teori Einstein",
-      "status": "recovered_artifact"
+      "title": "Kenapa SSD Bisa Rusak Kalau Jarang Dicolok Listrik?",
+      "filename": "05_SSD_Rusak_Tanpa_Listrik",
+      "folder": "ssd-rusak-tanpa-listrik"
     },
     {
       "number": 6,
-      "filename": "06_Mouse_Memotret_Meja",
-      "title": "Mouse Memotret Meja",
-      "angle": "Mouse Memotret Meja",
-      "status": "recovered_artifact"
+      "title": "Bagaimana Keyboard Tahu Tombol yang Ditekan?",
+      "filename": "06_Cara_Kerja_Keyboard",
+      "folder": "keyboard-matrix-scanning"
+    },
+    {
+      "number": 7,
+      "title": "Kenapa Mesin ATM Tidak Pernah Salah Hitung Uang?",
+      "filename": "07_Mesin_ATM_Hitung_Uang",
+      "folder": "mesin-atm-hitung-uang"
+    },
+    {
+      "number": 8,
+      "title": "Bagaimana Barcode dan QR Code Dibaca Komputer?",
+      "filename": "08_Barcode_dan_QR_Code",
+      "folder": "barcode-dan-qrcode"
     },
     {
       "number": 9,
-      "filename": "09_Password_Sama_Hash_Berbeda",
-      "title": "Password Sama Hash Berbeda",
-      "angle": "Password Sama Hash Berbeda",
-      "status": "recovered_artifact"
+      "title": "Kenapa Kaca Kamera HP Mengkilap Warna Ungu?",
+      "filename": "09_Kaca_Kamera_HP_Mengkilap",
+      "folder": "kaca-kamera-hp"
     },
     {
       "number": 10,
-      "filename": "10_JWT_Bisa_Dibaca_Tanpa_Kunci",
-      "title": "JWT Bisa Dibaca Tanpa Kunci",
-      "angle": "JWT Bisa Dibaca Tanpa Kunci",
-      "status": "recovered_artifact"
+      "title": "Bagaimana Layar HP Tahu Sentuhan Jari?",
+      "filename": "10_Cara_Kerja_Layar_Sentuh",
+      "folder": "layar-sentuh-hp"
     },
     {
       "number": 11,
-      "filename": "11_Git_Menyimpulkan_Rename",
-      "title": "Git Menyimpulkan Rename",
-      "angle": "Git Menyimpulkan Rename",
-      "status": "recovered_artifact"
+      "title": "Bagaimana HP Tahu Persentase Baterai?",
+      "filename": "11_Cara_HP_Tahu_Baterai",
+      "folder": "persentase-baterai-hp"
     },
     {
       "number": 12,
-      "filename": "12_TCP_Batas_Pesan",
-      "title": "TCP Batas Pesan",
-      "angle": "TCP Batas Pesan",
-      "status": "recovered_artifact"
+      "title": "Lampu Mati Total. Kok Face ID Tetap Bisa Jalan?",
+      "filename": "12_Cara_Face_ID_Bekerja",
+      "folder": "face-id-saat-gelap"
     },
     {
       "number": 13,
-      "filename": "13_ID_Lompat_Bukan_Data_Hilang",
-      "title": "ID Lompat Bukan Data Hilang",
-      "angle": "ID Lompat Bukan Data Hilang",
-      "status": "recovered_artifact"
+      "title": "Langsung Cabut Flashdisk. Benaran Bikin Rusak?",
+      "filename": "13_Cabut_Flashdisk_Safe_Remove",
+      "folder": "cabut-flashdisk-safe-remove"
     },
     {
       "number": 14,
-      "filename": "14_ZIP_Kecil_Isi_Raksasa",
-      "title": "ZIP Kecil Isi Raksasa",
-      "angle": "ZIP Kecil Isi Raksasa",
-      "status": "recovered_artifact"
+      "title": "Recycle Bin Dikosongkan. Kok Datanya Masih Bisa Kembali?",
+      "filename": "14_Recycle_Bin_Hapus_File",
+      "folder": "recycle-bin-hapus-file"
     },
     {
       "number": 15,
-      "filename": "15_Satu_IP_Banyak_Server",
-      "title": "Satu IP Banyak Server",
-      "angle": "Satu IP Banyak Server",
-      "status": "recovered_artifact"
+      "title": "Pindah File PC vs Flashdisk",
+      "filename": "15_Pindah_File_PC_vs_Flashdisk",
+      "folder": "pindah-file-pc-vs-flashdisk"
     },
     {
       "number": 16,
-      "filename": "16_Memori_Dijanjikan_Belum_Tersedia",
-      "title": "Memori Dijanjikan Belum Tersedia",
-      "angle": "Memori Dijanjikan Belum Tersedia",
-      "status": "recovered_artifact"
+      "title": "Password di Wi-Fi Publik",
+      "filename": "16_Password_di_WiFi_Publik",
+      "folder": "wifi-publik-https-tls"
     },
     {
       "number": 17,
-      "filename": "17_Google_Memperlambat_Jam",
-      "title": "Google Memperlambat Jam",
-      "angle": "Google Memperlambat Jam",
-      "status": "recovered_artifact"
+      "title": "Cabut Router 10 Detik",
+      "filename": "17_Cabut_Router_10_Detik",
+      "folder": "cabut-router-10-detik"
     },
     {
       "number": 18,
-      "filename": "18_Bayar_Domain_Ke_Siapa",
-      "title": "Bayar Domain Ke Siapa",
-      "angle": "Bayar Domain Ke Siapa",
-      "status": "recovered_artifact"
+      "title": "Buka File Teks Notepad Hang",
+      "filename": "18_Buka_File_Teks_Notepad_Hang",
+      "folder": "buka-file-teks-notepad-hang"
+    },
+    {
+      "number": 19,
+      "title": "Mode Incognito ISP Tahu",
+      "filename": "19_Mode_Incognito_ISP_Tahu",
+      "folder": "mode-incognito-isp-tahu"
+    },
+    {
+      "number": 20,
+      "title": "Gak Ada Kuota. Kok AirDrop Bisa Kirim Video Kilat?",
+      "filename": "20_Cara_Kerja_AirDrop",
+      "folder": "airdrop-wifi-direct"
+    },
+    {
+      "number": 21,
+      "title": "Baru Diobrolin Sebentar. Kok Iklannya Langsung Muncul di HP?",
+      "filename": "21_Kenapa_Iklan_HP_Tahu_Obrolan",
+      "folder": "iklan-hp-ad-tracking"
+    },
+    {
+      "number": 22,
+      "title": "Flashdisk Sisa 20 GB. Kok Dibilang 'File Too Large'?",
+      "filename": "22_Flashdisk_FAT32_Limit_4GB",
+      "folder": "flashdisk-fat32-4gb-limit"
+    },
+    {
+      "number": 23,
+      "title": "Progress Sudah 99%. Kok Copy File Malah Macet Lama?",
+      "filename": "23_Kenapa_Copy_File_Macet_99_Persen",
+      "folder": "copy-file-macet-99-persen"
+    },
+    {
+      "number": 24,
+      "title": "Dibolak-balik Bebas. Kok USB-C Gak Pernah Salah Colok?",
+      "filename": "24_Rahasia_Colokan_USBC_Simetris",
+      "folder": "usb-c-pinout-simetris"
+    },
+    {
+      "number": 25,
+      "title": "Sama-sama Browsing. Kok Paket Data Jauh Lebih Boros Baterai?",
+      "filename": "25_Paket_Data_vs_WiFi_Boros_Baterai",
+      "folder": "paket-data-vs-wifi-baterai"
+    },
+    {
+      "number": 26,
+      "title": "Internet Kencang 100 Mbps. Kok Ping Game Bisa Merah?",
+      "filename": "26_Internet_Kencang_Tapi_Ping_Game_Merah",
+      "folder": "ping-game-bufferbloat"
     },
     {
       "number": 27,
-      "filename": "27_AI_Menemukan_Kunci_Benchmark",
-      "title": "AI Menemukan Kunci Benchmark",
-      "angle": "AI Menemukan Kunci Benchmark",
-      "key": "eval",
-      "status": "recovered_source_project"
+      "title": "Bawa Powerbank Segede Lipstik. Bye-bye Kabel Kusut!",
+      "filename": "27_Powerbank_Mini_Robot_RT045L",
+      "folder": "powerbank-mini-robot-rt045l"
     },
     {
       "number": 28,
-      "filename": "28_Jawaban_Kosong_Token_Terpakai",
-      "title": "Jawaban Kosong Token Terpakai",
-      "angle": "Jawaban Kosong Token Terpakai",
-      "key": "tokens",
-      "status": "recovered_source_project"
+      "title": "Layar HP Gerak Sendiri Pas Dicas. Kena Hantu?",
+      "filename": "28_Ghost_Touch_Layar_HP_Gerak_Sendiri",
+      "folder": "ghost-touch-charger-hp"
     },
     {
       "number": 29,
-      "filename": "29_AI_Memilih_Bagian_Video",
-      "title": "AI Memilih Bagian Video",
-      "angle": "AI Memilih Bagian Video",
-      "key": "video",
-      "status": "recovered_source_project"
+      "title": "Rajin Swipe Close Aplikasi. Kok Baterai Malah Tambah Boros?",
+      "filename": "29_Mitos_Tutup_Aplikasi_Multitasking",
+      "folder": "swipe-close-aplikasi-ram"
     },
     {
       "number": 30,
-      "filename": "30_Satu_API_Call_Banyak_Langkah",
-      "title": "Satu API Call Banyak Langkah",
-      "angle": "Satu API Call Banyak Langkah",
-      "key": "agent",
-      "status": "recovered_source_project"
+      "title": "Speaker Bunyi 'Tit-Tit-Dit' Sebelum HP Dering. Kok Tahu?",
+      "filename": "30_Speaker_Bunyi_Sebelum_HP_Dering",
+      "folder": "speaker-bunyi-hp-gsm"
     },
     {
       "number": 31,
-      "filename": "31_Karakter_Suara_Dari_Prompt",
-      "title": "Karakter Suara Dari Prompt",
-      "angle": "Karakter Suara Dari Prompt",
-      "key": "voice",
-      "status": "recovered_source_project"
+      "title": "HP Panas di Saku Padahal Layar Mati: Rahasia Wakelock",
+      "filename": "31_HP_Panas_di_Saku_Wakelock",
+      "folder": "hp-panas-saku-wakelock"
     },
     {
       "number": 32,
-      "filename": "32_JSON_Valid_Isi_Bisa_Salah",
-      "title": "JSON Valid Isi Bisa Salah",
-      "angle": "JSON Valid Isi Bisa Salah",
-      "key": "json",
-      "status": "recovered_source_project"
+      "title": "NGINX: Polisi Lalu Lintas Web Server & Reverse Proxy",
+      "filename": "32_NGINX_Polisi_Lalu_Lintas_Web",
+      "folder": "nginx-reverse-proxy-loadbalancer"
     },
     {
       "number": 33,
-      "filename": "33_Daftar_Tools_Memakan_Context",
-      "title": "Daftar Tools Memakan Context",
-      "angle": "Daftar Tools Memakan Context",
-      "key": "tools",
-      "status": "recovered_source_project"
+      "title": "PM2: Penjaga Server Node.js yang Pantang Mati",
+      "filename": "33_PM2_Penjaga_Server_NodeJS",
+      "folder": "pm2-nodejs-process-manager"
+    },
+    {
+      "number": 34,
+      "title": "SSL & HTTPS: Rahasia Simbol Gembok Hijau Browser",
+      "filename": "34_SSL_Rahasia_Gembok_Hijau_HTTPS",
+      "folder": "ssl-tls-rahasia-https"
+    },
+    {
+      "number": 35,
+      "title": "Sejarah Git, GitHub & GitLab: Dari Amarah Linus Torvalds",
+      "filename": "35_Sejarah_Git_GitHub_GitLab",
+      "folder": "sejarah-git-github-gitlab"
+    },
+    {
+      "number": 36,
+      "title": "MinIO & AWS S3: Rahasia Object Storage Modern",
+      "filename": "36_MinIO_dan_S3_Object_Storage",
+      "folder": "minio-aws-s3-object-storage"
+    },
+    {
+      "number": 37,
+      "title": "Docker: Solusi Mutlak 'Di Laptop Gue Jalan Tapi di Server Error'",
+      "filename": "37_Docker_Container_Bukan_VM",
+      "folder": "docker-container-vs-vm"
+    },
+    {
+      "number": 38,
+      "title": "Kenapa Laptop Kencang Pas Dicas Tapi HP Malah Lemot?",
+      "filename": "38_Laptop_vs_HP_Saat_Dicas",
+      "folder": "laptop-kencang-charger-vs-hp"
+    },
+    {
+      "number": 39,
+      "title": "Perbedaan RAM dan VRAM: Kenapa Harus Dipisah?",
+      "filename": "39_Perbedaan_RAM_dan_VRAM",
+      "folder": "perbedaan-ram-dan-vram"
+    },
+    {
+      "number": 40,
+      "title": "Perbedaan Layar OLED dan IPS: Mana yang Lebih Bagus?",
+      "filename": "40_Perbedaan_Layar_OLED_dan_IPS",
+      "folder": "perbedaan-oled-dan-ips"
+    },
+    {
+      "number": 41,
+      "title": "Kenapa Cas HP 0–80% Cepat Banget, Tapi 80–100% Lama Parah?",
+      "filename": "41_Kenapa_Cas_HP_80_Sampai_100_Lama",
+      "folder": "kenapa-cas-hp-80-100-lama"
     }
-  ],
-  "already_discussed_topics_without_reliable_episode_number": [
-    "QR codes and duplicate content"
-  ],
-  "do_not_recycle_original_brief": [
-    "Harvard Mark II moth / bug in 1947",
-    "0.1 + 0.2 binary floating point",
-    "npm left-pad removal",
-    "Y2038",
-    "Knight Capital deployment loss",
-    "Mars Climate Orbiter unit mismatch",
-    "Cloudflare lava lamps"
-  ],
-  "known_number_ranges": [
-    [
-      4,
-      6
-    ],
-    [
-      9,
-      18
-    ],
-    [
-      27,
-      33
-    ]
   ]
 }

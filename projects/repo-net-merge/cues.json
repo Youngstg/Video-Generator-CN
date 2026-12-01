@@ -1,0 +1,52 @@
+{
+  "cues": [
+    {
+      "id": "v1",
+      "t0": 0.4,
+      "t1": 5.07,
+      "dur": 4.37,
+      "text": "Pernah terjebak dalam puluhan repo yang saling bertubrukan saat ingin digabungkan?",
+      "sub": "Pernah terjebak puluhan repo yang saling bertubrukan saat digabung?"
+    },
+    {
+      "id": "v2",
+      "t0": 5.2,
+      "t1": 12.56,
+      "dur": 7.06,
+      "text": "Ribuan commit bertumpuk. Versi dependensi melenceng, dan konflik merge bermunculan di mana-mana.",
+      "sub": "Ribuan commit bertumpuk, dependensi melenceng, dan konflik di mana-mana."
+    },
+    {
+      "id": "v3",
+      "t0": 13.0,
+      "t1": 21.22,
+      "dur": 7.92,
+      "text": "Solusinya: Repository Net-Merge. Alih-alih memutar riwayat berisik, mesin ini menghitung selisih bersih.",
+      "sub": "Solusinya: Repository Net-Merge. Menghitung vektor selisih perubahan bersih."
+    },
+    {
+      "id": "v4",
+      "t0": 21.2,
+      "t1": 27.69,
+      "dur": 6.19,
+      "text": "Semua commit redundan dipadatkan seketika menjadi satu cabang utama yang bersih.",
+      "sub": "Semua commit redundan dipadatkan menjadi satu cabang utama yang bersih."
+    },
+    {
+      "id": "v5",
+      "t0": 28.0,
+      "t1": 34.79,
+      "dur": 6.49,
+      "text": "Hasilnya: nol konflik. Empat belas ribu commit diringkas menjadi satu pohon kode atomik.",
+      "sub": "Hasilnya: 0 Konflik. 14.800 commit diringkas jadi 1 pohon kode atomik."
+    },
+    {
+      "id": "v6",
+      "t0": 35.2,
+      "t1": 41.45,
+      "dur": 5.95,
+      "text": "Satu sumber kebenaran untuk seluruh tim. Sebentar, paham kan sekarang?",
+      "sub": "Satu sumber kebenaran untuk seluruh tim. Sebentar, paham kan sekarang?"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Repository Net-Merge · Dark Tech Keynote</title>
+  <style>
+    @font-face {
+      font-family: "JBMono";
+      src: url("fonts/JetBrainsMono.ttf") format("truetype");
+      font-weight: 100 800;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("fonts/Inter.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07080B;
+      overflow: hidden;
+      width: 1080px;
+      height: 1920px;
+    }
+    canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .fl {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <span class="fl" style="font-family: Inter; font-weight: 600;">NETMERGE</span>
+  <span class="fl" style="font-family: JBMono; font-weight: 600;">0123</span>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

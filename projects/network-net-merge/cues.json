@@ -1,0 +1,52 @@
+{
+  "cues": [
+    {
+      "id": "v1",
+      "t0": 0.4,
+      "t1": 7.25,
+      "dur": 6.65,
+      "text": "Punya Wi-Fi, kabel LAN, dan hotspot HP, tapi bingung gimana caranya biar semuanya jalan barengan?",
+      "sub": "Punya Wi-Fi, kabel LAN, dan hotspot HP, tapi bingung cara pakainya barengan?"
+    },
+    {
+      "id": "v2",
+      "t0": 7.3,
+      "t1": 15.87,
+      "dur": 8.37,
+      "text": "Biasanya sistem operasi cuma memakai satu koneksi saja. Jalur lainnya cuma menganggur karena aturan default routing.",
+      "sub": "Biasanya OS cuma pakai satu koneksi. Jalur lain menganggur karena aturan routing."
+    },
+    {
+      "id": "v3",
+      "t0": 16.2,
+      "t1": 26.04,
+      "dur": 9.64,
+      "text": "Kenalkan: net-merge, tool open-source karya rohit267 di GitHub yang menggabungkan semua koneksi internet kamu secara lokal.",
+      "sub": "Kenalkan: net-merge dari rohit267 di GitHub. Menggabungkan semua koneksi secara lokal."
+    },
+    {
+      "id": "v4",
+      "t0": 26.2,
+      "t1": 36.04,
+      "dur": 9.64,
+      "text": "Tanpa perlu sewa server atau VPN, net-merge membuat virtual adapter yang membagi beban koneksi ke Wi-Fi, LAN, dan hotspot sekaligus.",
+      "sub": "Tanpa sewa server atau VPN, net-merge membuat virtual adapter pembagi beban koneksi."
+    },
+    {
+      "id": "v5",
+      "t0": 36.2,
+      "t1": 45.96,
+      "dur": 9.56,
+      "text": "Hasilnya: download multi-connection seperti Steam, IDM, atau torrent langsung ngebut dengan kecepatan akumulasi penuh!",
+      "sub": "Hasilnya: download Steam, IDM, atau torrent langsung ngebut akumulasi penuh!"
+    },
+    {
+      "id": "v6",
+      "t0": 46.2,
+      "t1": 55.04,
+      "dur": 8.64,
+      "text": "Tinggal install lewat GitHub rohit267/net-merge. Sebentar, paham kan sekarang?",
+      "sub": "Tinggal install lewat GitHub rohit267/net-merge. Sebentar, paham kan sekarang?"
+    }
+  ]
+}

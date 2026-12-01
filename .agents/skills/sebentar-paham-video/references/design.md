@@ -55,7 +55,26 @@ Before final rendering inspect:
 Automated preflight can reject generic card kinds and missing assets. It cannot certify semantic recognition. Inspect the actual rendered frames and record concrete observations in `qa/review.md`; do not approve from JSON fields alone.
 
 
-## Text must stay inside its box (hard rules)
+## Text must stay inside its box & Mobile Legibility (hard rules)
+
+Overflow and microscopic text are the most critical mobile visual defects. Shrinking font size below 24 px to fit multi-sentence desktop copy onto a vertical 9:16 phone screen makes the video completely unreadable and causes text spillage.
+
+- **Legibility & Minimum Font Size Floor:**
+  - Headers: 68–88 px
+  - Subtitles: 55 px
+  - Educational section headers / major badges: 32–44 px
+  - Educational chips / specs / labels: 26–32 px
+  - **Absolute Floor: 24 px** (only for short code tokens or secondary metadata).
+  - **Strictly Prohibited:** Any font size < 24 px (e.g. 9–18 px). On a 1080×1920 smartphone screen, 12–16 px text is unreadable micro-print (< 1 mm physically).
+- **Budget the words, not the pixels:**
+  - Never write paragraphs, full sentences, or multi-line prose inside illustration cards.
+  - Keep text to punchy badges of 2–4 words (e.g., 'Sensor 0.1 pF', 'Scan 120x / Detik', 'Trafo Bocor'). The narration carries the full explanation.
+- **Enforced Container Padding & Bounds:**
+  - Any text placed in a container or pill must have at least 20–30 px padding from all borders (ont.getlength(text) <= box_width - 2 * padding).
+  - Text must never touch or cross container borders.
+  - If using custom 
+r() and text, always calculate or wrap dynamically; never guess coordinates.
+
 
 Overflow was the most common defect. It came from three things: shrinking text below 48 px and then forcing it back up, positioning labels without checking the screen edge, and measuring with the wrong font weight. The engine now prevents the first two and `lint` catches the rest.
 
@@ -85,3 +104,51 @@ Calm does not mean flat. Pastel editorial motion still needs one clear focal poi
 8. **Subject size.** `lint` warns `small_subject` when the drawing fills less than 40 % of the stage height *and* under 85 % of its width. Treat that warning as a design bug.
 
 Before rendering, look at `storyboard/portrait.jpg` as a thumbnail: if you cannot tell scenes apart or name the hero in each at thumbnail size, it will not hold attention in a feed.
+
+
+## Designing with Remotion Engine (React / CSS / Spring Physics)
+
+When rendering with the Remotion engine (`python studio.py render-remotion` or `studio.py preview-remotion`):
+
+1. **Auto-Layout with Zero Overflow:**
+   - Text boxes use CSS Flexbox, rounded containers (`border-radius`), and automatic line wrapping (`flex-wrap`).
+   - You don't need manual pixel math (`font.getlength()`). CSS handles padding and bounds naturally.
+2. **Spring Physics & Organic Motion:**
+   - Use `spring({ frame: sceneFrame, fps: 30, config: { damping: 14 } })` for pop-in entrances.
+   - Use `interpolate()` for smooth color shifts, scale changes, or gauge meters (e.g. capacitor discharge curve).
+3. **Illustrations in SVG:**
+   - SVG components are located in `remotion/src/components/Illustrations/ObjectLibrary.tsx`.
+   - You can add custom SVGs or icons (Router, Chip, Server, etc.) and pass dynamic theme props (`theme.accent`, `theme.ink`, `theme.bg`).
+4. **Live Studio Preview:**
+   - Run `python studio.py preview-remotion <project> --key episode`.
+   - Open `http://localhost:3000` to scrub the timeline frame-by-frame, test animations, and inspect subtitle synchronization live in your browser.
+
+
+## Anti-AI Slop & Technical Authenticity (Strict Rule)
+
+Visuals must respect the intelligence of IT and tech viewers. Generic AI-style visual tropes are strictly banned:
+
+1. **No Fake 'LIVE' Round Pulse Dots:**
+   - Do NOT add pulsing red/green circular dots that mimic a "🔴 LIVE" broadcast stream or radar ping.
+   - Do NOT add decorative floating circles or glowing orbs that serve no educational purpose.
+2. **Authentic Hardware & Protocol Representations:**
+   - Draw recognizable physical components: actual RJ45 / USB / HDMI pinouts, real PCB traces, realistic transformer coils, correct 3-pin Schuko ground clips, IC packages with pin 1 notches.
+   - Ground diagrams in standard electrical and networking conventions (e.g. ground symbols, Y-capacitor bridges, line-of-sight RF cones).
+3. **Engineered Status Indicators:**
+   - If an operational state must be shown, use crisp engineering badges (`STATUS: 1000 Hz`, `0V DC (GROUNDED)`, `OVP TRIP: 1ms`) styled in JetBrains Mono with technical accuracy.
+
+
+## SVG Text Non-Wrapping & Multi-Column Rules (Remotion)
+
+SVG `<text>` elements in Remotion / React do not have CSS auto-wrap capability:
+
+1. **String Length Ceilings:**
+   - In a 3-column layout (card width ~200 px), a centered line must **not exceed 21–24 characters** at 11–12 px font size.
+   - In a 2-column layout (card width ~300 px), a line must **not exceed 30–35 characters**.
+   - Longer sentences must be broken into separate `<text>` tags or `<tspan>` tags with explicit `y` coordinate increments (+18–22 px per line).
+2. **Header Pill Sizing Formula:**
+   - A header pill containing >= 35 characters at 13–14 px bold requires `width >= 430` to 460 px.
+   - Formula: `pill_width >= (character_count * 8.5) + 80` (accounting for icon + padding).
+3. **Collision Checks:**
+   - Never draw wires or lines across text labels. Place labels above or below connection paths with dedicated clearance.
+   - Give adjacent cards at least 20–25 px horizontal margin (`gap`).

@@ -1,0 +1,23 @@
+1
+00:00:00,400 --> 00:00:07,250
+Punya Wi-Fi, kabel LAN, dan hotspot HP, tapi bingung cara pakainya barengan?
+
+2
+00:00:07,300 --> 00:00:15,870
+Biasanya OS cuma pakai satu koneksi. Jalur lain menganggur karena aturan routing.
+
+3
+00:00:16,200 --> 00:00:26,040
+Kenalkan: net-merge dari rohit267 di GitHub. Menggabungkan semua koneksi secara lokal.
+
+4
+00:00:26,200 --> 00:00:36,040
+Tanpa sewa server atau VPN, net-merge membuat virtual adapter pembagi beban koneksi.
+
+5
+00:00:36,200 --> 00:00:45,960
+Hasilnya: download Steam, IDM, atau torrent langsung ngebut akumulasi penuh!
+
+6
+00:00:46,200 --> 00:00:55,040
+Tinggal install lewat GitHub rohit267/net-merge. Sebentar, paham kan sekarang?

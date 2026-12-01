@@ -12,6 +12,15 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
+# Ensure local user program directories are included in PATH (Node.js & Python)
+for extra in [
+    Path.home() / 'AppData' / 'Local' / 'Programs' / 'NodeJS',
+    Path.home() / 'AppData' / 'Local' / 'Programs' / 'Python' / 'Python311',
+    Path.home() / 'AppData' / 'Local' / 'Programs' / 'Python' / 'Python311' / 'Scripts',
+]:
+    if extra.exists() and str(extra) not in os.environ.get('PATH', ''):
+        os.environ['PATH'] = str(extra) + os.pathsep + os.environ.get('PATH', '')
+
 SKILL = Path(__file__).resolve().parent.parent
 SKILL_NAME = 'sebentar-paham-video'
 ASSETS = SKILL / 'assets'
@@ -63,8 +72,12 @@ def input_signature(project, key):
 
 
 def doctor(_):
+    node = shutil.which('node')
+    npm = shutil.which('npm')
     report = {'python': sys.version.split()[0], 'ffmpeg': shutil.which('ffmpeg'),
-              'ffprobe': shutil.which('ffprobe'), 'modules': {}, 'optional': {}}
+              'ffprobe': shutil.which('ffprobe'), 'node': node, 'npm': npm,
+              'remotion_template': (ASSETS / 'remotion-template').exists(),
+              'modules': {}, 'optional': {}}
     for module in ('PIL', 'numpy', 'scipy'):
         report['modules'][module] = importlib.util.find_spec(module) is not None
     for module in ('edge_tts', 'faster_whisper'):
@@ -92,6 +105,16 @@ def init(args):
             shutil.copy2(p, dest / p.name)
     for p in (ASSETS / 'fonts').iterdir():
         shutil.copy2(p, dest / p.name)
+    rem_template = ASSETS / 'remotion-template'
+    if rem_template.exists():
+        rem_dest = dest / 'remotion'
+        shutil.copytree(rem_template, rem_dest, ignore=shutil.ignore_patterns('node_modules', '.git'))
+        cached_modules = rem_template / 'node_modules'
+        if cached_modules.exists() and sys.platform == 'win32':
+            try:
+                subprocess.run(['cmd', '/c', 'mklink', '/J', str(rem_dest / 'node_modules'), str(cached_modules)], capture_output=True)
+            except Exception:
+                pass
     history = read(Path(args.history).expanduser()) if args.history else {'episodes': []}
     number = args.number if args.number is not None else max([e['number'] for e in history['episodes']] + [0]) + 1
     if args.example:
@@ -276,8 +299,118 @@ def storyboard(args):
     lint(args, captions=False)
 
 
+
+def export_remotion(args):
+    """Generate Remotion-compatible JSON props and link audio for rendering/preview."""
+    project = Path(args.project).resolve()
+    remotion_dir = project / 'remotion'
+    rem_template = ASSETS / 'remotion-template'
+    if not remotion_dir.exists() and rem_template.exists():
+        shutil.copytree(rem_template, remotion_dir, ignore=shutil.ignore_patterns('node_modules', '.git'))
+        cached_modules = rem_template / 'node_modules'
+        if cached_modules.exists() and sys.platform == 'win32':
+            try:
+                subprocess.run(['cmd', '/c', 'mklink', '/J', str(remotion_dir / 'node_modules'), str(cached_modules)], capture_output=True)
+            except Exception:
+                pass
+
+    public_dir = remotion_dir / 'public'
+    public_dir.mkdir(parents=True, exist_ok=True)
+
+    for key, s in selected(project, args.key).items():
+        timeline_p = project / key / 'timeline.json'
+        cues_p = project / key / 'cues.json'
+        if not timeline_p.exists() or not cues_p.exists():
+            prepare(args)
+
+        timeline = read(timeline_p)
+        cues = read(cues_p)
+        series_data = read(project / 'series.json')
+
+        audio_src = project / key / 'internal' / 'mix.wav'
+        if not audio_src.exists():
+            audio_src = project / key / 'output' / (s['filename'] + '_Narasi.wav')
+
+        audio_name = f'{key}_audio.wav'
+        if audio_src.exists():
+            shutil.copy2(audio_src, public_dir / audio_name)
+
+        props = {
+            'series': series_data,
+            'episodeKey': key,
+            'timeline': timeline,
+            'cues': cues,
+            'audioFile': audio_name if (public_dir / audio_name).exists() else None
+        }
+        props_path = remotion_dir / f'props-{key}.json'
+        write(props_path, props)
+        print(f'REMOTION PROPS READY: {props_path}')
+        return props_path
+
+
+def preview_remotion(args):
+    """Launch Remotion Studio live preview in browser."""
+    props_path = export_remotion(args)
+    project = Path(args.project).resolve()
+    remotion_dir = project / 'remotion'
+    npx = shutil.which('npx') or 'npx'
+    cmd = [npx, 'remotion', 'preview', 'src/index.ts', f'--props={props_path}']
+    print('Starting Remotion Studio preview at http://localhost:3000 ...')
+    subprocess.run(cmd, cwd=remotion_dir, shell=True)
+
+
+def render_remotion(args):
+    """Render vertical MP4 using Remotion engine."""
+    props_path = export_remotion(args)
+    project = Path(args.project).resolve()
+    remotion_dir = project / 'remotion'
+    npx = shutil.which('npx') or 'npx'
+
+    for key, s in selected(project, args.key).items():
+        dest = project / key / 'output' / (s['filename'] + '.mp4')
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        temp = dest.with_suffix('.part.mp4')
+        cmd = [
+            npx, 'remotion', 'render', 'src/index.ts', 'SebentarPaham',
+            str(temp),
+            f'--props={props_path}',
+            '--video-image-format=jpeg',
+            '--pixel-format=yuv420p',
+            '--codec=h264',
+            '--crf=18'
+        ]
+        print(f'Rendering {key} with Remotion engine...')
+        subprocess.run(cmd, cwd=remotion_dir, check=True, shell=True)
+        if temp.exists():
+            has_audio = False
+            try:
+                probe = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type', '-of', 'json', str(temp)], capture_output=True, text=True)
+                has_audio = any(st.get('codec_type') == 'audio' for st in json.loads(probe.stdout).get('streams', []))
+            except Exception:
+                pass
+
+            audio_candidate = None
+            for ap in [remotion_dir / 'public' / f'{key}_audio.wav', project / key / 'output' / (s['filename'] + '_Narasi.wav'), project / key / 'tts' / 'full.wav']:
+                if ap.exists():
+                    audio_candidate = ap
+                    break
+
+            if not has_audio and audio_candidate:
+                print(f'Muxing audio into {dest.name} using ffmpeg...')
+                merged_temp = dest.with_suffix('.merged.mp4')
+                subprocess.run(['ffmpeg', '-y', '-i', str(temp), '-i', str(audio_candidate), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', str(merged_temp)], check=True, capture_output=True)
+                merged_temp.replace(dest)
+                if temp.exists(): temp.unlink()
+            else:
+                temp.replace(dest)
+            print(f'REMOTION RENDER READY: {dest}')
+            write(project / key / 'render-manifest.json', {'input_signature': input_signature(project, key)})
+
 def render(args):
     project = Path(args.project).resolve()
+    if getattr(args, 'engine', 'pillow') == 'remotion':
+        render_remotion(args)
+        return
     prepare(args)
     lint(args, captions=True)
     meta = read(project / 'production.json')
@@ -359,12 +492,13 @@ def main():
     sub.add_parser('doctor').set_defaults(func=doctor)
     q = sub.add_parser('init'); q.add_argument('project'); q.add_argument('--topic', default='New IT fun fact')
     q.add_argument('--number', type=int); q.add_argument('--history'); q.add_argument('--example', action='store_true'); q.set_defaults(func=init)
-    for name, fun in [('check', check), ('storyboard', storyboard), ('lint', lint), ('prepare', prepare), ('render', render), ('validate', validate), ('deliver', deliver), ('package', deliver)]:
+    for name, fun in [('check', check), ('storyboard', storyboard), ('lint', lint), ('prepare', prepare), ('render', render), ('validate', validate), ('deliver', deliver), ('package', deliver), ('export-remotion', export_remotion), ('preview-remotion', preview_remotion), ('render-remotion', render_remotion)]:
         q = sub.add_parser(name); q.add_argument('project'); q.add_argument('--key'); q.set_defaults(func=fun)
         if name == 'lint':
             q.add_argument('--captions', action='store_true', help='Also check burned-in subtitles (run after prepare)')
         if name == 'render':
             q.add_argument('--draft', action='store_true'); q.add_argument('--workers', type=int, choices=range(1, 5), default=2)
+            q.add_argument('--engine', choices=['pillow', 'remotion'], default='pillow', help='Visual engine: pillow (default) or remotion')
         if name in ('deliver', 'package'):
             q.add_argument('--draft', action='store_true', help='Validate a review draft pair; do not mark history complete')
     q = sub.add_parser('install'); q.add_argument('--project'); q.add_argument('--host', choices=['codex', 'antigravity']); q.set_defaults(func=install)

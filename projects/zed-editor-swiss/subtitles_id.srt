@@ -1,0 +1,24 @@
+1
+00:00:00,800 --> 00:00:12,160
+Selama satu dekade, VS Code mendominasi desktop developer. Tapi di baliknya, kita menjalankan browser web utuh yang boros RAM hanya untuk mengetik teks. Kenalkan: Zed.
+
+2
+00:00:12,800 --> 00:00:20,600
+Aturan satu. Hancurkan lapisan web: tanpa Electron, Chromium, atau DOM tree. Pisau guillotine memangkas memori hingga nol.
+
+3
+00:00:22,000 --> 00:00:31,650
+Aturan dua. Rekayasa murni Rust: Zed memanfaatkan seluruh thread CPU paralel tanpa jeda garbage collector.
+
+4
+00:00:32,500 --> 00:00:42,479
+Aturan tiga. GPUI: rendering langsung ke GPU. Bebas CSS, ketukan tombol ke piksel hanya 4 milidetik pada 120 FPS.
+
+5
+00:00:43,500 --> 00:00:50,500
+Aturan empat. Kolaborasi multiplayer instan via CRDT: arsitektur sinkronisasi bawaan tanpa ekstensi tambahan.
+
+6
+00:00:52,500 --> 00:00:57,759
+Dominasi lama telah berakhir. Zed adalah masa depan editor kode modern.
+

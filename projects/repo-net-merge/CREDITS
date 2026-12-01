@@ -1,0 +1,18 @@
+# Film Credits: Repository Net-Merge (Dark Tech Keynote)
+Style: dark-keynote (Canvas 2D Keynote UI)
+Duration: 42.50s (1020 frames @ 24fps)
+Resolution: 1080x1920 (Vertical 9:16)
+
+Narration:
+- Voice: Kore (Indonesian, conversational tech delivery)
+- Engine: Gemini TTS Preview (gemini-3.8-flash-lite-tts)
+
+Audio & Sound Design:
+- Score: Minimalist Phasing & D-minor to D-major procedural synthesis
+- SFX: Procedural foley (keyboard typing, window whoosh, snap-grid chimes, digital zero freeze, rolling digit ticker)
+- Mastering: EBU R128 (-14.1 LUFS, Peak -1.0 dBFS)
+
+Typography & Visuals:
+- Fonts: Inter Display, JetBrains Mono
+- Renderer: Procedural Canvas 2D engine with subpixel hairline grid, radial glow, glass panels
+- Toast Subtitles: Safe Area y = 1410 px (social media overlay proof)

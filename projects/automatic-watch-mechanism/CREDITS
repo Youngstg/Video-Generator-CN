@@ -1,0 +1,19 @@
+# CREDITS & ASSET LICENSES
+
+## Film
+- **Title:** The Automatic Watch Mechanism (Jam Tangan Mekanik Otomatis)
+- **Style:** Color-Coded Mechanism (Lemo-Opuscar)
+- **Format:** Vertical 9:16 (1080×1920 @ 24 fps, 60.00s)
+
+## Fonts
+- **Inter (Inter-VariableFont)**: SIL Open Font License 1.1 (Rasmus Andersson, https://github.com/rsms/inter)
+- **JetBrains Mono**: SIL Open Font License 1.1 (JetBrains, https://github.com/JetBrains/JetBrainsMono)
+
+## Engine & 3D Geometry
+- **Three.js**: MIT License (Mr.doob and Three.js authors, https://github.com/mrdoob/three.js)
+- **Procedural Involute Gear Generator**: Horological gear math derived from George Daniels, *Watchmaking* standards.
+
+## Audio & Narration
+- **Narration Engine:** Microsoft Edge TTS (`id-ID-ArdiNeural` at 48 kHz stereo, rate +0%, natural documentary pacing).
+- **Foley Synthesis:** Procedural physical modeling in Python (Numpy/Scipy) reproducing authentic horological escapement impulse clicks, gear tooth buzz, and rotor bearing friction.
+- **Score:** Procedural acoustic chamber synthesis (Harp, Marimba, Vibraphone, Cello pizzicato) mastered to -14.0 LUFS integrated loudness.

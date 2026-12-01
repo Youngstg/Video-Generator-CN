@@ -1,0 +1,42 @@
+[
+  {
+    "id": "v1",
+    "start": 1.5,
+    "end": 12.96,
+    "dur": 11.46,
+    "text": "Di balik bodi sekecil ujung jari, dongle nirkabel menyimpan keajaiban komunikasi radio super cepat yang menghubungkan periferal ke komputer dalam waktu kurang dari satu milidetik.",
+    "sub": "Di balik bodi sekecil ujung jari: Komunikasi radio super cepat berlatensi di bawah 1 ms."
+  },
+  {
+    "id": "v2",
+    "start": 14.46,
+    "end": 24.86,
+    "dur": 10.4,
+    "text": "Sistem pertama adalah antarmuka USB: empat pin tembaga berlapis emas menerima daya lima volt dan langsung membangun jabat tangan data berkecepatan dua belas megabit per detik.",
+    "sub": "Sistem 1: Empat pin USB berlapis emas menyalurkan daya 5V dan jabat tangan 12 Mbps."
+  },
+  {
+    "id": "v3",
+    "start": 26.36,
+    "end": 39.22,
+    "dur": 12.86,
+    "text": "Sistem kedua adalah otak silikon di tengahnya. Chip radio ini memproses paket data, mengunci frekuensi dengan kristal kuarsa, dan melompat di antara puluhan kanal dua koma empat gigahertz.",
+    "sub": "Sistem 2: SoC radio memproses paket, mengunci kristal kuarsa, dan melompat di kanal 2.4 GHz."
+  },
+  {
+    "id": "v4",
+    "start": 40.72,
+    "end": 52.41,
+    "dur": 11.69,
+    "text": "Sistem ketiga adalah antena mikro di ujung papan. Jalur tembaga berkelok ini mengubah gelombang elektromagnetik dari udara menjadi sinyal listrik murni berkecepatan cahaya.",
+    "sub": "Sistem 3: Antena mikro tembaga mengubah gelombang radio menjadi sinyal berkecepatan cahaya."
+  },
+  {
+    "id": "v5",
+    "start": 53.61,
+    "end": 59.81,
+    "dur": 6.2,
+    "text": "Setiap klik dan geseran kursor tiba seketika tanpa kabel yang terlihat. Sebentar, paham kan sekarang?",
+    "sub": "Setiap klik tiba seketika tanpa kabel yang terlihat. Sebentar, paham kan sekarang?"
+  }
+]

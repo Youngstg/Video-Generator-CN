@@ -1,0 +1,24 @@
+1
+00:00:01,000 --> 00:00:13,500
+Selama satu dekade Discord menemani jutaan pengguna, tapi di baliknya kita menjalankan browser web lengkap yang rakus memori.
+
+2
+00:00:15,500 --> 00:00:29,240
+Aturan satu. Belajar dari backend: tahun 2020 Discord membuktikan migrasi Go ke Rust memangkas latensi 2 detik jadi garis datar.
+
+3
+00:00:31,500 --> 00:00:42,329
+Aturan dua. Hancurkan lapisan web: tanpa bundle Chromium 200 MB, pisau guillotine memangkas sampah memori hingga nol.
+
+4
+00:00:45,500 --> 00:00:59,059
+Aturan tiga. Mesin audio WebRTC, peredam bising Krisp, dan gateway chat kini berjalan murni di memori Rust tanpa jeda alokasi heap.
+
+5
+00:01:01,500 --> 00:01:12,399
+Aturan empat. Efisiensi ekstrem: RAM turun dari 1 GB menjadi 85 MB, dengan nol lonjakan garbage collector.
+
+6
+00:01:15,500 --> 00:01:22,209
+Era aplikasi web lambat telah usai. Discord bertenaga Rust adalah revolusi performa nyata.
+

@@ -1,0 +1,22 @@
+# ESP32 · Exploded Teardown
+
+A precision technical teardown film exploring the Espressif Systems ESP-WROOM-32 module and DevKit board in photographic 3D PBR exploded layers.
+
+## Visual & Animation
+- **Engine**: Three.js (WebGL PBR with ACESFilmicToneMapping, soft PCF shadows, dynamic studio lighting)
+- **3D Assets & CAD**: Procedurally constructed 1:1 scale geometries based on Espressif ESP-WROOM-32 and ESP32-D0WD-V3 official datasheets:
+  - 38-pin DevKit carrier PCB with gold ENIG testpoints, CP2102 USB-to-UART bridge, AMS1117-3.3 LDO regulator, Micro-USB port, EN/BOOT tactile switches, 2x19 gold pin headers.
+  - 4-layer FR-4 module substrate (18.0 mm x 25.5 mm x 3.1 mm) with 38 castellated perimeter pads and copper ground plane.
+  - Silicon deck: ESP32-D0WD-V3 5x5mm QFN48 dual-core Xtensa LX6 SoC, Winbond 25Q32JV 4MB Quad-SPI flash, 40.000 MHz precision crystal oscillator, 0402 ceramic passives.
+  - 2.4 GHz Meandered Inverted-F Antenna (MIFA) gold-plated resonant trace.
+  - Stamped nickel-plated steel RF shielding enclosure with laser-etched Espressif logo, FCC ID 2AC7Z-ESPWROOM32, CE, and QR matrix.
+- **Overlay & HUD**: 2D Canvas dynamic leader lines with safety orange anchor dots (`#FF6B3D`), perspective 3D dimensioning arrows, and bottom-docked safe-area subtitles.
+
+## Typography
+- **Inter**: Designed by Rasmus Andersson (SIL Open Font License 1.1)
+- **JetBrains Mono**: Designed by Philipp Nurullin, Konstantin Bulenkov, JetBrains (SIL Open Font License 1.1)
+
+## Audio & Narration
+- **Narration Voice**: Indonesian narration synthesized with Google Gemini TTS (`Kore` voice)
+- **Sound Design & Score**: Tuned harmonic mallet/bass sequence at 96 BPM in D minor with mechanical clicks, pneumatic whooshes, servo whirs, and resonant metallic docking foley.
+- **Mastering**: EBU R128 compliance mastered to integrated loudness -14.0 LUFS (-1.0 dBFS True Peak).

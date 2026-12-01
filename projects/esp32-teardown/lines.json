@@ -1,0 +1,44 @@
+[
+  {
+    "id": "v1",
+    "t": 0.5,
+    "dur": 11.92,
+    "lead": "TEARDOWN // 01 · HARDWARE OVERVIEW",
+    "text": "Microcontroller tiga dolar yang menggerakkan jutaan perangkat IoT di seluruh dunia. Kenapa ESP32 begitu sakti? Mari kita bongkar lapis demi lapis."
+  },
+  {
+    "id": "v2",
+    "t": 13.5,
+    "dur": 10.76,
+    "lead": "LAYER 01 // RF SHIELDING CAN",
+    "text": "Lapisan pertama: pelindung logam nikel setebal nol koma dua milimeter, mengisolasi interferensi elektromagnetik pada frekuensi dua koma empat gigahertz."
+  },
+  {
+    "id": "v3",
+    "t": 25.5,
+    "dur": 13.09,
+    "lead": "LAYER 02 // DUAL-CORE SILICON & FLASH",
+    "text": "Di dalamnya bersemayam chip silikon ESP32-D0WD dengan prosesor dual-core Xtensa LX6 dua ratus empat puluh megahertz, didampingi chip memori flash empat megabyte."
+  },
+  {
+    "id": "v4",
+    "t": 40.0,
+    "dur": 8.88,
+    "lead": "LAYER 03 // PCB SUBSTRATE & ANTENNA",
+    "text": "Di bagian atas papan sirkuit FR-4, terukir antena PCB meandered inverted-F untuk pancaran sinyal Wi-Fi dan Bluetooth Low Energy."
+  },
+  {
+    "id": "v5",
+    "t": 50.0,
+    "dur": 10.56,
+    "lead": "LAYER 04 // 38 CASTELLATION PADS & DIMENSIONS",
+    "text": "Tiga puluh delapan pin castellation terhubung presisi, lalu seluruh modul mengunci kembali ke ukuran kompak: dua puluh lima koma lima kali delapan belas milimeter."
+  },
+  {
+    "id": "v6",
+    "t": 61.5,
+    "dur": 6.40,
+    "lead": "SELESAI // ESPRESSIF SYSTEMS",
+    "text": "Cek datasheet ESP32 di espressif.com. Sebentar, paham kan sekarang?"
+  }
+]

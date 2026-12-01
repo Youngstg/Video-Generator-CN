@@ -1,0 +1,15 @@
+1
+00:00:06,400 --> 00:00:12,500
+Plate fifty-nine. The dedicated graphics processor: an intricate monolithic die of etched silicon.
+
+2
+00:00:12,600 --> 00:00:18,500
+Figure one. Thousands of arithmetic units, arrayed in parallel to divide a single impossible task.
+
+3
+00:00:18,600 --> 00:00:25,000
+Figure two. The tensor matrix lattice, computing multidimensional vectors in one synchronous breath.
+
+4
+00:00:26,500 --> 00:00:32,500
+Bathed in copper traces and high-bandwidth channels, the silicon plate brings light to the machine.

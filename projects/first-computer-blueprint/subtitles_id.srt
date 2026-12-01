@@ -1,0 +1,20 @@
+1
+00:00:01,500 --> 00:00:12,690
+Bukan Enigma: Komunikasi pribadi Adolf Hitler dilindungi mesin sandi Lorenz SZ42.
+
+2
+00:00:14,190 --> 00:00:23,520
+Dengan 12 roda biner, hitungan manual butuh berminggu-minggu dan selalu terlambat.
+
+3
+00:00:25,020 --> 00:00:35,550
+Tommy Flowers merangkai 1.500 tabung vakum agar logika bekerja secepat elektron.
+
+4
+00:00:37,050 --> 00:00:46,250
+Pita dibaca 5.000 karakter per detik, menemukan kunci sandi sebelum invasi Normandia.
+
+5
+00:00:51,500 --> 00:00:57,580
+Colossus memangkas Perang Dunia Kedua dua tahun lebih cepat. Sebentar, paham kan sekarang?
+

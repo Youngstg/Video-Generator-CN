@@ -1,0 +1,32 @@
+# Arduino Uno Rev3 · Exploded Teardown
+
+A photographic 3D engineering disassembly short film exploring the physical anatomy and hardware architecture of the Arduino Uno Rev3 (A000066).
+
+## Visual & 3D Engineering
+- **Engine**: Three.js (WebGL PBR with ACESFilmicToneMapping, soft PCF shadows, studio lighting)
+- **CAD & Geometry**: 1:1 physical scale models based on official Arduino LLC open-source hardware schematics & EAGLE layout files:
+  - 2-layer FR-4 PCB (68.6 mm x 53.4 mm x 1.6 mm) with signature Arduino Teal solder mask (`#008184`), gold/silver ENIG solder pads, and Italian map outline silkscreen.
+  - Microchip ATmega328P-PU 8-bit AVR RISC microcontroller in a socketed 28-pin DIP (PDIP-28) package with 28 silver through-hole contact pins.
+  - 28-pin dual-in-line thermoplastic socket with internal wiping contacts.
+  - Full-size USB Type-B female receptacle with nickel-plated stainless steel shielding shell.
+  - Microchip ATmega16U2 QFN-32 USB-to-Serial interface chip and 16.000 MHz ceramic resonator.
+  - 2.1 mm coaxial DC power barrel jack (5.5 mm outer).
+  - NCP1117 / AMS1117 5V 800mA SOT-223 linear voltage regulator with heat-sink copper tab.
+  - LP2985-33 3.3V 150mA SOT-23-5 secondary regulator.
+  - 500 mA resettable PTC polyfuse (gold-green package).
+  - 2x 47uF electrolytic filter capacitors (aluminum can with negative polarity stripe).
+  - 14 digital I/O and 6 analog female pin headers (2.54 mm pitch) with the authentic 0.16" gap between pins 7 and 8.
+  - HC-49/US 16.000 MHz quartz crystal oscillator metal can.
+  - 6x6 mm tactile momentary reset switch with red actuator.
+  - 2x ICSP male pin headers (2x3 gold pins).
+  - 4 SMD status LEDs (ON green, L amber, TX amber, RX amber).
+- **HUD & Overlay**: Dynamic 3D-to-2D projected leaders with Safety Orange anchor dots (`#FF6B3D`), perspective dimension lines (68.6 mm x 53.4 mm x 1.6 mm), and bottom safe-area subtitles.
+
+## Typography
+- **Inter**: Designed by Rasmus Andersson (SIL Open Font License 1.1)
+- **JetBrains Mono**: Designed by Philipp Nurullin, Konstantin Bulenkov, JetBrains (SIL Open Font License 1.1)
+
+## Audio & Narration
+- **Voiceover**: Indonesian narration synthesized with Google Gemini TTS (`Kore` voice)
+- **Score & Foley**: Tuned mallet marimba and acoustic bass progression at 96 BPM in D minor with mechanical socket clicks, pneumatic whooshes, and dock thuds.
+- **Mastering**: EBU R128 integrated loudness normalized to -14.0 LUFS (-1.0 dBFS True Peak).

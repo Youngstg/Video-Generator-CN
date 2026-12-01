@@ -1,0 +1,377 @@
+{
+  "total_episodes": 62,
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Mengirim Data Lewat Cahaya Lampu",
+      "filename": "01_Data_Lewat_Cahaya_Lampu",
+      "folder": "lifi-cahaya"
+    },
+    {
+      "number": 2,
+      "title": "99% Internet Dunia Lewat Bawah Laut",
+      "filename": "02_Internet_Bawah_Laut",
+      "folder": "kabel-bawah-laut"
+    },
+    {
+      "number": 3,
+      "title": "Bagaimana GPS Tahu Lokasi Tanpa Internet?",
+      "filename": "03_GPS_Tanpa_Internet",
+      "folder": "gps-tanpa-internet"
+    },
+    {
+      "number": 4,
+      "title": "Kenapa Jam Komputer Reset ke 1 Januari 1970?",
+      "filename": "04_Jam_Komputer_1970",
+      "folder": "jam-komputer-1970"
+    },
+    {
+      "number": 5,
+      "title": "Kenapa SSD Bisa Rusak Kalau Jarang Dicolok Listrik?",
+      "filename": "05_SSD_Rusak_Tanpa_Listrik",
+      "folder": "ssd-rusak-tanpa-listrik"
+    },
+    {
+      "number": 6,
+      "title": "Bagaimana Keyboard Tahu Tombol yang Ditekan?",
+      "filename": "06_Cara_Kerja_Keyboard",
+      "folder": "keyboard-matrix-scanning"
+    },
+    {
+      "number": 7,
+      "title": "Kenapa Mesin ATM Tidak Pernah Salah Hitung Uang?",
+      "filename": "07_Mesin_ATM_Hitung_Uang",
+      "folder": "mesin-atm-hitung-uang"
+    },
+    {
+      "number": 8,
+      "title": "Bagaimana Barcode dan QR Code Dibaca Komputer?",
+      "filename": "08_Barcode_dan_QR_Code",
+      "folder": "barcode-dan-qrcode"
+    },
+    {
+      "number": 9,
+      "title": "Kenapa Kaca Kamera HP Mengkilap Warna Ungu?",
+      "filename": "09_Kaca_Kamera_HP_Mengkilap",
+      "folder": "kaca-kamera-hp"
+    },
+    {
+      "number": 10,
+      "title": "Bagaimana Layar HP Tahu Sentuhan Jari?",
+      "filename": "10_Cara_Kerja_Layar_Sentuh",
+      "folder": "layar-sentuh-hp"
+    },
+    {
+      "number": 11,
+      "title": "Bagaimana HP Tahu Persentase Baterai?",
+      "filename": "11_Cara_HP_Tahu_Baterai",
+      "folder": "persentase-baterai-hp"
+    },
+    {
+      "number": 12,
+      "title": "Lampu Mati Total. Kok Face ID Tetap Bisa Jalan?",
+      "filename": "12_Cara_Face_ID_Bekerja",
+      "folder": "face-id-saat-gelap"
+    },
+    {
+      "number": 13,
+      "title": "Langsung Cabut Flashdisk. Benaran Bikin Rusak?",
+      "filename": "13_Cabut_Flashdisk_Safe_Remove",
+      "folder": "cabut-flashdisk-safe-remove"
+    },
+    {
+      "number": 14,
+      "title": "Recycle Bin Dikosongkan. Kok Datanya Masih Bisa Kembali?",
+      "filename": "14_Recycle_Bin_Hapus_File",
+      "folder": "recycle-bin-hapus-file"
+    },
+    {
+      "number": 15,
+      "title": "Pindah File PC vs Flashdisk",
+      "filename": "15_Pindah_File_PC_vs_Flashdisk",
+      "folder": "pindah-file-pc-vs-flashdisk"
+    },
+    {
+      "number": 16,
+      "title": "Password di Wi-Fi Publik",
+      "filename": "16_Password_di_WiFi_Publik",
+      "folder": "wifi-publik-https-tls"
+    },
+    {
+      "number": 17,
+      "title": "Cabut Router 10 Detik",
+      "filename": "17_Cabut_Router_10_Detik",
+      "folder": "cabut-router-10-detik"
+    },
+    {
+      "number": 18,
+      "title": "Buka File Teks Notepad Hang",
+      "filename": "18_Buka_File_Teks_Notepad_Hang",
+      "folder": "buka-file-teks-notepad-hang"
+    },
+    {
+      "number": 19,
+      "title": "Mode Incognito ISP Tahu",
+      "filename": "19_Mode_Incognito_ISP_Tahu",
+      "folder": "mode-incognito-isp-tahu"
+    },
+    {
+      "number": 20,
+      "title": "Gak Ada Kuota. Kok AirDrop Bisa Kirim Video Kilat?",
+      "filename": "20_Cara_Kerja_AirDrop",
+      "folder": "airdrop-wifi-direct"
+    },
+    {
+      "number": 21,
+      "title": "Baru Diobrolin Sebentar. Kok Iklannya Langsung Muncul di HP?",
+      "filename": "21_Kenapa_Iklan_HP_Tahu_Obrolan",
+      "folder": "iklan-hp-ad-tracking"
+    },
+    {
+      "number": 22,
+      "title": "Flashdisk Sisa 20 GB. Kok Dibilang 'File Too Large'?",
+      "filename": "22_Flashdisk_FAT32_Limit_4GB",
+      "folder": "flashdisk-fat32-4gb-limit"
+    },
+    {
+      "number": 23,
+      "title": "Progress Sudah 99%. Kok Copy File Malah Macet Lama?",
+      "filename": "23_Kenapa_Copy_File_Macet_99_Persen",
+      "folder": "copy-file-macet-99-persen"
+    },
+    {
+      "number": 24,
+      "title": "Dibolak-balik Bebas. Kok USB-C Gak Pernah Salah Colok?",
+      "filename": "24_Rahasia_Colokan_USBC_Simetris",
+      "folder": "usb-c-pinout-simetris"
+    },
+    {
+      "number": 25,
+      "title": "Sama-sama Browsing. Kok Paket Data Jauh Lebih Boros Baterai?",
+      "filename": "25_Paket_Data_vs_WiFi_Boros_Baterai",
+      "folder": "paket-data-vs-wifi-baterai"
+    },
+    {
+      "number": 26,
+      "title": "Internet Kencang 100 Mbps. Kok Ping Game Bisa Merah?",
+      "filename": "26_Internet_Kencang_Tapi_Ping_Game_Merah",
+      "folder": "ping-game-bufferbloat"
+    },
+    {
+      "number": 27,
+      "title": "Bawa Powerbank Segede Lipstik. Bye-bye Kabel Kusut!",
+      "filename": "27_Powerbank_Mini_Robot_RT045L",
+      "folder": "powerbank-mini-robot-rt045l"
+    },
+    {
+      "number": 28,
+      "title": "Layar HP Gerak Sendiri Pas Dicas. Kena Hantu?",
+      "filename": "28_Ghost_Touch_Layar_HP_Gerak_Sendiri",
+      "folder": "ghost-touch-charger-hp"
+    },
+    {
+      "number": 29,
+      "title": "Rajin Swipe Close Aplikasi. Kok Baterai Malah Tambah Boros?",
+      "filename": "29_Mitos_Tutup_Aplikasi_Multitasking",
+      "folder": "swipe-close-aplikasi-ram"
+    },
+    {
+      "number": 30,
+      "title": "Speaker Bunyi 'Tit-Tit-Dit' Sebelum HP Dering. Kok Tahu?",
+      "filename": "30_Speaker_Bunyi_Sebelum_HP_Dering",
+      "folder": "speaker-bunyi-hp-gsm"
+    },
+    {
+      "number": 31,
+      "title": "HP Panas di Saku Padahal Layar Mati: Rahasia Wakelock",
+      "filename": "31_HP_Panas_di_Saku_Wakelock",
+      "folder": "hp-panas-saku-wakelock"
+    },
+    {
+      "number": 32,
+      "title": "NGINX: Polisi Lalu Lintas Web Server & Reverse Proxy",
+      "filename": "32_NGINX_Polisi_Lalu_Lintas_Web",
+      "folder": "nginx-reverse-proxy-loadbalancer"
+    },
+    {
+      "number": 33,
+      "title": "PM2: Penjaga Server Node.js yang Pantang Mati",
+      "filename": "33_PM2_Penjaga_Server_NodeJS",
+      "folder": "pm2-nodejs-process-manager"
+    },
+    {
+      "number": 34,
+      "title": "SSL & HTTPS: Rahasia Simbol Gembok Hijau Browser",
+      "filename": "34_SSL_Rahasia_Gembok_Hijau_HTTPS",
+      "folder": "ssl-tls-rahasia-https"
+    },
+    {
+      "number": 35,
+      "title": "Sejarah Git, GitHub & GitLab: Dari Amarah Linus Torvalds",
+      "filename": "35_Sejarah_Git_GitHub_GitLab",
+      "folder": "sejarah-git-github-gitlab"
+    },
+    {
+      "number": 36,
+      "title": "MinIO & AWS S3: Rahasia Object Storage Modern",
+      "filename": "36_MinIO_dan_S3_Object_Storage",
+      "folder": "minio-aws-s3-object-storage"
+    },
+    {
+      "number": 37,
+      "title": "Docker: Solusi Mutlak 'Di Laptop Gue Jalan Tapi di Server Error'",
+      "filename": "37_Docker_Container_Bukan_VM",
+      "folder": "docker-container-vs-vm"
+    },
+    {
+      "number": 38,
+      "title": "Kenapa Laptop Kencang Pas Dicas Tapi HP Malah Lemot?",
+      "filename": "38_Laptop_vs_HP_Saat_Dicas",
+      "folder": "laptop-kencang-charger-vs-hp"
+    },
+    {
+      "number": 39,
+      "title": "Perbedaan RAM dan VRAM: Kenapa Harus Dipisah?",
+      "filename": "39_Perbedaan_RAM_dan_VRAM",
+      "folder": "perbedaan-ram-dan-vram"
+    },
+    {
+      "number": 40,
+      "title": "Perbedaan Layar OLED dan IPS: Mana yang Lebih Bagus?",
+      "filename": "40_Perbedaan_Layar_OLED_dan_IPS",
+      "folder": "perbedaan-oled-dan-ips"
+    },
+    {
+      "number": 41,
+      "title": "Kenapa Cas HP 0–80% Cepat Banget, Tapi 80–100% Lama Parah?",
+      "filename": "41_Kenapa_Cas_HP_80_Sampai_100_Lama",
+      "folder": "kenapa-cas-hp-80-100-lama"
+    },
+    {
+      "number": 42,
+      "title": "Bikin Video Pakai Kode: Rahasia React & Remotion",
+      "filename": "42_Bikin_Video_Pakai_Kode_Remotion",
+      "folder": "video-lewat-kode-react-remotion"
+    },
+    {
+      "number": 43,
+      "title": "Kenapa SSD Dilarang Didefrag? Bahaya di Balik Mitos Lama",
+      "filename": "43_Kenapa_SSD_Dilarang_Didefrag",
+      "folder": "ssd-dilarang-defrag"
+    },
+    {
+      "number": 44,
+      "title": "Kenapa Bluetooth Nyala Bikin Internet Wi-Fi Lemot? Senggolan Frekuensi 2.4 GHz",
+      "filename": "44_Bluetooth_Bikin_WiFi_Lemot",
+      "folder": "bluetooth-bikin-wifi-lemot"
+    },
+    {
+      "number": 45,
+      "title": "Kenapa Kabel HDMI Murah vs Mahal Gambarnya Sama Persis? Mitos Sinyal Digital",
+      "filename": "45_Kabel_HDMI_Murah_vs_Mahal",
+      "folder": "kabel-hdmi-murah-vs-mahal"
+    },
+    {
+      "number": 46,
+      "title": "Ketik Password di Terminal Linux Kok Tidak Muncul Bintang? Fitur Rahasia UNIX",
+      "filename": "46_Password_Terminal_Linux_Gaib",
+      "folder": "terminal-linux-password-gaib"
+    },
+    {
+      "number": 47,
+      "title": "Ritual Klik Kanan -> Refresh di Desktop: Beneran Bikin Kencang? Ini Mitosnya!",
+      "filename": "47_Mitos_Tombol_Refresh_Desktop",
+      "folder": "mitos-refresh-desktop"
+    },
+    {
+      "number": 48,
+      "title": "Kamera HP 108 MP Kok Hasilnya Cuma 12 MP? Rahasia Pixel Binning",
+      "filename": "48_Kamera_108MP_Hasil_12MP",
+      "folder": "kamera-108mp-hasil-12mp"
+    },
+    {
+      "number": 49,
+      "title": "Kenapa Komputer Wajib Shut Down? Bahaya Cabut Colokan Mendadak!",
+      "filename": "49_Kenapa_Harus_Shutdown_Komputer",
+      "folder": "kenapa-harus-shutdown-komputer"
+    },
+    {
+      "number": 50,
+      "title": "Kenapa Pesawat Terbang Wajib Mode Pesawat? Ini Rahasia Teknisnya!",
+      "filename": "50_Kenapa_Wajib_Mode_Pesawat",
+      "folder": "kenapa-wajib-mode-pesawat"
+    },
+    {
+      "number": 51,
+      "title": "Kenapa Layar 120 Hz Sangat Mulus Tapi Bikin Baterai Boros?",
+      "filename": "51_Layar_120Hz_vs_60Hz",
+      "folder": "layar-120hz-vs-60hz"
+    },
+    {
+      "number": 52,
+      "title": "Kenapa Baterai HP Drop & Mati Mendadak di Tempat Dingin?",
+      "filename": "52_Baterai_HP_Drop_Udara_Dingin",
+      "folder": "baterai-hp-drop-udara-dingin"
+    },
+    {
+      "number": 53,
+      "title": "Kenapa Colokan Headphone Punya 2 atau 3 Garis Hitam?",
+      "filename": "53_Colokan_Headphone_Garis_Hitam",
+      "folder": "colokan-headphone-garis-hitam"
+    },
+    {
+      "number": 54,
+      "title": "Kenapa Hardisk NTFS Gak Bisa Ditulis di Mac?",
+      "filename": "54_Hardisk_NTFS_Mac_Read_Only",
+      "folder": "hardisk-ntfs-mac-read-only"
+    },
+    {
+      "number": 55,
+      "title": "Kartu E-Toll Gak Ada Baterai, Kok Bisa Dibaca NFC?",
+      "filename": "55_Kartu_EToll_Induksi_NFC",
+      "folder": "nfc-etoll-induksi-tanpa-baterai"
+    },
+    {
+      "number": 56,
+      "title": "Kenapa Colokan USB-A Selalu Salah 2 Kali?",
+      "filename": "56_Colokan_USBA_Salah_Dua_Kali",
+      "folder": "colokan-usb-a-salah-dua-kali"
+    },
+    {
+      "number": 57,
+      "title": "Bagaimana Komputer Bisa Bikin Angka Acak?",
+      "filename": "57_Komputer_Bikin_Angka_Acak",
+      "folder": "komputer-bikin-angka-acak-random"
+    },
+    {
+      "number": 58,
+      "title": "Kenapa Kabel Casan & Monitor Punya Tonjolan Silinder?",
+      "filename": "58_Tonjolan_Silinder_Kabel_Ferrite_Choke",
+      "folder": "tonjolan-tabung-kabel-ferrite-choke"
+    },
+    {
+      "number": 59,
+      "title": "Kenapa Memori HP Kategori 'Lainnya' Bisa Bengkak?",
+      "filename": "59_Memori_HP_Lainnya_System_Bengkak",
+      "folder": "memori-hp-lainnya-system-storage-bengkak"
+    },
+    {
+      "number": 60,
+      "title": "Kenapa Kamera HP Bisa Lihat Lampu Remote TV Menyala?",
+      "filename": "60_Kamera_HP_Sinar_Remote_TV_IR",
+      "folder": "kamera-hp-lihat-sinar-remote-tv-nir"
+    },
+    {
+      "number": 61,
+      "title": "Kenapa Tombol Huruf 'F' dan 'J' di Keyboard Ada Garis Tonjolan?",
+      "filename": "61_Tonjolan_Keyboard_F_dan_J_Touch_Typing",
+      "folder": "garis-tonjolan-huruf-f-dan-j-keyboard"
+    },
+    {
+      "number": 62,
+      "title": "Bagaimana Sensor Sidik Jari di Bawah Layar HP Tembus Kaca?",
+      "filename": "62_Sensor_Sidik_Jari_Bawah_Layar_OLED",
+      "folder": "sensor-sidik-jari-bawah-layar-oled"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+1
+00:00:01,000 --> 00:00:10,364
+Di balik satu klik di layar ponsel, form input Anda langsung dipecah menjadi paket data HTTP, dibungkus enkripsi TLS, dan meluncur menembus jaringan.
+
+2
+00:00:11,500 --> 00:00:20,820
+Di gerbang API Gateway, enkripsi dibuka, kuota rate-limit dihitung, dan tanda tangan digital JWT diverifikasi untuk memblokir paket berbahaya.
+
+3
+00:00:22,000 --> 00:00:30,422
+Masuk ke backend, teks JSON dibongkar menjadi variabel memori, aturan bisnis divalidasi, dan ORM mencetak kueri SQL terstruktur.
+
+4
+00:00:32,500 --> 00:00:42,653
+Di ruang database, mesin menelusuri indeks B-Tree, mengunci baris data, dan menulis transaksi ke log permanen dengan komit ACID.
+
+5
+00:00:44,500 --> 00:00:53,730
+Hasil baris data dibungkus ulang menjadi respons JSON dua ratus OK, terbang kembali ke browser, dan GPU melukis layar Anda dalam sekejap mata.

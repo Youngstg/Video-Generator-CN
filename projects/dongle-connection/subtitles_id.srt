@@ -1,0 +1,19 @@
+1
+00:00:01,500 --> 00:00:12,960
+Di balik bodi sekecil ujung jari: Komunikasi radio super cepat berlatensi di bawah 1 ms.
+
+2
+00:00:14,460 --> 00:00:24,860
+Sistem 1: Empat pin USB berlapis emas menyalurkan daya 5V dan jabat tangan 12 Mbps.
+
+3
+00:00:26,360 --> 00:00:39,220
+Sistem 2: SoC radio memproses paket, mengunci kristal kuarsa, dan melompat di kanal 2.4 GHz.
+
+4
+00:00:40,720 --> 00:00:52,410
+Sistem 3: Antena mikro tembaga mengubah gelombang radio menjadi sinyal berkecepatan cahaya.
+
+5
+00:00:53,610 --> 00:00:59,810
+Setiap klik tiba seketika tanpa kabel yang terlihat. Sebentar, paham kan sekarang?

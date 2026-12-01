@@ -1,0 +1,15 @@
+1
+00:00:06,400 --> 00:00:15,950
+Pernah bertanya-tanya, apa yang sebenarnya ada di balik lempeng logam CPU kamu? Ini adalah cetak biru mikroskopis dari prosesor, otak komputasi modern.
+
+2
+00:00:16,300 --> 00:00:26,840
+Di sinilah komando dijalankan: inti eksekusi berkecepatan tinggi. Jutaan transistor memproses instruksi logika dan hitungan matematika dalam hitungan nanodetik.
+
+3
+00:00:27,200 --> 00:00:37,690
+Tepat di sampingnya, terbentang matriks memori cache berkecepatan kilat—menjaga data paling penting selalu siap saji tanpa perlu menunggu antrean RAM.
+
+4
+00:00:38,200 --> 00:00:48,170
+Dihubungkan oleh miliaran jalur tembaga renik dan kontroler memori terpadu, kepingan silikon kecil ini mengendalikan setiap denyut dunia digital kita.

@@ -1,0 +1,84 @@
+{
+  "plate_no": "Pl. LIX",
+  "series": "Philosophia Mechanica · De Re Computandi",
+  "title": "The Graphics Processor",
+  "latin": "Processor Graphicus Dedicatus",
+  "subject": "gpu",
+  "details": [
+    {
+      "name": "Arithmetic Core Array",
+      "latin": "vectores arithmetici",
+      "note": "Ribuan inti komputasi paralel bekerja serentak.",
+      "focus": "cores"
+    },
+    {
+      "name": "Tensor Matrix Engine",
+      "latin": "reticulum tensurarum",
+      "note": "Kisi unit pengali dimensi memproses data kecerdasan buatan.",
+      "focus": "tensor"
+    },
+    {
+      "name": "High-Bandwidth Stack",
+      "latin": "memoria stratorum",
+      "note": "Jalur silikon vertikal mengalirkan petabyte data visual instan.",
+      "focus": "vram"
+    }
+  ],
+  "colors": [
+    {
+      "region": "cores",
+      "color": "#d48b28"
+    },
+    {
+      "region": "tensor",
+      "color": "#d9534f"
+    },
+    {
+      "region": "vram",
+      "color": "#40739e"
+    },
+    {
+      "region": "bus",
+      "color": "#2f5c78"
+    }
+  ],
+  "caption": "Engraved from Microscopic Specimen · 4-Nanometre Lithography",
+  "signature": {
+    "left": "Antigravity del.",
+    "right": "Opuscar sculp."
+  },
+  "voice": {
+    "provider": "Gemini 3.8 Flash TTS",
+    "voice": "Kore",
+    "speed": 1.0,
+    "lines": [
+      {
+        "id": "line1",
+        "text": "Pernah bayangin isi jeroan GPU? Ini cetak biru mikroskopis dari prosesor grafis, mesin yang menghidupkan dunia visual kita."
+      },
+      {
+        "id": "line2",
+        "text": "Kuncinya ada di ribuan inti komputasi paralel. Mereka bekerja serentak, memecah kalkulasi rumit jadi jutaan keping instan."
+      },
+      {
+        "id": "line3",
+        "text": "Di sampingnya, ada mesin matriks tensor—jantung dari kecerdasan buatan yang melipatgandakan data dalam satu hembusan."
+      },
+      {
+        "id": "line4",
+        "text": "Tersambung pita memori super cepat dan jalur tembaga renik, pelat silikon ini mengalirkan jutaan piksel langsung ke mata kamu."
+      }
+    ]
+  },
+  "end": {
+    "film_title": "The Graphics Processor",
+    "subtitle": "Philosophia Mechanica · Pl. LIX",
+    "closing": [
+      "Dari jutaan kalkulasi renik,",
+      "tercipta semesta visual di hadapan kita."
+    ],
+    "finis": "— Finis —",
+    "tagline": "Sampai jumpa di eksplorasi berikutnya."
+  },
+  "nat_size_label": "Natural size"
+}

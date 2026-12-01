@@ -1,0 +1,15 @@
+1
+00:00:06,400 --> 00:00:12,500
+Pelat 59. Prosesor grafis khusus: lempeng silikon monolitik berukir mikroskopis.
+
+2
+00:00:12,600 --> 00:00:18,500
+Gambar satu. Ribuan unit aritmatika, tersusun paralel memecah satu komputasi mustahil.
+
+3
+00:00:18,600 --> 00:00:25,000
+Gambar dua. Kisi matriks tensor, menghitung vektor multi-dimensi dalam satu hembusan serempak.
+
+4
+00:00:26,500 --> 00:00:32,500
+Terbasuh jalur tembaga dan pita memori ultra-lebar, pelat silikon ini menghidupkan cahaya mesin.

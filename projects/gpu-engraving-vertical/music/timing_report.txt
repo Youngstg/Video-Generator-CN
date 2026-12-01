@@ -1,0 +1,67 @@
+Timing check (onset = first 30% rise from local trough to local peak in [t-60 ms, t+120 ms], measured on the rendered stem; tol ±0.042 s = 1 frame @24fps)
+
+OK   1.8750s  got  1.8730s  err   -2.0 ms  (rise 157.2 dB)  pickup 1: harpsichord A4
+OK   2.1875s  got  2.1855s  err   -2.0 ms  (rise 34.2 dB)  pickup 2: harpsichord C#5
+OK   2.5000s  got  2.4990s  err   -1.0 ms  (rise 171.3 dB)  bar 2 downbeat: print pulled (tutti D accent)
+OK   5.0000s  got  5.0030s  err   +3.0 ms  (rise 26.3 dB)  bar 3: 2nd violin 16th pizz hatching enters
+OK   6.2500s  got  6.2500s  err   +0.0 ms  (rise 30.3 dB)  harpsichord flourish starts (title engraved)
+OK   7.5000s  got  7.5130s  err  +13.0 ms  (rise 13.1 dB)  bar 4: flourish lands, full texture
+OK  15.2500s  got 15.2550s  err   +5.0 ms  (rise 160.8 dB)  texture thins: cello A pedal + high harpsichord figure
+OK  16.3000s  got 16.2980s  err   -2.0 ms  (rise 82.5 dB)  ring ting #1 (violin pizz A6 + harpsichord A5)
+OK  17.1500s  got 17.1490s  err   -1.0 ms  (rise 35.8 dB)  rising line #1 starts
+OK  18.4625s  got 18.4605s  err   -2.0 ms  (rise 31.0 dB)  rising line #1 top note
+OK  18.6500s  got 18.6720s  err  +22.0 ms  (rise 61.4 dB)  landing #1: low cello + bass pizz D
+OK  23.7500s  got 23.7560s  err   +6.0 ms  (rise 162.9 dB)  bar 7: second detail begins (Em7 downbeat)
+OK  24.2500s  got 24.2480s  err   -2.0 ms  (rise 62.6 dB)  ring ting #2 (violin pizz B6)
+OK  24.5500s  got 24.5440s  err   -6.0 ms  (rise 14.1 dB)  rising line #2 starts
+OK  25.5500s  got 25.5710s  err  +21.0 ms  (rise 41.0 dB)  landing #2: low cello + bass pizz D
+OK  33.2500s  got 33.2480s  err   -2.0 ms  (rise 152.6 dB)  third detail: thins to cello A pedal (+ harpsichord A2 / E5 figure)
+OK  33.7500s  got 33.7480s  err   -2.0 ms  (rise 78.7 dB)  ring ting #3 (violin pizz A6)
+OK  33.8750s  got 33.8730s  err   -2.0 ms  (rise 24.1 dB)  1st violin pizz melody begins
+OK  35.3500s  got 35.3560s  err   +6.0 ms  (rise 56.6 dB)  landing #3: low cello + bass pizz G
+OK  36.0625s  got 36.0665s  err   +4.0 ms  (rise 28.9 dB)  gentle lift (swell into bar 10)
+OK  37.5000s  got 37.4970s  err   -3.0 ms  (rise 29.5 dB)  harpsichord descending run starts
+OK  38.5938s  got 38.5908s  err   -3.0 ms  (rise  8.7 dB)  run last note A4 (short) -> dead stop by 25.0
+OK  40.0000s  got 40.0116s  err  +11.6 ms  (rise  0.0 dB)  FIRST BOWED NOTE: strings enter pp on D (cellos/violas/violins)
+OK  45.0000s  got 45.0020s  err   +2.0 ms  (rise 40.1 dB)  perfect cadence V-I: tonic D lands (harpsichord roll + bass pizz + bowed D)
+OK  47.5000s  got 47.4990s  err   -1.0 ms  (rise 153.7 dB)  wink: soft violin pizz D6
+OK  49.3750s  got 49.3770s  err   +2.0 ms  (rise 152.1 dB)  end card: soft harpsichord tonic, fade begins
+
+Against the brief cue map (nearest measured accent):
+OK  map  1.8750s  <-  1.8730s  err   -2.0 ms  pickup 1: harpsichord A4
+OK  map  2.1875s  <-  2.1855s  err   -2.0 ms  pickup 2: harpsichord C#5
+OK  map  2.5000s  <-  2.4990s  err   -1.0 ms  bar 2 downbeat: print pulled (tutti D accent)
+OK  map  5.0000s  <-  5.0030s  err   +3.0 ms  bar 3: 2nd violin 16th pizz hatching enters
+OK  map  6.2500s  <-  6.2500s  err   +0.0 ms  harpsichord flourish starts (title engraved)
+OK  map  7.5000s  <-  7.5130s  err  +13.0 ms  bar 4: flourish lands, full texture
+OK  map 15.2500s  <- 15.2550s  err   +5.0 ms  texture thins: cello A pedal + high harpsichord figure
+OK  map 16.3000s  <- 16.2980s  err   -2.0 ms  ring ting #1 (violin pizz A6 + harpsichord A5)
+OK  map 17.1500s  <- 17.1490s  err   -1.0 ms  rising line #1 starts
+OK  map 18.4625s  <- 18.4605s  err   -2.0 ms  rising line #1 top note
+OK  map 18.6500s  <- 18.6720s  err  +22.0 ms  landing #1: low cello + bass pizz D
+OK  map 23.7500s  <- 23.7560s  err   +6.0 ms  bar 7: second detail begins (Em7 downbeat)
+OK  map 24.2500s  <- 24.2480s  err   -2.0 ms  ring ting #2 (violin pizz B6)
+OK  map 24.5500s  <- 24.5440s  err   -6.0 ms  rising line #2 starts
+OK  map 25.5500s  <- 25.5710s  err  +21.0 ms  landing #2: low cello + bass pizz D
+OK  map 33.2500s  <- 33.2480s  err   -2.0 ms  third detail: thins to cello A pedal (+ harpsichord A2 / E5 figure)
+OK  map 33.7500s  <- 33.7480s  err   -2.0 ms  ring ting #3 (violin pizz A6)
+OK  map 33.8750s  <- 33.8730s  err   -2.0 ms  1st violin pizz melody begins
+OK  map 35.3500s  <- 35.3560s  err   +6.0 ms  landing #3: low cello + bass pizz G
+OK  map 36.0625s  <- 36.0665s  err   +4.0 ms  gentle lift (swell into bar 10)
+OK  map 37.5000s  <- 37.4970s  err   -3.0 ms  harpsichord descending run starts
+OK  map 38.5938s  <- 38.5908s  err   -3.0 ms  run last note A4 (short) -> dead stop by 25.0
+OK  map 40.0000s  <- 40.0116s  err  +11.6 ms  FIRST BOWED NOTE: strings enter pp on D (cellos/violas/violins)
+OK  map 45.0000s  <- 45.0020s  err   +2.0 ms  perfect cadence V-I: tonic D lands (harpsichord roll + bass pizz + bowed D)
+OK  map 47.5000s  <- 47.4990s  err   -1.0 ms  wink: soft violin pizz D6
+OK  map 49.3750s  <- 49.3770s  err   +2.0 ms  end card: soft harpsichord tonic, fade begins
+
+Silence 0.0–1.87 s: peak -240.0 dBFS
+Silence 38.75–40.00 s: peak -240.0 dBFS
+Pickup ring 2.0–2.18 s: peak -31.1 dBFS; 2.3–2.49 s: peak -28.2 dBFS
+Tail 55.2–56.2 s: peak -240.0 dBFS
+Bowed stem silent before 26.25: peak -163.4 dBFS; first bowed sample above -100 dB at 40.0116 s
+Bowed stem reaches -50 dBFS at 40.1648 s, -40 dBFS at 40.2668 s
+Per-bar RMS (dBFS): b1:-35 b2:-19 b3:-20 b4:-19 b5:-78 b6:-171 b7:-25 b8:-20 b9:-28 b10:-23 b11:-20 b12:-27 b13:-171 b14:-28 b15:-21 b16:-22 b17:-26 b18:-22 b19:-19 b20:-21 b21:-36 b22:-157
+Mix: 56.250 s, 2 ch, 48000 Hz, peak -1.20 dBFS, integrated -18.0 LUFS
+
+ALL CUES WITHIN TOLERANCE

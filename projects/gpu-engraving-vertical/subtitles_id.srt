@@ -1,0 +1,15 @@
+1
+00:00:06,400 --> 00:00:15,160
+Pernah bayangin isi jeroan GPU? Ini cetak biru mikroskopis dari prosesor grafis, mesin yang menghidupkan dunia visual kita.
+
+2
+00:00:15,550 --> 00:00:23,660
+Kuncinya ada di ribuan inti komputasi paralel. Mereka bekerja serentak, memecah kalkulasi rumit jadi jutaan keping instan.
+
+3
+00:00:24,050 --> 00:00:32,940
+Di sampingnya, ada mesin matriks tensor—jantung dari kecerdasan buatan yang melipatgandakan data dalam satu hembusan.
+
+4
+00:00:33,650 --> 00:00:41,590
+Tersambung pita memori super cepat dan jalur tembaga renik, pelat silikon ini mengalirkan jutaan piksel langsung ke mata kamu.

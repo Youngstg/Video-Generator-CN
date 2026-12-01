@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>rohit267 / net-merge — Dark Tech Keynote</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('./fonts/Inter.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('./fonts/JetBrainsMono.ttf') format('truetype');
+      font-weight: 100 800;
+      font-style: normal;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #08090C;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

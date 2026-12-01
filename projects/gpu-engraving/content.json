@@ -1,0 +1,82 @@
+{
+  "plate_no": "Pl. LIX",
+  "series": "Philosophia Mechanica · De Re Computandi",
+  "title": "The Graphics Processor",
+  "latin": "Processor Graphicus Dedicatus",
+  "subject": "gpu",
+  "details": [
+    {
+      "name": "Arithmetic Core Array",
+      "latin": "vectores arithmetici",
+      "note": "Thousands of microscopic logic gates calculating in lockstep.",
+      "focus": "cores"
+    },
+    {
+      "name": "Tensor Matrix Engine",
+      "latin": "reticulum tensurarum",
+      "note": "A lattice of dot-product units multiplying multidimensional spaces.",
+      "focus": "tensor"
+    },
+    {
+      "name": "High-Bandwidth Stack",
+      "latin": "memoria stratorum",
+      "note": "Vertical silicon vias streaming petabytes of visual data.",
+      "focus": "vram"
+    }
+  ],
+  "colors": [
+    {
+      "region": "cores",
+      "color": "#d48b28"
+    },
+    {
+      "region": "tensor",
+      "color": "#d9534f"
+    },
+    {
+      "region": "vram",
+      "color": "#40739e"
+    },
+    {
+      "region": "bus",
+      "color": "#2f5c78"
+    }
+  ],
+  "caption": "Engraved from Microscopic Specimen · 4-Nanometre Lithography",
+  "signature": {
+    "left": "Antigravity del.",
+    "right": "Opuscar sculp."
+  },
+  "voice": {
+    "voice": "en-GB-RyanNeural",
+    "speed": 0.96,
+    "lines": [
+      {
+        "id": "line1",
+        "text": "Plate fifty-nine. The dedicated graphics processor: an intricate monolithic die of etched silicon."
+      },
+      {
+        "id": "line2",
+        "text": "Figure one. Thousands of arithmetic units, arrayed in parallel to divide a single impossible task."
+      },
+      {
+        "id": "line3",
+        "text": "Figure two. The tensor matrix lattice, computing multidimensional vectors in one synchronous breath."
+      },
+      {
+        "id": "line4",
+        "text": "Bathed in copper traces and high-bandwidth channels, the silicon plate brings light to the machine."
+      }
+    ]
+  },
+  "end": {
+    "film_title": "The Graphics Processor, Plate LIX",
+    "style_name": "Copperplate Engraving",
+    "credits": [
+      "Voice · Edge TTS (en-GB-RyanNeural)",
+      "Type · Bodoni Moda · Pinyon Script (OFL)",
+      "Score & Sound · Written in code"
+    ]
+  },
+  "nat_size_label": "Natural size"
+}

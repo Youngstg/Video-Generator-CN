@@ -1,0 +1,39 @@
+Dark Tech Keynote · 9Router
+Style: Dark Tech Keynote (dark-keynote / 深色科技发布会)
+Film: 9Router — The Intelligent Local AI Gateway & Fallback Router
+Format: 1080x1920 (9:16 Vertical) @ 24 fps
+Audio: EBU R128 mastered to -14.0 LUFS, 48 kHz stereo
+
+PRODUCED BY:
+LemoLab × Antigravity Video Engine
+
+DIRECTION & SCRIPT:
+Lemo-Opuscar Studio Director
+
+REPOSITORY & TOPIC:
+- Repository: decolua/9router (Open Source, MIT)
+- Subject: Local AI Gateway, Reverse Proxy & Multi-Model Smart 3-Tier Fallback Router
+- Default Port: http://localhost:20128/v1
+
+VISUAL ENGINE & SHADERS:
+- Dark Tech Keynote procedural Canvas 2D engine
+- Near-black radial stage with hairline grid (48 px module)
+- 3 surface steps with top edge highlights & soft shadows
+- Central 9Router Core Hub with expanding pulse wave rings
+- Universal Multi-Model Matrix (Claude 3.5 Sonnet, GPT-4o, DeepSeek V3, Gemini 1.5 Pro, Llama 3.3)
+- Live 3-Tier Auto-Fallback stream failover
+- Giant stat scramble locked to "0 ms"
+- Keynote bottom toast subtitles with Electric Lime speaking dot
+
+AUDIO PRODUCTION & FOLEY:
+- Voice Narration: Indonesian Tech Keynote Documentary (Edge TTS ArdiNeural, 48 kHz Stereo)
+- High-speed terminal typing clicks and glitch impact
+- Complete digital silence during 429 crash
+- Gateway boot sub-bass drop and terminal return thump
+- Model matrix snap-grid card sweeps and harmonic chimes
+- Minimalist marimba and sine pulse ostinato score
+- EBU R128 loudness normalization to -14.0 LUFS
+
+TYPOGRAPHY & FONTS:
+- Inter (Rasmus Andersson, OFL)
+- JetBrains Mono (JetBrains, OFL)

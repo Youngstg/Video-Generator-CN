@@ -1,0 +1,42 @@
+[
+  {
+    "id": "v1",
+    "start": 1.2,
+    "end": 11.57,
+    "dur": 10.37,
+    "text": "Tahun seribu delapan ratus tiga puluh sembilan, manusia berhasil mengunci cahaya untuk pertama kalinya. Mari kita bedah cetak biru kamera pertama di dunia.",
+    "sub": "Paris, 1839: Manusia pertama kali mengunci cahaya. Inilah cetak biru kamera pertama di dunia."
+  },
+  {
+    "id": "v2",
+    "start": 12.77,
+    "end": 21.7,
+    "dur": 8.93,
+    "text": "Dirancang oleh Louis Daguerre, kamera ini menggunakan dua kotak kayu mahoni yang saling bergeser untuk mengatur fokus secara presisi.",
+    "sub": "FIG. 1: Dua kotak kayu mahoni geser untuk pengaturan fokus manual presisi."
+  },
+  {
+    "id": "v3",
+    "start": 22.9,
+    "end": 32.23,
+    "dur": 9.33,
+    "text": "Di bagian depan, terpasang lensa akromatik buatan Charles Chevalier dengan rana pelat kuningan yang dibuka manual selama belasan menit.",
+    "sub": "FIG. 2: Lensa akromatik Chevalier f/14 & rana kuningan putar manual."
+  },
+  {
+    "id": "v4",
+    "start": 33.43,
+    "end": 42.76,
+    "dur": 9.33,
+    "text": "Berkas cahaya membalik melewati celah diafragma, memproyeksikan bayangan terbalik ke pelat tembaga berlapis perak peka cahaya.",
+    "sub": "FIG. 3: Berkas cahaya membalik, menyinari pelat tembaga berlapis perak."
+  },
+  {
+    "id": "v5",
+    "start": 49.5,
+    "end": 54.67,
+    "dur": 5.17,
+    "text": "Inilah kelahiran fotografi modern. Sebentar, paham kan sekarang?",
+    "sub": "Kelahiran fotografi modern. Sebentar, paham kan sekarang?"
+  }
+]

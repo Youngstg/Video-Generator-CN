@@ -1,0 +1,20 @@
+1
+00:00:01,000 --> 00:00:11,360
+Satu lempeng kaca tiga dimensi terpoles presisi membungkus fusi dunia digital dan fisik: Apple Vision Pro.
+
+2
+00:00:13,000 --> 00:00:23,400
+Optik pancake katadioptrik dan dua layar mikro-OLED: 23 juta piksel memadatkan ketajaman 4K per mata.
+
+3
+00:00:26,500 --> 00:00:36,890
+Arsitektur cip ganda M2 dan R1: Mengolah 12 kamera dan sensor dalam 12 milidetik secepat kedipan mata.
+
+4
+00:00:41,000 --> 00:00:50,290
+Pemetaan akustik ruang dan audio ray tracing menghadirkan suara spasial yang menyatu dengan lingkungan.
+
+5
+00:00:53,000 --> 00:01:01,960
+Bukan sekadar layar, melainkan kanvas komputasi spasial murni: Mengubah interaksi digital selamanya.
+

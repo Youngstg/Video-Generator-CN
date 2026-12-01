@@ -1,0 +1,11 @@
+# CREDITS: The Assembly-Line of a Web Request
+*Alur Aplikasi: Dari Input Pengguna ke Database dan Kembali*
+
+- **Visual Style:** Assembly-Line Diagram (Fritz Kahn & Nigel Holmes grammar)
+- **Engine:** SVG Vector Rendering in Code (HTML5 / Vanilla JavaScript Canvas & SVG)
+- **Director & Production:** Antigravity AI
+- **Voice Narration:** Google Gemini TTS (`voiceName: "Kore"`, Indonesian)
+- **Foley & Sound Design:** Procedural Audio Synthesis (NumPy, SciPy, SoundFile)
+- **Color Palette:** Palette A "Night Shift" (Paper `#F2ECE0`, Indigo Ground `#24345A`, Ochre `#F3B23A`, Vermilion `#E04A2F`, Blush `#EE9F87`, Teal `#2E8D87`)
+- **Typography:** OFL Fonts (Big Shoulders Display / Impact, Archivo / Inter, JetBrains Mono)
+- **Output Specifications:** 1080×1920 (9:16 Vertical), 24 fps, 60.00 seconds, Stereo 48 kHz, −14.0 LUFS

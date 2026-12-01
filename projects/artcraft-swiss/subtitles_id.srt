@@ -1,0 +1,23 @@
+1
+00:00:00,500 --> 00:00:12,460
+Bayangkan software sekelas Photoshop & Figma, tanpa langganan, di bawah 100 MB, murni Rust. Kenalkan: ArtCraft.
+
+2
+00:00:13,500 --> 00:00:20,540
+Pertama, buang web wrapper. Tidak ada Chromium atau Electron yang membebani memori.
+
+3
+00:00:21,500 --> 00:00:31,700
+Kedua, rekonstruksi seluruh suite: FigCraft, PhotoCraft, FilmCraft, hingga GridCraft.
+
+4
+00:00:33,000 --> 00:00:43,040
+Ketiga, integrasi kecerdasan buatan. Setiap aplikasi digerakkan langsung oleh AI agent via MCP.
+
+5
+00:00:44,500 --> 00:00:51,460
+Hasilnya: nol rupiah, nol pelacakan cloud, dan performa natif instan.
+
+6
+00:00:53,000 --> 00:00:57,480
+Cek ArtCraft di GitHub. Sebentar, paham kan sekarang?

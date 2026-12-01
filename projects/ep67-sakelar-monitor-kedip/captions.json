@@ -1,0 +1,55 @@
+{
+  "episode": [
+    [
+      "Pernah gak saat kamu menyalakan sakelar",
+      "lampu ruangan atau kipas angin, layar",
+      "monitor komputer kamu tiba-tiba blank hitam",
+      "selama satu detik lalu nyala lagi?",
+      "Tenang, monitormu tidak rusak!"
+    ],
+    [
+      "Banyak yang mengira ada korsleting atau",
+      "voltase listrik rumah anjlok drop drastis.",
+      "Tapi anehnya, lampu PC tetap menyala normal",
+      "dan monitor tidak mati total, cuma layarnya",
+      "yang mendadak kedip gelap sesaat."
+    ],
+    [
+      "Kuncinya ada di sakelar dindingmu.",
+      "Saat sakelar ditekan, kontak tembaga di",
+      "dalamnya melompatkan percikan bunga api",
+      "listrik mikro yang tak terlihat mata."
+    ],
+    [
+      "Percikan ini melepaskan ledakan gelombang",
+      "interferensi elektromagnetik berfrekuensi",
+      "tinggi ke udara. Sialnya, kabel HDMI atau",
+      "DisplayPort murah tidak punya pelindung",
+      "aluminium foil yang rapat, sehingga",
+      "gelombang liar ini tembus dan merusak",
+      "sinyal visual digital!"
+    ],
+    [
+      "Sinyal video modern mengirim data puluhan",
+      "gigabit per detik dengan ketukan clock yang",
+      "sangat presisi. Begitu ada sinyal liar yang",
+      "merusak paket data, monitor langsung",
+      "memutus layar sementara untuk sinkronisasi",
+      "ulang handshake tampilan."
+    ],
+    [
+      "Solusinya sangat murah: gunakan kabel HDMI",
+      "atau DisplayPort certified dengan",
+      "triple-layer shielding tebal, pasang",
+      "silinder ferrite choke di kabel, atau",
+      "pisahkan colokan monitor ke jalur",
+      "stopkontak yang berbeda."
+    ],
+    [
+      "Jadi, monitor kedip itu bukan tanda monitor",
+      "mau rusak, melainkan bukti kabelmu bocor",
+      "dari gelombang sakelar liar.",
+      "Sekarang kamu paham!"
+    ]
+  ]
+}

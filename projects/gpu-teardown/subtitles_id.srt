@@ -1,0 +1,27 @@
+1
+00:00:00,400 --> 00:00:05,589
+Pernah lihat apa yang ada di balik kartu grafis raksasa ini? Mari kita bongkar.
+
+2
+00:00:05,500 --> 00:00:14,929
+Ada lima lapisan utama: penutup kipas, pendingin, pelat, sirkuit, dan pelat belakang.
+
+3
+00:00:15,000 --> 00:00:23,070
+Panas diserap ruang uap tembaga murni, lalu dialirkan ke ratusan sirip aluminium.
+
+4
+00:00:23,250 --> 00:00:33,039
+Inilah jantungnya: chip silikon monster dengan 76,3 miliar transistor (608 mm²).
+
+5
+00:00:33,250 --> 00:00:42,000
+Dikelilingi 24 GB memori GDDR6X super cepat, dan 24 fase daya penstabil arus.
+
+6
+00:00:42,500 --> 00:00:48,130
+Dipadatkan kembali ke dalam bodi 3-slot sepanjang 304 milimeter.
+
+7
+00:00:48,750 --> 00:00:54,500
+Teknologi luar biasa di tangan kamu. Sebentar, paham kan sekarang?

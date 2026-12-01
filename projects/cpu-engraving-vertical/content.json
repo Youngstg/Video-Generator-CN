@@ -1,0 +1,80 @@
+{
+  "plate_no": "Pl. LX",
+  "series": "Philosophia Mechanica · De Re Computandi",
+  "title": "The Microprocessor",
+  "latin": "Processor Centralis Digitalis",
+  "subject": "cpu",
+  "details": [
+    {
+      "name": "Arithmetic Core Array",
+      "latin": "vectores executionis",
+      "note": "Inti eksekusi logika dan kalkulasi aritmatika kilat.",
+      "focus": "cores"
+    },
+    {
+      "name": "L3 Shared Cache Matrix",
+      "latin": "reticulum memoriae velox",
+      "note": "Matriks memori SRAM berkecepatan nanodetik.",
+      "focus": "cache"
+    },
+    {
+      "name": "Integrated System Agent",
+      "latin": "moderator systematis",
+      "note": "Kontroler memori DDR dan jembatan data utama.",
+      "focus": "sysagent"
+    }
+  ],
+  "colors": [
+    {
+      "region": "cores",
+      "color": "#d48b28"
+    },
+    {
+      "region": "cache",
+      "color": "#d9534f"
+    },
+    {
+      "region": "sysagent",
+      "color": "#40739e"
+    }
+  ],
+  "caption": "Engraved from Microscopic Specimen · 3-Nanometre Lithography",
+  "signature": {
+    "left": "Antigravity del.",
+    "right": "Opuscar sculp."
+  },
+  "voice": {
+    "provider": "Gemini 3.8 Flash TTS",
+    "voice": "Kore",
+    "speed": 1.0,
+    "lines": [
+      {
+        "id": "line1",
+        "text": "Pernah bertanya-tanya, apa yang sebenarnya ada di balik lempeng logam CPU kamu? Ini adalah cetak biru mikroskopis dari prosesor, otak komputasi modern."
+      },
+      {
+        "id": "line2",
+        "text": "Di sinilah komando dijalankan: inti eksekusi berkecepatan tinggi. Jutaan transistor memproses instruksi logika dan hitungan matematika dalam hitungan nanodetik."
+      },
+      {
+        "id": "line3",
+        "text": "Tepat di sampingnya, terbentang matriks memori cache berkecepatan kilat—menjaga data paling penting selalu siap saji tanpa perlu menunggu antrean RAM."
+      },
+      {
+        "id": "line4",
+        "text": "Dihubungkan oleh miliaran jalur tembaga renik dan kontroler memori terpadu, kepingan silikon kecil ini mengendalikan setiap denyut dunia digital kita."
+      }
+    ]
+  },
+  "end": {
+    "film_title": "The Microprocessor",
+    "subtitle": "Philosophia Mechanica · Pl. LX",
+    "closing": [
+      "Dari miliaran transistor renik,",
+      "tercipta kecerdasan di era digital."
+    ],
+    "finis": "— Finis —",
+    "tagline": "Sampai jumpa di eksplorasi berikutnya."
+  },
+  "nat_size_label": "Natural size"
+}

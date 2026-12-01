@@ -1,0 +1,2 @@
+#!/bin/sh
+b2sum "$@" | cut -d' ' -f1

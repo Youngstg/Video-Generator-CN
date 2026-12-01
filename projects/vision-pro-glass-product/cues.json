@@ -1,0 +1,47 @@
+[
+  {
+    "id": "v1",
+    "lead": "OPTIK TIGA DIMENSI",
+    "t0": 1.0,
+    "t1": 11.36,
+    "dur": 10.36,
+    "text": "Satu lempeng kaca tiga dimensi terpoles presisi, membungkus fusi dunia digital dan fisik. Kenalkan Apple Vision Pro, komputer spasial revolusioner.",
+    "sub": "Satu lempeng kaca tiga dimensi terpoles presisi membungkus fusi dunia digital dan fisik: Apple Vision Pro."
+  },
+  {
+    "id": "v2",
+    "lead": "RESOLUSI MIKRO-OLED",
+    "t0": 13.0,
+    "t1": 23.4,
+    "dur": 10.4,
+    "text": "Melalui optik pancake tiga elemen, dua layar mikro-OLED memuat dua puluh tiga juta piksel. Memadatkan ketajaman lebih dari empat K ke setiap mata Anda.",
+    "sub": "Optik pancake katadioptrik dan dua layar mikro-OLED: 23 juta piksel memadatkan ketajaman 4K per mata."
+  },
+  {
+    "id": "v3",
+    "lead": "ARSITEKTUR CIP GANDA",
+    "t0": 26.5,
+    "t1": 36.89,
+    "dur": 10.39,
+    "text": "Didukung arsitektur cip ganda M dua dan R satu khusus. Mengolah data dua belas kamera dan lima sensor dalam dua belas milidetik secepat kedipan mata.",
+    "sub": "Arsitektur cip ganda M2 dan R1: Mengolah 12 kamera dan sensor dalam 12 milidetik secepat kedipan mata."
+  },
+  {
+    "id": "v4",
+    "lead": "AUDIO RAY TRACING",
+    "t0": 41.0,
+    "t1": 50.29,
+    "dur": 9.29,
+    "text": "Pemetaan akustik ruang dan audio ray tracing menghadirkan suara spasial yang membaur alami, seolah bersumber langsung dari lingkungan fisik Anda.",
+    "sub": "Pemetaan akustik ruang dan audio ray tracing menghadirkan suara spasial yang menyatu dengan lingkungan."
+  },
+  {
+    "id": "v5",
+    "lead": "ERA KOMPUTASI SPASIAL",
+    "t0": 53.0,
+    "t1": 61.96,
+    "dur": 8.96,
+    "text": "Bukan sekadar penampil layar, melainkan kanvas komputasi spasial tanpa batas. Mengubah cara kita berinteraksi dengan dunia selamanya.",
+    "sub": "Bukan sekadar layar, melainkan kanvas komputasi spasial murni: Mengubah interaksi digital selamanya."
+  }
+]

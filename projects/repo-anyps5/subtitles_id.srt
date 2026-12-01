@@ -1,0 +1,23 @@
+1
+00:00:00,500 --> 00:00:06,410
+PlayStation 5 di PC tanpa emulator? Kenapa banyak yang mengira mustahil?
+
+2
+00:00:06,800 --> 00:00:14,110
+Emulator biasa terjebak menerjemahkan ribuan syscall dan instruksi asing yang berat.
+
+3
+00:00:14,500 --> 00:00:23,730
+Tapi AnyPS5 beda. Ini Ahead-of-Time Relinker yang memotong semua hambatan itu.
+
+4
+00:00:24,200 --> 00:00:31,430
+NID sistem di-patch, shader RDNA 2 diubah ke SPIR-V Vulkan, langsung menyatu ke PC.
+
+5
+00:00:32,000 --> 00:00:38,400
+Hasilnya: nol persen overhead. Game berjalan murni sebagai native executable!
+
+6
+00:00:39,000 --> 00:00:43,610
+Cek AnyPS5 di GitHub. Sebentar, paham kan sekarang?

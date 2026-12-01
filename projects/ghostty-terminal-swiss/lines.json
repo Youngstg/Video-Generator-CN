@@ -1,0 +1,50 @@
+[
+  {
+    "id": "v1",
+    "lead": "FENOMENA GHOSTTY",
+    "start": 1.0,
+    "end": 12.28,
+    "text": "Setelah membangun HashiCorp, Mitchell Hashimoto kembali ke baris kode untuk menciptakan mahakarya baru. Kenalkan: Ghostty, terminal emulator yang sedang mengguncang komunitas developer dunia.",
+    "sub": "Setelah membangun HashiCorp, Mitchell Hashimoto kembali menciptakan mahakarya baru: Ghostty, terminal emulator kelas dunia."
+  },
+  {
+    "id": "v2",
+    "lead": "ATURAN 01 / 04",
+    "start": 15.0,
+    "end": 27.03,
+    "text": "Aturan satu. Dibangun murni dengan bahasa Zig. Tanpa alur tersembunyi, tanpa garbage collector, dan seluruh alokasi memori dikendalikan secara eksplisit lewat arena allocator.",
+    "sub": "Aturan satu. Dibangun murni bahasa Zig: tanpa alur tersembunyi, tanpa garbage collector, memori dikendalikan eksplisit lewat arena allocator."
+  },
+  {
+    "id": "v3",
+    "lead": "ATURAN 02 / 04",
+    "start": 29.0,
+    "end": 40.43,
+    "text": "Aturan dua. Interoperabilitas C tanpa jembatan FFI. Compiler Zig mengimpor pustaka HarfBuzz dan FreeType secara langsung ke dalam biner dengan overhead nol nanodetik.",
+    "sub": "Aturan dua. Interoperabilitas C tanpa FFI: Zig mengimpor pustaka HarfBuzz dan FreeType langsung dengan overhead nol nanodetik."
+  },
+  {
+    "id": "v4",
+    "lead": "ATURAN 03 / 04",
+    "start": 43.0,
+    "end": 55.81,
+    "text": "Aturan tiga. Tipografi tanpa cacat. Ghostty merender garis kotak tabel sebagai geometri vektor langsung, bukan font glyph, serta membentuk ligatur kode kompleks lewat mesin HarfBuzz.",
+    "sub": "Aturan tiga. Tipografi tanpa cacat: garis tabel dirender sebagai geometri vektor langsung, serta ligatur kode kompleks via HarfBuzz."
+  },
+  {
+    "id": "v5",
+    "lead": "ATURAN 04 / 04",
+    "start": 59.0,
+    "end": 69.91,
+    "text": "Aturan empat. Akselerasi grafis natif Metal dan OpenGL. Menghasilkan respons ketukan dua milidetik dan pergerakan layar mulus seratus dua puluh frame per detik.",
+    "sub": "Aturan empat. Akselerasi grafis Metal & OpenGL: respons ketukan 2 milidetik dan pergerakan mulus 120 FPS."
+  },
+  {
+    "id": "v6",
+    "lead": "KESIMPULAN",
+    "start": 73.0,
+    "end": 78.7,
+    "text": "Terminal bukan lagi sekadar layar hitam kuno. Ghostty adalah standar baru komputasi modern.",
+    "sub": "Terminal bukan lagi sekadar layar hitam kuno. Ghostty adalah standar baru komputasi modern."
+  }
+]

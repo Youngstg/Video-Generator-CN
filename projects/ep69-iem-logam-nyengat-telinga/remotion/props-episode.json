@@ -1,0 +1,1496 @@
+{
+  "series": {
+    "episode": {
+      "number": 69,
+      "filename": "69_IEM_Logam_Menyengat_Telinga_Dicas",
+      "title": "Earphone Bodi Logam (IEM) Menyengat Daun Telinga Pas Ngecas",
+      "branding": "SEBENTAR, PAHAM.",
+      "theme": {
+        "bg": "#F8FAFC",
+        "ink": "#0F172A",
+        "accent": "#E11D48",
+        "soft": "#FFE4E6",
+        "dark": "#1F0D15"
+      },
+      "scripts": [
+        "Pernah gak saat kamu asyik mendengarkan musik pakai earphone IEM berbodi logam sambil HP atau laptop dicas, tiba-tiba daun telingamu tersengat listrik tajam sampai kaget? Tenang, earphonemu tidak konslet!",
+        "Banyak yang panik mengira kabel earphonenya terkelupas dan menyetrum telinga dengan tegangan tinggi. Tapi anehnya, saat kabel charger HP dicabut, sengatan itu langsung hilang total dan earphone kembali normal.",
+        "Kuncinya ada pada rantai penghantar. Bodi earphone logammu menjadi perpanjangan langsung dari motherboard HP, yang kebetulan sedang dibanjiri muatan listrik liar dari adaptor charger.",
+        "Di dalam charger HP murah, ada kapasitor filter yang membagi tegangan listrik. Karena colokan rumah tidak memiliki pin arde ke tanah, sirkuit ground USB dan bodi logam IEM mengambang di tegangan liar hingga puluhan volt!",
+        "Daun telinga manusia memiliki lapisan kulit yang sangat tipis, lembap, dan dipenuhi ujung saraf peka. Begitu cangkang logam IEM menempel di telinga sementara kakimu menyentuh lantai, arus mikro langsung melompat menembus kulitmu!",
+        "Solusi paling ampuh: ganti ear tips dengan ukuran lebih tebal atau memory foam agar bodi logam tidak menyentuh kulit, gunakan charger original berkualitas, atau cabut casan saat memakai IEM logam.",
+        "Jadi, telinga tersengat itu bukan earphone rusak, melainkan tegangan liar charger yang melompat ke kulit sensitifmu. Sekarang kamu paham!"
+      ],
+      "headers": [
+        [
+          "EARPHONE LOGAM (IEM),",
+          "MENYENGAT TELINGA?"
+        ],
+        [
+          "BUKAN KABEL KONSLET,",
+          "CABUT CASAN NORMAL!"
+        ],
+        [
+          "BODI LOGAM JADI",
+          "PERPANJANGAN CHARGER"
+        ],
+        [
+          "COLOKAN TANPA ARDE,",
+          "TEGANGAN MENGAMBANG"
+        ],
+        [
+          "KULIT TELINGA TIPIS,",
+          "ARUS MIKRO MELOMPAT"
+        ],
+        [
+          "SOLUSI NYAMAN:",
+          "FOAM TIPS & CASAN ASLI"
+        ],
+        [
+          "EARPHONE AMAN,",
+          "SEBENTAR, PAHAM!"
+        ]
+      ],
+      "visuals": [
+        {
+          "kind": "custom",
+          "subject": "Earphone IEM Logam Menyengat Daun Telinga",
+          "features": [
+            "Housing IEM cangkang logam aluminium",
+            "Percikan listrik mikro di lekukan daun telinga"
+          ],
+          "action": "Kabel charger tersambung ke HP dan sengatan listrik",
+          "purpose": "hook_pertanyaan_relate",
+          "backdrop": "spot"
+        },
+        {
+          "kind": "custom",
+          "subject": "Charger Dicolok Nyetrum vs Dicabut Normal",
+          "features": [
+            "Kabel charger dicolok ke HP",
+            "Kabel charger dicabut telinga hening"
+          ],
+          "action": "Membandingkan kondisi pengisian daya aktif vs mati",
+          "purpose": "konteks_masalah_harian",
+          "backdrop": "grid"
+        },
+        {
+          "kind": "custom",
+          "subject": "Rantai Konduksi: Colokan ke HP ke IEM Logam",
+          "features": [
+            "Jalur kawat tembaga ground USB",
+            "Cangkang earphone aluminium konduktif"
+          ],
+          "action": "Arus mengalir dari stopkontak menuju telinga",
+          "purpose": "analogi_kontak_mekanik",
+          "backdrop": "rings"
+        },
+        {
+          "kind": "custom",
+          "subject": "Kapasitansi Parasitik Charger & Tegangan Mengambang",
+          "features": [
+            "Skema Y-Capacitor di dalam charger",
+            "Tegangan sirkuit mengambang hingga 90V AC"
+          ],
+          "action": "Tegangan bocor merambat ke pelat logam telinga",
+          "purpose": "mekanisme_interferensi_emi",
+          "backdrop": "grid",
+          "mood": "dark"
+        },
+        {
+          "kind": "custom",
+          "subject": "Lapisan Kulit Daun Telinga Tipis & Saraf Peka",
+          "features": [
+            "Penampang mikroskopis kulit telinga",
+            "Saraf nyeri mendeteksi kejutan listrik mikro"
+          ],
+          "action": "Arus mikro 0.1mA memicu sensasi sengatan tajam",
+          "purpose": "deeper_tech_clock_sync",
+          "backdrop": "spot"
+        },
+        {
+          "kind": "custom",
+          "subject": "Memory Foam Tips & Charger Bersertifikasi",
+          "features": [
+            "Eartips busa isolator tebal",
+            "Charger original standar isolasi tinggi"
+          ],
+          "action": "Mencegah kontak langsung logam ke kulit",
+          "purpose": "solusi_kabel_berperisai",
+          "backdrop": "grid"
+        },
+        {
+          "kind": "custom",
+          "subject": "IEM Logam Nyaman Musik Jernih",
+          "features": [
+            "Earphone IEM dipakai tanpa sengatan",
+            "Badge verified fakta IT aman"
+          ],
+          "action": "Mendengarkan musik santai tanpa rasa takut",
+          "purpose": "kesimpulan_akhir_paham",
+          "backdrop": "spot"
+        }
+      ],
+      "minimums": [
+        7,
+        10,
+        11,
+        11,
+        12,
+        11,
+        9
+      ],
+      "sources": [
+        [
+          "Wikipedia In-Ear Monitor",
+          "https://en.wikipedia.org/wiki/In-ear_monitor"
+        ],
+        [
+          "Wikipedia Leakage Current",
+          "https://en.wikipedia.org/wiki/Leakage_(electronics)"
+        ]
+      ],
+      "notes": "Common audiophile issue: metallic IEM shell zaps ear cartilage when connected to charging laptop or smartphone."
+    }
+  },
+  "episodeKey": "episode",
+  "timeline": [
+    {
+      "i": 0,
+      "start": 0,
+      "duration": 16.433333333333334,
+      "lead": 0.35,
+      "audio_duration": 15.32,
+      "text": "Pernah gak saat kamu asyik mendengarkan musik pakai earphone IEM berbodi logam sambil HP atau laptop dicas, tiba-tiba daun telingamu tersengat listrik tajam sampai kaget? Tenang, earphonemu tidak konslet!"
+    },
+    {
+      "i": 1,
+      "start": 16.433333333333334,
+      "duration": 14.266666666666667,
+      "lead": 0.4,
+      "audio_duration": 13.11,
+      "text": "Banyak yang panik mengira kabel earphonenya terkelupas dan menyetrum telinga dengan tegangan tinggi. Tapi anehnya, saat kabel charger HP dicabut, sengatan itu langsung hilang total dan earphone kembali normal."
+    },
+    {
+      "i": 2,
+      "start": 30.700000000000003,
+      "duration": 13.6,
+      "lead": 0.4,
+      "audio_duration": 12.42,
+      "text": "Kuncinya ada pada rantai penghantar. Bodi earphone logammu menjadi perpanjangan langsung dari motherboard HP, yang kebetulan sedang dibanjiri muatan listrik liar dari adaptor charger."
+    },
+    {
+      "i": 3,
+      "start": 44.300000000000004,
+      "duration": 15.7,
+      "lead": 0.4,
+      "audio_duration": 14.53,
+      "text": "Di dalam charger HP murah, ada kapasitor filter yang membagi tegangan listrik. Karena colokan rumah tidak memiliki pin arde ke tanah, sirkuit ground USB dan bodi logam IEM mengambang di tegangan liar hingga puluhan volt!"
+    },
+    {
+      "i": 4,
+      "start": 60.0,
+      "duration": 16.866666666666667,
+      "lead": 0.4,
+      "audio_duration": 15.69,
+      "text": "Daun telinga manusia memiliki lapisan kulit yang sangat tipis, lembap, dan dipenuhi ujung saraf peka. Begitu cangkang logam IEM menempel di telinga sementara kakimu menyentuh lantai, arus mikro langsung melompat menembus kulitmu!"
+    },
+    {
+      "i": 5,
+      "start": 76.86666666666667,
+      "duration": 16.666666666666668,
+      "lead": 0.4,
+      "audio_duration": 15.51,
+      "text": "Solusi paling ampuh: ganti ear tips dengan ukuran lebih tebal atau memory foam agar bodi logam tidak menyentuh kulit, gunakan charger original berkualitas, atau cabut casan saat memakai IEM logam."
+    },
+    {
+      "i": 6,
+      "start": 93.53333333333335,
+      "duration": 12.933333333333334,
+      "lead": 0.4,
+      "audio_duration": 11.16,
+      "text": "Jadi, telinga tersengat itu bukan earphone rusak, melainkan tegangan liar charger yang melompat ke kulit sensitifmu. Sekarang kamu paham!"
+    }
+  ],
+  "cues": [
+    {
+      "text": "Pernah gak saat kamu asyik mendengarkan",
+      "start": 0.35,
+      "end": 2.77,
+      "scene": 0,
+      "words": [
+        [
+          "Pernah",
+          0.35,
+          0.67
+        ],
+        [
+          "gak",
+          0.67,
+          0.87
+        ],
+        [
+          "saat",
+          1.27,
+          1.45
+        ],
+        [
+          "kamu",
+          1.45,
+          1.81
+        ],
+        [
+          "asyik",
+          1.81,
+          2.31
+        ],
+        [
+          "mendengarkan",
+          2.31,
+          2.77
+        ]
+      ]
+    },
+    {
+      "text": "musik pakai earphone IEM berbodi logam",
+      "start": 2.77,
+      "end": 6.19,
+      "scene": 0,
+      "words": [
+        [
+          "musik",
+          2.77,
+          3.27
+        ],
+        [
+          "pakai",
+          3.27,
+          3.57
+        ],
+        [
+          "earphone",
+          3.57,
+          4.07
+        ],
+        [
+          "IEM",
+          4.07,
+          4.81
+        ],
+        [
+          "berbodi",
+          4.81,
+          5.43
+        ],
+        [
+          "logam",
+          5.43,
+          5.95
+        ]
+      ]
+    },
+    {
+      "text": "sambil HP atau laptop dicas, tiba-tiba daun",
+      "start": 6.25,
+      "end": 9.209999999999999,
+      "scene": 0,
+      "words": [
+        [
+          "sambil",
+          6.25,
+          6.65
+        ],
+        [
+          "HP",
+          6.65,
+          6.93
+        ],
+        [
+          "atau",
+          6.93,
+          7.17
+        ],
+        [
+          "laptop",
+          7.17,
+          7.43
+        ],
+        [
+          "dicas,",
+          7.43,
+          7.87
+        ],
+        [
+          "tiba-tiba",
+          8.37,
+          8.89
+        ],
+        [
+          "daun",
+          8.89,
+          9.21
+        ]
+      ]
+    },
+    {
+      "text": "telingamu tersengat listrik tajam sampai",
+      "start": 9.209999999999999,
+      "end": 11.25,
+      "scene": 0,
+      "words": [
+        [
+          "telingamu",
+          9.21,
+          9.75
+        ],
+        [
+          "tersengat",
+          9.75,
+          10.21
+        ],
+        [
+          "listrik",
+          10.21,
+          10.63
+        ],
+        [
+          "tajam",
+          10.63,
+          11.05
+        ],
+        [
+          "sampai",
+          11.05,
+          11.25
+        ]
+      ]
+    },
+    {
+      "text": "kaget? Tenang, earphonemu tidak konslet!",
+      "start": 11.25,
+      "end": 15.489999999999998,
+      "scene": 0,
+      "words": [
+        [
+          "kaget?",
+          11.25,
+          11.59
+        ],
+        [
+          "Tenang,",
+          12.41,
+          13.21
+        ],
+        [
+          "earphonemu",
+          13.77,
+          14.45
+        ],
+        [
+          "tidak",
+          14.45,
+          14.79
+        ],
+        [
+          "konslet!",
+          14.79,
+          15.37
+        ]
+      ]
+    },
+    {
+      "text": "Banyak yang panik mengira kabel earphonenya",
+      "start": 16.98333333333333,
+      "end": 19.703333333333333,
+      "scene": 1,
+      "words": [
+        [
+          "Banyak",
+          16.983,
+          17.423
+        ],
+        [
+          "yang",
+          17.423,
+          17.623
+        ],
+        [
+          "panik",
+          17.623,
+          18.063
+        ],
+        [
+          "mengira",
+          18.063,
+          18.543
+        ],
+        [
+          "kabel",
+          18.543,
+          18.943
+        ],
+        [
+          "earphonenya",
+          18.943,
+          19.703
+        ]
+      ]
+    },
+    {
+      "text": "terkelupas dan menyetrum telinga dengan",
+      "start": 19.703333333333333,
+      "end": 22.14333333333333,
+      "scene": 1,
+      "words": [
+        [
+          "terkelupas",
+          19.703,
+          20.563
+        ],
+        [
+          "dan",
+          20.563,
+          21.063
+        ],
+        [
+          "menyetrum",
+          21.063,
+          21.523
+        ],
+        [
+          "telinga",
+          21.523,
+          21.903
+        ],
+        [
+          "dengan",
+          21.903,
+          22.143
+        ]
+      ]
+    },
+    {
+      "text": "tegangan tinggi. Tapi anehnya, saat kabel",
+      "start": 22.14333333333333,
+      "end": 25.46333333333333,
+      "scene": 1,
+      "words": [
+        [
+          "tegangan",
+          22.143,
+          22.563
+        ],
+        [
+          "tinggi.",
+          22.563,
+          23.023
+        ],
+        [
+          "Tapi",
+          23.523,
+          23.843
+        ],
+        [
+          "anehnya,",
+          23.843,
+          24.543
+        ],
+        [
+          "saat",
+          24.963,
+          25.163
+        ],
+        [
+          "kabel",
+          25.163,
+          25.463
+        ]
+      ]
+    },
+    {
+      "text": "charger HP dicabut, sengatan itu langsung",
+      "start": 25.46333333333333,
+      "end": 27.843333333333334,
+      "scene": 1,
+      "words": [
+        [
+          "charger",
+          25.463,
+          25.743
+        ],
+        [
+          "HP",
+          25.743,
+          26.123
+        ],
+        [
+          "dicabut,",
+          26.123,
+          26.663
+        ],
+        [
+          "sengatan",
+          27.023,
+          27.283
+        ],
+        [
+          "itu",
+          27.283,
+          27.523
+        ],
+        [
+          "langsung",
+          27.523,
+          27.843
+        ]
+      ]
+    },
+    {
+      "text": "hilang total dan earphone kembali normal.",
+      "start": 27.843333333333334,
+      "end": 29.763333333333332,
+      "scene": 1,
+      "words": [
+        [
+          "hilang",
+          27.843,
+          28.103
+        ],
+        [
+          "total",
+          28.103,
+          28.383
+        ],
+        [
+          "dan",
+          28.383,
+          28.663
+        ],
+        [
+          "earphone",
+          28.663,
+          29.103
+        ],
+        [
+          "kembali",
+          29.103,
+          29.343
+        ],
+        [
+          "normal.",
+          29.343,
+          29.643
+        ]
+      ]
+    },
+    {
+      "text": "Kuncinya ada pada rantai penghantar.",
+      "start": 31.25,
+      "end": 34.55,
+      "scene": 2,
+      "words": [
+        [
+          "Kuncinya",
+          31.25,
+          32.07
+        ],
+        [
+          "ada",
+          32.27,
+          32.69
+        ],
+        [
+          "pada",
+          32.69,
+          32.95
+        ],
+        [
+          "rantai",
+          32.95,
+          33.43
+        ],
+        [
+          "penghantar.",
+          33.43,
+          34.09
+        ]
+      ]
+    },
+    {
+      "text": "Bodi earphone logammu menjadi perpanjangan",
+      "start": 34.61,
+      "end": 37.09,
+      "scene": 2,
+      "words": [
+        [
+          "Bodi",
+          34.61,
+          35.01
+        ],
+        [
+          "earphone",
+          35.01,
+          35.49
+        ],
+        [
+          "logammu",
+          35.49,
+          36.07
+        ],
+        [
+          "menjadi",
+          36.07,
+          36.43
+        ],
+        [
+          "perpanjangan",
+          36.43,
+          37.09
+        ]
+      ]
+    },
+    {
+      "text": "langsung dari motherboard HP, yang",
+      "start": 37.09,
+      "end": 39.31,
+      "scene": 2,
+      "words": [
+        [
+          "langsung",
+          37.09,
+          37.53
+        ],
+        [
+          "dari",
+          37.53,
+          37.77
+        ],
+        [
+          "motherboard",
+          37.77,
+          38.25
+        ],
+        [
+          "HP,",
+          38.25,
+          38.63
+        ],
+        [
+          "yang",
+          38.63,
+          39.31
+        ]
+      ]
+    },
+    {
+      "text": "kebetulan sedang dibanjiri muatan listrik",
+      "start": 39.31,
+      "end": 41.61,
+      "scene": 2,
+      "words": [
+        [
+          "kebetulan",
+          39.31,
+          39.77
+        ],
+        [
+          "sedang",
+          39.77,
+          40.23
+        ],
+        [
+          "dibanjiri",
+          40.23,
+          40.79
+        ],
+        [
+          "muatan",
+          40.79,
+          41.19
+        ],
+        [
+          "listrik",
+          41.19,
+          41.61
+        ]
+      ]
+    },
+    {
+      "text": "liar dari adaptor charger.",
+      "start": 41.61,
+      "end": 43.37,
+      "scene": 2,
+      "words": [
+        [
+          "liar",
+          41.61,
+          42.05
+        ],
+        [
+          "dari",
+          42.05,
+          42.51
+        ],
+        [
+          "adaptor",
+          42.51,
+          42.85
+        ],
+        [
+          "charger.",
+          42.85,
+          43.25
+        ]
+      ]
+    },
+    {
+      "text": "Di dalam charger HP murah, ada kapasitor",
+      "start": 44.85,
+      "end": 47.650000000000006,
+      "scene": 3,
+      "words": [
+        [
+          "Di",
+          44.85,
+          45.07
+        ],
+        [
+          "dalam",
+          45.07,
+          45.33
+        ],
+        [
+          "charger",
+          45.33,
+          45.59
+        ],
+        [
+          "HP",
+          45.59,
+          45.95
+        ],
+        [
+          "murah,",
+          45.95,
+          46.43
+        ],
+        [
+          "ada",
+          46.87,
+          47.15
+        ],
+        [
+          "kapasitor",
+          47.15,
+          47.65
+        ]
+      ]
+    },
+    {
+      "text": "filter yang membagi tegangan listrik.",
+      "start": 47.650000000000006,
+      "end": 50.17,
+      "scene": 3,
+      "words": [
+        [
+          "filter",
+          47.65,
+          48.13
+        ],
+        [
+          "yang",
+          48.13,
+          48.45
+        ],
+        [
+          "membagi",
+          48.45,
+          48.99
+        ],
+        [
+          "tegangan",
+          48.99,
+          49.33
+        ],
+        [
+          "listrik.",
+          49.33,
+          49.77
+        ]
+      ]
+    },
+    {
+      "text": "Karena colokan rumah tidak memiliki pin",
+      "start": 50.230000000000004,
+      "end": 52.35,
+      "scene": 3,
+      "words": [
+        [
+          "Karena",
+          50.23,
+          50.59
+        ],
+        [
+          "colokan",
+          50.59,
+          50.99
+        ],
+        [
+          "rumah",
+          50.99,
+          51.27
+        ],
+        [
+          "tidak",
+          51.27,
+          51.61
+        ],
+        [
+          "memiliki",
+          51.61,
+          52.07
+        ],
+        [
+          "pin",
+          52.07,
+          52.35
+        ]
+      ]
+    },
+    {
+      "text": "arde ke tanah, sirkuit ground USB dan bodi",
+      "start": 52.35,
+      "end": 55.510000000000005,
+      "scene": 3,
+      "words": [
+        [
+          "arde",
+          52.35,
+          52.67
+        ],
+        [
+          "ke",
+          52.67,
+          52.93
+        ],
+        [
+          "tanah,",
+          52.93,
+          53.35
+        ],
+        [
+          "sirkuit",
+          53.71,
+          53.91
+        ],
+        [
+          "ground",
+          53.91,
+          54.27
+        ],
+        [
+          "USB",
+          54.27,
+          54.79
+        ],
+        [
+          "dan",
+          54.79,
+          55.15
+        ],
+        [
+          "bodi",
+          55.15,
+          55.51
+        ]
+      ]
+    },
+    {
+      "text": "logam IEM mengambang di tegangan liar",
+      "start": 55.510000000000005,
+      "end": 57.99,
+      "scene": 3,
+      "words": [
+        [
+          "logam",
+          55.51,
+          55.83
+        ],
+        [
+          "IEM",
+          55.83,
+          56.45
+        ],
+        [
+          "mengambang",
+          56.45,
+          57.15
+        ],
+        [
+          "di",
+          57.15,
+          57.31
+        ],
+        [
+          "tegangan",
+          57.31,
+          57.63
+        ],
+        [
+          "liar",
+          57.63,
+          57.99
+        ]
+      ]
+    },
+    {
+      "text": "hingga puluhan volt!",
+      "start": 57.99,
+      "end": 59.07,
+      "scene": 3,
+      "words": [
+        [
+          "hingga",
+          57.99,
+          58.35
+        ],
+        [
+          "puluhan",
+          58.35,
+          58.65
+        ],
+        [
+          "volt!",
+          58.65,
+          58.95
+        ]
+      ]
+    },
+    {
+      "text": "Daun telinga manusia memiliki lapisan kulit",
+      "start": 60.55,
+      "end": 63.269999999999996,
+      "scene": 4,
+      "words": [
+        [
+          "Daun",
+          60.55,
+          60.99
+        ],
+        [
+          "telinga",
+          60.99,
+          61.31
+        ],
+        [
+          "manusia",
+          61.31,
+          61.89
+        ],
+        [
+          "memiliki",
+          61.89,
+          62.51
+        ],
+        [
+          "lapisan",
+          62.51,
+          62.95
+        ],
+        [
+          "kulit",
+          62.95,
+          63.27
+        ]
+      ]
+    },
+    {
+      "text": "yang sangat tipis, lembap, dan dipenuhi",
+      "start": 63.269999999999996,
+      "end": 66.31,
+      "scene": 4,
+      "words": [
+        [
+          "yang",
+          63.27,
+          63.47
+        ],
+        [
+          "sangat",
+          63.47,
+          63.83
+        ],
+        [
+          "tipis,",
+          63.83,
+          64.49
+        ],
+        [
+          "lembap,",
+          64.79,
+          65.19
+        ],
+        [
+          "dan",
+          65.19,
+          65.63
+        ],
+        [
+          "dipenuhi",
+          65.63,
+          66.31
+        ]
+      ]
+    },
+    {
+      "text": "ujung saraf peka. Begitu cangkang logam IEM",
+      "start": 66.31,
+      "end": 69.63,
+      "scene": 4,
+      "words": [
+        [
+          "ujung",
+          66.31,
+          66.75
+        ],
+        [
+          "saraf",
+          66.75,
+          67.13
+        ],
+        [
+          "peka.",
+          67.13,
+          67.49
+        ],
+        [
+          "Begitu",
+          68.03,
+          68.47
+        ],
+        [
+          "cangkang",
+          68.47,
+          68.85
+        ],
+        [
+          "logam",
+          68.85,
+          69.19
+        ],
+        [
+          "IEM",
+          69.19,
+          69.63
+        ]
+      ]
+    },
+    {
+      "text": "menempel di telinga sementara kakimu",
+      "start": 69.63,
+      "end": 71.92999999999999,
+      "scene": 4,
+      "words": [
+        [
+          "menempel",
+          69.63,
+          70.19
+        ],
+        [
+          "di",
+          70.19,
+          70.35
+        ],
+        [
+          "telinga",
+          70.35,
+          70.83
+        ],
+        [
+          "sementara",
+          70.83,
+          71.41
+        ],
+        [
+          "kakimu",
+          71.41,
+          71.93
+        ]
+      ]
+    },
+    {
+      "text": "menyentuh lantai, arus mikro langsung",
+      "start": 71.92999999999999,
+      "end": 74.25,
+      "scene": 4,
+      "words": [
+        [
+          "menyentuh",
+          71.93,
+          72.29
+        ],
+        [
+          "lantai,",
+          72.29,
+          72.73
+        ],
+        [
+          "arus",
+          73.07,
+          73.45
+        ],
+        [
+          "mikro",
+          73.45,
+          73.89
+        ],
+        [
+          "langsung",
+          73.89,
+          74.25
+        ]
+      ]
+    },
+    {
+      "text": "melompat menembus kulitmu!",
+      "start": 74.25,
+      "end": 75.91,
+      "scene": 4,
+      "words": [
+        [
+          "melompat",
+          74.25,
+          74.95
+        ],
+        [
+          "menembus",
+          74.95,
+          75.51
+        ],
+        [
+          "kulitmu!",
+          75.51,
+          75.79
+        ]
+      ]
+    },
+    {
+      "text": "Solusi paling ampuh: ganti ear tips dengan",
+      "start": 77.41666666666669,
+      "end": 80.83666666666667,
+      "scene": 5,
+      "words": [
+        [
+          "Solusi",
+          77.417,
+          77.937
+        ],
+        [
+          "paling",
+          77.937,
+          78.237
+        ],
+        [
+          "ampuh:",
+          78.237,
+          78.777
+        ],
+        [
+          "ganti",
+          79.257,
+          79.717
+        ],
+        [
+          "ear",
+          79.717,
+          80.057
+        ],
+        [
+          "tips",
+          80.057,
+          80.477
+        ],
+        [
+          "dengan",
+          80.477,
+          80.837
+        ]
+      ]
+    },
+    {
+      "text": "ukuran lebih tebal atau memory foam agar",
+      "start": 80.83666666666667,
+      "end": 83.73666666666668,
+      "scene": 5,
+      "words": [
+        [
+          "ukuran",
+          80.837,
+          81.177
+        ],
+        [
+          "lebih",
+          81.177,
+          81.417
+        ],
+        [
+          "tebal",
+          81.417,
+          81.797
+        ],
+        [
+          "atau",
+          81.797,
+          82.137
+        ],
+        [
+          "memory",
+          82.137,
+          82.537
+        ],
+        [
+          "foam",
+          82.537,
+          83.057
+        ],
+        [
+          "agar",
+          83.057,
+          83.737
+        ]
+      ]
+    },
+    {
+      "text": "bodi logam tidak menyentuh kulit, gunakan",
+      "start": 83.73666666666668,
+      "end": 86.51666666666668,
+      "scene": 5,
+      "words": [
+        [
+          "bodi",
+          83.737,
+          84.037
+        ],
+        [
+          "logam",
+          84.037,
+          84.397
+        ],
+        [
+          "tidak",
+          84.397,
+          84.637
+        ],
+        [
+          "menyentuh",
+          84.637,
+          85.137
+        ],
+        [
+          "kulit,",
+          85.137,
+          85.597
+        ],
+        [
+          "gunakan",
+          86.057,
+          86.517
+        ]
+      ]
+    },
+    {
+      "text": "charger original berkualitas, atau cabut",
+      "start": 86.51666666666668,
+      "end": 89.79666666666668,
+      "scene": 5,
+      "words": [
+        [
+          "charger",
+          86.517,
+          86.877
+        ],
+        [
+          "original",
+          86.877,
+          87.517
+        ],
+        [
+          "berkualitas,",
+          87.517,
+          88.337
+        ],
+        [
+          "atau",
+          88.337,
+          89.057
+        ],
+        [
+          "cabut",
+          89.057,
+          89.797
+        ]
+      ]
+    },
+    {
+      "text": "casan saat memakai IEM logam.",
+      "start": 89.79666666666668,
+      "end": 92.59666666666669,
+      "scene": 5,
+      "words": [
+        [
+          "casan",
+          89.797,
+          90.357
+        ],
+        [
+          "saat",
+          90.357,
+          90.597
+        ],
+        [
+          "memakai",
+          90.597,
+          91.197
+        ],
+        [
+          "IEM",
+          91.197,
+          91.897
+        ],
+        [
+          "logam.",
+          91.897,
+          92.477
+        ]
+      ]
+    },
+    {
+      "text": "Jadi, telinga tersengat itu bukan earphone",
+      "start": 94.08333333333336,
+      "end": 97.78333333333335,
+      "scene": 6,
+      "words": [
+        [
+          "Jadi,",
+          94.083,
+          94.903
+        ],
+        [
+          "telinga",
+          95.483,
+          95.863
+        ],
+        [
+          "tersengat",
+          95.863,
+          96.323
+        ],
+        [
+          "itu",
+          96.323,
+          96.663
+        ],
+        [
+          "bukan",
+          96.663,
+          97.203
+        ],
+        [
+          "earphone",
+          97.203,
+          97.783
+        ]
+      ]
+    },
+    {
+      "text": "rusak, melainkan tegangan liar charger yang",
+      "start": 97.78333333333335,
+      "end": 101.16333333333336,
+      "scene": 6,
+      "words": [
+        [
+          "rusak,",
+          97.783,
+          98.343
+        ],
+        [
+          "melainkan",
+          98.723,
+          99.483
+        ],
+        [
+          "tegangan",
+          99.483,
+          100.103
+        ],
+        [
+          "liar",
+          100.103,
+          100.463
+        ],
+        [
+          "charger",
+          100.463,
+          100.863
+        ],
+        [
+          "yang",
+          100.863,
+          101.163
+        ]
+      ]
+    },
+    {
+      "text": "melompat ke kulit sensitifmu.",
+      "start": 101.16333333333336,
+      "end": 103.58333333333334,
+      "scene": 6,
+      "words": [
+        [
+          "melompat",
+          101.163,
+          101.823
+        ],
+        [
+          "ke",
+          101.823,
+          101.943
+        ],
+        [
+          "kulit",
+          101.943,
+          102.283
+        ],
+        [
+          "sensitifmu.",
+          102.283,
+          102.963
+        ]
+      ]
+    },
+    {
+      "text": "Sekarang kamu paham!",
+      "start": 103.64333333333335,
+      "end": 105.06333333333336,
+      "scene": 6,
+      "words": [
+        [
+          "Sekarang",
+          103.643,
+          104.223
+        ],
+        [
+          "kamu",
+          104.223,
+          104.443
+        ],
+        [
+          "paham!",
+          104.443,
+          104.943
+        ]
+      ]
+    }
+  ],
+  "audioFile": "episode_audio.wav"
+}

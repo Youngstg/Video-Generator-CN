@@ -1,0 +1,31 @@
+# Film Credits: ArtCraft (Swiss Motion Graphics)
+Style: swiss-motion (International Typographic Style in Motion)
+Duration: 60.00s (1440 frames @ 24fps)
+Resolution: 1080x1920 (Vertical 9:16)
+Subject: storytold/artcraft (Clean-Room Open Source Creative Suite in Pure Rust)
+
+Kinematics & Visual Craft:
+- Narrative Flow:
+  - Act 0: Hook & Opening (The Adobe/Figma Equivalence & 4 Native Metric Badges)
+  - Act 1: Aturan 01 — Buang Web Wrapper (Numeral 01, Guillotine knife cut on Chromium)
+  - Act 2: Aturan 02 — Rekonstruksi Rust (Numeral 02, 6 modular cards on craft-libs core)
+  - Act 3: Aturan 03 — Otonomi AI via MCP (Numeral 03, Linear drift of Signal Orange MCP block off-grid)
+  - Act 4: Poin 04 — Hasil Ekosistem (9-matrix poster wall of apps + 100% RUST · LOCAL FIRST hero block)
+  - Act 5: Outro & Signature (Orange cut line + repositories + Sebentar, Paham. outro)
+- Modular Grid: 8-column vertical Swiss layout with 24px baseline intervals
+- Motion Quality: Two curves only — cubic-bezier(.7, 0, .2, 1) for all snaps and linear for line draws and the MCP exception
+- Subtitles: Integrated typographic layout with category lead-in and bold progressive word wipes
+- Palette: Warm paper (#F2F0EA), jet black ink (#111111), pure white cards (#FFFFFF), signal orange (#FF5500)
+
+Narration:
+- Voice: Kore (Indonesian, concise, disciplined, analytical delivery)
+- Engine: Gemini TTS Preview (gemini-3.1-flash-tts-preview / gemini-3.8-flash-lite-tts)
+
+Audio & Sound Design:
+- Score: Motorik / minimal techno at 120 BPM (A Dorian synth bass pulse, custom kick/snare/hats)
+- Foley: Physical print shop materials — letterpress clack, guillotine snick, steel ruler hiss, paper slap, wooden numeral thunk, signal orange landing thump
+- Mastering: EBU R128 (-14.0 LUFS, True Peak <= -1.0 dBFS)
+
+Typography:
+- Fonts: OFL Archivo, Inter, JetBrains Mono
+- Renderer: Procedural Canvas 2D engine

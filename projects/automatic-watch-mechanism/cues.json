@@ -1,0 +1,37 @@
+[
+  {
+    "id": "v1",
+    "text": "Tanpa baterai dan tanpa listrik, bagaimana jam tangan otomatis ini terus berdetak akurat di pergelangan tangan Anda?",
+    "start": 1.8,
+    "duration": 7.36,
+    "end": 9.16
+  },
+  {
+    "id": "v2",
+    "text": "Sistem pertama: rotor pemberat berayun bebas memanfaatkan gerak tangan untuk menggulung pegas utama, terlindungi dari putus oleh pegas gesek.",
+    "start": 11.5,
+    "duration": 9.76,
+    "end": 21.259999999999998
+  },
+  {
+    "id": "v3",
+    "text": "Sistem kedua: roda gigi involute melipatgandakan putaran lima ribu empat ratus kali lipat langsung menuju jarum detik.",
+    "start": 23.5,
+    "duration": 9.2,
+    "end": 32.7
+  },
+  {
+    "id": "v4",
+    "text": "Sistem ketiga: roda keseimbangan dan pegas rambut, berdenyut presisi enam detak per detik sebagai jantung pengatur waktu.",
+    "start": 34.0,
+    "duration": 9.24,
+    "end": 43.24
+  },
+  {
+    "id": "v5",
+    "text": "Detak abadi tanpa baterai. Sebentar, paham kan sekarang?",
+    "start": 51.5,
+    "duration": 4.77,
+    "end": 56.269999999999996
+  }
+]

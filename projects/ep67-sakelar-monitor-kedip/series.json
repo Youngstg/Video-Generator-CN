@@ -1,0 +1,154 @@
+{
+  "episode": {
+    "number": 67,
+    "filename": "67_Sakelar_Monitor_Kedip_Hitam",
+    "title": "Sakelar Lampu atau Kipas Dinyalakan, Layar Monitor Kok Kedip Hitam?",
+    "branding": "SEBENTAR, PAHAM.",
+    "theme": {
+      "bg": "#F8FAFC",
+      "ink": "#0F172A",
+      "accent": "#2563EB",
+      "soft": "#DBEAFE",
+      "dark": "#0B132B"
+    },
+    "scripts": [
+      "Pernah gak saat kamu menyalakan sakelar lampu ruangan atau kipas angin, layar monitor komputer kamu tiba-tiba blank hitam selama satu detik lalu nyala lagi? Tenang, monitormu tidak rusak!",
+      "Banyak yang mengira ada korsleting atau voltase listrik rumah anjlok drop drastis. Tapi anehnya, lampu PC tetap menyala normal dan monitor tidak mati total, cuma layarnya yang mendadak kedip gelap sesaat.",
+      "Kuncinya ada di sakelar dindingmu. Saat sakelar ditekan, kontak tembaga di dalamnya melompatkan percikan bunga api listrik mikro yang tak terlihat mata.",
+      "Percikan ini melepaskan ledakan gelombang interferensi elektromagnetik berfrekuensi tinggi ke udara. Sialnya, kabel HDMI atau DisplayPort murah tidak punya pelindung aluminium foil yang rapat, sehingga gelombang liar ini tembus dan merusak sinyal visual digital!",
+      "Sinyal video modern mengirim data puluhan gigabit per detik dengan ketukan clock yang sangat presisi. Begitu ada sinyal liar yang merusak paket data, monitor langsung memutus layar sementara untuk sinkronisasi ulang handshake tampilan.",
+      "Solusinya sangat murah: gunakan kabel HDMI atau DisplayPort certified dengan triple-layer shielding tebal, pasang silinder ferrite choke di kabel, atau pisahkan colokan monitor ke jalur stopkontak yang berbeda.",
+      "Jadi, monitor kedip itu bukan tanda monitor mau rusak, melainkan bukti kabelmu bocor dari gelombang sakelar liar. Sekarang kamu paham!"
+    ],
+    "headers": [
+      [
+        "SAKELAR LAMPU,",
+        "MONITOR KEDIP HITAM?"
+      ],
+      [
+        "BUKAN KORSLETING,",
+        "BUKAN PC RUSAK!"
+      ],
+      [
+        "PERCIKAN API",
+        "DI DALAM SAKELAR"
+      ],
+      [
+        "GELOMBANG EMI &",
+        "KABEL HDMI BOCOR"
+      ],
+      [
+        "HILANG SINKRONISASI,",
+        "HANDSHAKE ULANG"
+      ],
+      [
+        "SOLUSI CEPAT:",
+        "KABEL SHIELDING TEBAL"
+      ],
+      [
+        "KABEL BERPERISAI,",
+        "SEBENTAR, PAHAM!"
+      ]
+    ],
+    "visuals": [
+      {
+        "kind": "custom",
+        "subject": "Monitor Gaming Kedip Hitam & Sakelar Dinding",
+        "features": [
+          "Monitor PC modern bezel tipis",
+          "Sakelar dinding lampu menyala"
+        ],
+        "action": "Layar monitor transisi hitam 1 detik",
+        "purpose": "hook_pertanyaan_relate",
+        "backdrop": "spot"
+      },
+      {
+        "kind": "custom",
+        "subject": "PC Tetap Nyala vs Layar Monitor Blank Sesaat",
+        "features": [
+          "Casing PC RGB menyala normal",
+          "Status daya monitor stabil"
+        ],
+        "action": "Membandingkan daya listrik normal vs sinyal putus",
+        "purpose": "konteks_masalah_harian",
+        "backdrop": "grid"
+      },
+      {
+        "kind": "custom",
+        "subject": "Anatomi Sakelar Kontak Tembaga & Bunga Api Arcing",
+        "features": [
+          "Kontak sakelar logam",
+          "Percikan spark mikro saat sakelar klik"
+        ],
+        "action": "Percikan listrik saat kontak tersambung",
+        "purpose": "analogi_pemahaman_visual",
+        "backdrop": "rings"
+      },
+      {
+        "kind": "custom",
+        "subject": "Radiasi Gelombang EMI Menembus Kabel HDMI Murah",
+        "features": [
+          "Gelombang interferensi frekuensi tinggi",
+          "Kabel HDMI tanpa shielding foil bocor"
+        ],
+        "action": "Gelombang menembus serabut kabel HDMI",
+        "purpose": "mechanism",
+        "backdrop": "rings",
+        "mood": "dark"
+      },
+      {
+        "kind": "custom",
+        "subject": "Paket Data TMDS Rusak & Monitor Handshake Ulang",
+        "features": [
+          "Diagram bitstream video digital",
+          "Status lost clock sync monitor"
+        ],
+        "action": "Sinyal clock reset dan layar kembali sinkron",
+        "purpose": "deeper_tech",
+        "backdrop": "spot"
+      },
+      {
+        "kind": "custom",
+        "subject": "Kabel Triple Shielded & Ferrite Choke",
+        "features": [
+          "Lapisan aluminium foil + jalinan kawat",
+          "Ferrite choke silinder magnetik"
+        ],
+        "action": "Gelombang EMI terpantul dan terserap",
+        "purpose": "solusi_rekomendasi_praktis",
+        "backdrop": "grid"
+      },
+      {
+        "kind": "custom",
+        "subject": "Layar Monitor Stabil 144Hz Bebas Gangguan",
+        "features": [
+          "Monitor jernih tanpa kedip",
+          "Badge verified audio & visual"
+        ],
+        "action": "Sakelar ditekan berulang layar tetap mulus",
+        "purpose": "penutup_kesimpulan_paham",
+        "backdrop": "spot"
+      }
+    ],
+    "minimums": [
+      7,
+      10,
+      11,
+      11,
+      12,
+      11,
+      9
+    ],
+    "sources": [
+      [
+        "Wikipedia EMI",
+        "https://en.wikipedia.org/wiki/Electromagnetic_interference"
+      ],
+      [
+        "Wikipedia TMDS",
+        "https://en.wikipedia.org/wiki/Transition-minimized_differential_signaling"
+      ]
+    ],
+    "notes": "Relatable everyday IT phenomenon: monitor flickers black when light or fan switch is toggled."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "tiktok-research": {
+      "source": "bradautomates/head-of-content",
+      "commit": "d841dcff2e4d74a4c31cb3ed2de6c2184de3a970",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/tiktok-research/SKILL.md",
+      "computedHash": "47d3cba51d1ccdb6180a1fd137a28a7c126b6d25b17ab261fcf301357d6e00f6"
+    }
+  }
+}

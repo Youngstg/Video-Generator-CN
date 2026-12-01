@@ -1,0 +1,42 @@
+[
+  {
+    "id": "v1",
+    "start": 1.5,
+    "end": 12.69,
+    "dur": 11.19,
+    "text": "Banyak yang mengira Enigma adalah sandi terkuat Nazi. Faktanya, komunikasi pribadi Adolf Hitler dilindungi mesin sandi yang jauh lebih rumit: Lorenz SZ-empat puluh dua.",
+    "sub": "Bukan Enigma: Komunikasi pribadi Adolf Hitler dilindungi mesin sandi Lorenz SZ42."
+  },
+  {
+    "id": "v2",
+    "start": 14.19,
+    "end": 23.52,
+    "dur": 9.33,
+    "text": "Dengan kombinasi dua belas roda biner, kalkulasi manual butuh berminggu-minggu, membuat pesan perang selalu terlambat dipecahkan.",
+    "sub": "Dengan 12 roda biner, hitungan manual butuh berminggu-minggu dan selalu terlambat."
+  },
+  {
+    "id": "v3",
+    "start": 25.02,
+    "end": 35.55,
+    "dur": 10.53,
+    "text": "Insinyur Tommy Flowers membuat terobosan radikal: merangkai seribu lima ratus tabung vakum agar logika komputer bekerja secepat elektron.",
+    "sub": "Tommy Flowers merangkai 1.500 tabung vakum agar logika bekerja secepat elektron."
+  },
+  {
+    "id": "v4",
+    "start": 37.05,
+    "end": 46.25,
+    "dur": 9.2,
+    "text": "Pita data dibaca lima ribu karakter per detik, menemukan posisi kunci sandi tepat waktu sebelum pendaratan Normandia dimulai.",
+    "sub": "Pita dibaca 5.000 karakter per detik, menemukan kunci sandi sebelum invasi Normandia."
+  },
+  {
+    "id": "v5",
+    "start": 51.5,
+    "end": 57.58,
+    "dur": 6.08,
+    "text": "Colossus memangkas Perang Dunia Kedua dua tahun lebih cepat. Sebentar, paham kan sekarang?",
+    "sub": "Colossus memangkas Perang Dunia Kedua dua tahun lebih cepat. Sebentar, paham kan sekarang?"
+  }
+]

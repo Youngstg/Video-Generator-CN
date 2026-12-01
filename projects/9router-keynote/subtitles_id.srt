@@ -1,0 +1,20 @@
+1
+00:00:01,800 --> 00:00:08,780
+Pernahkah asisten AI coding Anda mendadak mati akibat limit kuota 429?
+
+2
+00:00:14,000 --> 00:00:21,680
+Inilah 9Router: Local AI Gateway open-source pada port 20128.
+
+3
+00:00:26,500 --> 00:00:34,370
+Menghubungkan 40+ provider dan 100+ model AI ke satu antarmuka.
+
+4
+00:00:39,000 --> 00:00:47,520
+Smart 3-Tier Fallback: Aliran dialihkan otomatis dalam hitungan milidetik.
+
+5
+00:00:51,500 --> 00:00:58,560
+0 ms downtime, kendali penuh di tangan Anda. 9Router.
+

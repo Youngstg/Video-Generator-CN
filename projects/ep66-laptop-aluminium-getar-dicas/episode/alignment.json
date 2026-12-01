@@ -1,0 +1,956 @@
+[
+  [
+    {
+      "word": "Pernah",
+      "start": 0.0,
+      "end": 0.52
+    },
+    {
+      "word": "enggak,",
+      "start": 0.52,
+      "end": 0.74
+    },
+    {
+      "word": "pas",
+      "start": 0.96,
+      "end": 1.1
+    },
+    {
+      "word": "kamu",
+      "start": 1.1,
+      "end": 1.38
+    },
+    {
+      "word": "usap",
+      "start": 1.38,
+      "end": 1.82
+    },
+    {
+      "word": "bodi",
+      "start": 1.82,
+      "end": 2.14
+    },
+    {
+      "word": "laptop",
+      "start": 2.14,
+      "end": 2.46
+    },
+    {
+      "word": "aluminium",
+      "start": 2.46,
+      "end": 3.08
+    },
+    {
+      "word": "seperti",
+      "start": 3.08,
+      "end": 3.76
+    },
+    {
+      "word": "MacBook",
+      "start": 3.76,
+      "end": 4.28
+    },
+    {
+      "word": "yang",
+      "start": 4.28,
+      "end": 4.56
+    },
+    {
+      "word": "lagi",
+      "start": 4.56,
+      "end": 4.76
+    },
+    {
+      "word": "dicas,",
+      "start": 4.76,
+      "end": 5.22
+    },
+    {
+      "word": "permukaannya",
+      "start": 5.78,
+      "end": 6.4
+    },
+    {
+      "word": "terasa",
+      "start": 6.4,
+      "end": 6.86
+    },
+    {
+      "word": "kasar,",
+      "start": 6.86,
+      "end": 7.84
+    },
+    {
+      "word": "bergetar",
+      "start": 8.02,
+      "end": 8.48
+    },
+    {
+      "word": "atau",
+      "start": 8.48,
+      "end": 8.7
+    },
+    {
+      "word": "kesemutan",
+      "start": 8.7,
+      "end": 9.22
+    },
+    {
+      "word": "di",
+      "start": 9.22,
+      "end": 9.4
+    },
+    {
+      "word": "ujung",
+      "start": 9.4,
+      "end": 9.6
+    },
+    {
+      "word": "jari.",
+      "start": 9.6,
+      "end": 9.94
+    },
+    {
+      "word": "Pas",
+      "start": 10.48,
+      "end": 11.14
+    },
+    {
+      "word": "kabel",
+      "start": 11.14,
+      "end": 11.38
+    },
+    {
+      "word": "casan",
+      "start": 11.38,
+      "end": 11.74
+    },
+    {
+      "word": "dicabut,",
+      "start": 11.74,
+      "end": 12.22
+    },
+    {
+      "word": "bodinya",
+      "start": 12.7,
+      "end": 13.3
+    },
+    {
+      "word": "mendadak",
+      "start": 13.3,
+      "end": 13.98
+    },
+    {
+      "word": "mulus",
+      "start": 13.98,
+      "end": 14.28
+    },
+    {
+      "word": "lagi.",
+      "start": 14.28,
+      "end": 14.66
+    }
+  ],
+  [
+    {
+      "word": "Banyak",
+      "start": 0.15,
+      "end": 0.47
+    },
+    {
+      "word": "yang",
+      "start": 0.47,
+      "end": 0.63
+    },
+    {
+      "word": "mengira",
+      "start": 0.63,
+      "end": 1.01
+    },
+    {
+      "word": "kipas",
+      "start": 1.01,
+      "end": 1.43
+    },
+    {
+      "word": "pendingin",
+      "start": 1.43,
+      "end": 1.81
+    },
+    {
+      "word": "laptopnya",
+      "start": 1.81,
+      "end": 2.27
+    },
+    {
+      "word": "bergetar",
+      "start": 2.27,
+      "end": 2.67
+    },
+    {
+      "word": "kencang",
+      "start": 2.67,
+      "end": 3.05
+    },
+    {
+      "word": "atau",
+      "start": 3.05,
+      "end": 3.25
+    },
+    {
+      "word": "laptopnya",
+      "start": 3.25,
+      "end": 3.85
+    },
+    {
+      "word": "rusak.",
+      "start": 3.85,
+      "end": 4.37
+    },
+    {
+      "word": "Padahal,",
+      "start": 4.79,
+      "end": 5.55
+    },
+    {
+      "word": "ini",
+      "start": 5.77,
+      "end": 5.89
+    },
+    {
+      "word": "bukan",
+      "start": 5.89,
+      "end": 6.07
+    },
+    {
+      "word": "getaran",
+      "start": 6.07,
+      "end": 6.43
+    },
+    {
+      "word": "mesin",
+      "start": 6.43,
+      "end": 6.75
+    },
+    {
+      "word": "mekanik,",
+      "start": 6.75,
+      "end": 7.29
+    },
+    {
+      "word": "melainkan",
+      "start": 7.59,
+      "end": 8.15
+    },
+    {
+      "word": "sensasi",
+      "start": 8.15,
+      "end": 8.73
+    },
+    {
+      "word": "arus",
+      "start": 8.73,
+      "end": 9.15
+    },
+    {
+      "word": "listrik",
+      "start": 9.15,
+      "end": 9.47
+    },
+    {
+      "word": "bolak",
+      "start": 9.47,
+      "end": 9.77
+    },
+    {
+      "word": "balik",
+      "start": 9.77,
+      "end": 10.19
+    },
+    {
+      "word": "yang",
+      "start": 10.19,
+      "end": 10.47
+    },
+    {
+      "word": "merambat",
+      "start": 10.47,
+      "end": 10.99
+    },
+    {
+      "word": "ke",
+      "start": 10.99,
+      "end": 11.11
+    },
+    {
+      "word": "kulitmu.",
+      "start": 11.11,
+      "end": 11.65
+    }
+  ],
+  [
+    {
+      "word": "Bayangkan",
+      "start": 0.15,
+      "end": 0.85
+    },
+    {
+      "word": "kabel",
+      "start": 0.85,
+      "end": 1.25
+    },
+    {
+      "word": "listrik",
+      "start": 1.25,
+      "end": 1.59
+    },
+    {
+      "word": "seperti",
+      "start": 1.59,
+      "end": 1.79
+    },
+    {
+      "word": "jalan",
+      "start": 1.79,
+      "end": 2.17
+    },
+    {
+      "word": "tall,",
+      "start": 2.17,
+      "end": 2.49
+    },
+    {
+      "word": "tapi",
+      "start": 2.89,
+      "end": 3.29
+    },
+    {
+      "word": "jalur",
+      "start": 3.29,
+      "end": 3.75
+    },
+    {
+      "word": "pembuangan",
+      "start": 3.75,
+      "end": 4.17
+    },
+    {
+      "word": "ketanahnya",
+      "start": 4.17,
+      "end": 4.77
+    },
+    {
+      "word": "ditutup.",
+      "start": 4.77,
+      "end": 5.25
+    },
+    {
+      "word": "Aliran",
+      "start": 5.71,
+      "end": 6.15
+    },
+    {
+      "word": "arus",
+      "start": 6.15,
+      "end": 6.51
+    },
+    {
+      "word": "mikro",
+      "start": 6.51,
+      "end": 6.85
+    },
+    {
+      "word": "yang",
+      "start": 6.85,
+      "end": 7.01
+    },
+    {
+      "word": "tertahan",
+      "start": 7.01,
+      "end": 7.53
+    },
+    {
+      "word": "mencari",
+      "start": 7.53,
+      "end": 7.97
+    },
+    {
+      "word": "jalan",
+      "start": 7.97,
+      "end": 8.23
+    },
+    {
+      "word": "keluar",
+      "start": 8.23,
+      "end": 8.63
+    },
+    {
+      "word": "dan",
+      "start": 8.63,
+      "end": 9.11
+    },
+    {
+      "word": "menempel",
+      "start": 9.11,
+      "end": 9.67
+    },
+    {
+      "word": "di",
+      "start": 9.67,
+      "end": 9.83
+    },
+    {
+      "word": "seluruh",
+      "start": 9.83,
+      "end": 10.29
+    },
+    {
+      "word": "pelatlogam",
+      "start": 10.29,
+      "end": 10.95
+    },
+    {
+      "word": "bodi",
+      "start": 10.95,
+      "end": 11.25
+    },
+    {
+      "word": "laptop.",
+      "start": 11.25,
+      "end": 11.61
+    }
+  ],
+  [
+    {
+      "word": "Di",
+      "start": 0.15,
+      "end": 0.41
+    },
+    {
+      "word": "dalam",
+      "start": 0.41,
+      "end": 0.63
+    },
+    {
+      "word": "charger",
+      "start": 0.63,
+      "end": 0.89
+    },
+    {
+      "word": "laptop,",
+      "start": 0.89,
+      "end": 1.33
+    },
+    {
+      "word": "ada",
+      "start": 1.67,
+      "end": 1.87
+    },
+    {
+      "word": "kapasitor",
+      "start": 1.87,
+      "end": 2.33
+    },
+    {
+      "word": "filter",
+      "start": 2.33,
+      "end": 2.71
+    },
+    {
+      "word": "yang",
+      "start": 2.71,
+      "end": 2.91
+    },
+    {
+      "word": "membuang",
+      "start": 2.91,
+      "end": 3.35
+    },
+    {
+      "word": "kelebihan",
+      "start": 3.35,
+      "end": 3.79
+    },
+    {
+      "word": "frekuensi",
+      "start": 3.79,
+      "end": 4.29
+    },
+    {
+      "word": "ke",
+      "start": 4.29,
+      "end": 4.37
+    },
+    {
+      "word": "bodi.",
+      "start": 4.37,
+      "end": 4.83
+    },
+    {
+      "word": "Karena",
+      "start": 5.29,
+      "end": 5.59
+    },
+    {
+      "word": "colokan",
+      "start": 5.59,
+      "end": 5.99
+    },
+    {
+      "word": "rumah",
+      "start": 5.99,
+      "end": 6.17
+    },
+    {
+      "word": "tidak",
+      "start": 6.17,
+      "end": 6.39
+    },
+    {
+      "word": "punya",
+      "start": 6.39,
+      "end": 6.67
+    },
+    {
+      "word": "kabel",
+      "start": 6.67,
+      "end": 6.93
+    },
+    {
+      "word": "Rd",
+      "start": 6.93,
+      "end": 7.33
+    },
+    {
+      "word": "ketanah,",
+      "start": 7.33,
+      "end": 7.95
+    },
+    {
+      "word": "bodi",
+      "start": 8.29,
+      "end": 8.61
+    },
+    {
+      "word": "aluminium",
+      "start": 8.61,
+      "end": 9.01
+    },
+    {
+      "word": "laptop",
+      "start": 9.01,
+      "end": 9.47
+    },
+    {
+      "word": "mengambang",
+      "start": 9.47,
+      "end": 10.05
+    },
+    {
+      "word": "di",
+      "start": 10.05,
+      "end": 10.19
+    },
+    {
+      "word": "tegangan",
+      "start": 10.19,
+      "end": 10.51
+    },
+    {
+      "word": "liar",
+      "start": 10.51,
+      "end": 10.87
+    },
+    {
+      "word": "puluhan",
+      "start": 10.87,
+      "end": 11.27
+    },
+    {
+      "word": "volt.",
+      "start": 11.27,
+      "end": 11.63
+    }
+  ],
+  [
+    {
+      "word": "Listrik",
+      "start": 0.15,
+      "end": 0.79
+    },
+    {
+      "word": "PLN",
+      "start": 0.79,
+      "end": 1.23
+    },
+    {
+      "word": "berosilasi",
+      "start": 1.23,
+      "end": 1.89
+    },
+    {
+      "word": "di",
+      "start": 1.89,
+      "end": 2.05
+    },
+    {
+      "word": "frekuensi",
+      "start": 2.05,
+      "end": 2.53
+    },
+    {
+      "word": "50Hz,",
+      "start": 2.53,
+      "end": 3.25
+    },
+    {
+      "word": "bolak",
+      "start": 3.25,
+      "end": 3.95
+    },
+    {
+      "word": "balik",
+      "start": 3.95,
+      "end": 4.29
+    },
+    {
+      "word": "50",
+      "start": 4.29,
+      "end": 4.71
+    },
+    {
+      "word": "kali",
+      "start": 4.71,
+      "end": 4.97
+    },
+    {
+      "word": "per",
+      "start": 4.97,
+      "end": 5.15
+    },
+    {
+      "word": "detik.",
+      "start": 5.15,
+      "end": 5.53
+    },
+    {
+      "word": "Saat",
+      "start": 5.83,
+      "end": 6.43
+    },
+    {
+      "word": "jari",
+      "start": 6.43,
+      "end": 6.59
+    },
+    {
+      "word": "mu",
+      "start": 6.59,
+      "end": 6.77
+    },
+    {
+      "word": "menggesek",
+      "start": 6.77,
+      "end": 7.21
+    },
+    {
+      "word": "permukaan",
+      "start": 7.21,
+      "end": 7.69
+    },
+    {
+      "word": "aluminium,",
+      "start": 7.69,
+      "end": 8.15
+    },
+    {
+      "word": "arus",
+      "start": 8.71,
+      "end": 8.99
+    },
+    {
+      "word": "ini",
+      "start": 8.99,
+      "end": 9.17
+    },
+    {
+      "word": "menarik",
+      "start": 9.17,
+      "end": 9.61
+    },
+    {
+      "word": "kulitmu",
+      "start": 9.61,
+      "end": 10.05
+    },
+    {
+      "word": "secara",
+      "start": 10.05,
+      "end": 10.31
+    },
+    {
+      "word": "mikroskopis,",
+      "start": 10.31,
+      "end": 11.21
+    },
+    {
+      "word": "memicu",
+      "start": 11.51,
+      "end": 12.05
+    },
+    {
+      "word": "sensasi",
+      "start": 12.05,
+      "end": 12.47
+    },
+    {
+      "word": "getaran",
+      "start": 12.47,
+      "end": 12.79
+    },
+    {
+      "word": "semua.",
+      "start": 12.79,
+      "end": 13.11
+    }
+  ],
+  [
+    {
+      "word": "Tenang,",
+      "start": 0.15,
+      "end": 0.59
+    },
+    {
+      "word": "arus",
+      "start": 0.83,
+      "end": 1.11
+    },
+    {
+      "word": "bocor",
+      "start": 1.11,
+      "end": 1.39
+    },
+    {
+      "word": "ini",
+      "start": 1.39,
+      "end": 1.65
+    },
+    {
+      "word": "sangat",
+      "start": 1.65,
+      "end": 1.93
+    },
+    {
+      "word": "kecil",
+      "start": 1.93,
+      "end": 2.59
+    },
+    {
+      "word": "dan",
+      "start": 2.59,
+      "end": 2.97
+    },
+    {
+      "word": "tidak",
+      "start": 2.97,
+      "end": 3.39
+    },
+    {
+      "word": "berbahaya",
+      "start": 3.39,
+      "end": 3.91
+    },
+    {
+      "word": "bagi",
+      "start": 3.91,
+      "end": 4.21
+    },
+    {
+      "word": "manusia.",
+      "start": 4.21,
+      "end": 4.73
+    },
+    {
+      "word": "Untuk",
+      "start": 5.29,
+      "end": 5.69
+    },
+    {
+      "word": "menghilangkannya,",
+      "start": 5.69,
+      "end": 6.45
+    },
+    {
+      "word": "gunakan",
+      "start": 6.91,
+      "end": 7.25
+    },
+    {
+      "word": "colokan",
+      "start": 7.25,
+      "end": 7.75
+    },
+    {
+      "word": "3",
+      "start": 7.75,
+      "end": 8.01
+    },
+    {
+      "word": "kaki",
+      "start": 8.01,
+      "end": 8.41
+    },
+    {
+      "word": "dengan",
+      "start": 8.41,
+      "end": 8.67
+    },
+    {
+      "word": "pin",
+      "start": 8.67,
+      "end": 8.97
+    },
+    {
+      "word": "Rd,",
+      "start": 8.97,
+      "end": 9.41
+    },
+    {
+      "word": "atau",
+      "start": 9.67,
+      "end": 9.97
+    },
+    {
+      "word": "pakai",
+      "start": 9.97,
+      "end": 10.27
+    },
+    {
+      "word": "alas",
+      "start": 10.27,
+      "end": 10.85
+    },
+    {
+      "word": "saat",
+      "start": 10.85,
+      "end": 11.15
+    },
+    {
+      "word": "bertelanjang",
+      "start": 11.15,
+      "end": 11.71
+    },
+    {
+      "word": "kaki",
+      "start": 11.71,
+      "end": 12.07
+    },
+    {
+      "word": "di",
+      "start": 12.07,
+      "end": 12.19
+    },
+    {
+      "word": "lantai.",
+      "start": 12.19,
+      "end": 12.63
+    }
+  ],
+  [
+    {
+      "word": "Jadi,",
+      "start": 0.15,
+      "end": 0.81
+    },
+    {
+      "word": "getaran",
+      "start": 1.01,
+      "end": 1.29
+    },
+    {
+      "word": "itu",
+      "start": 1.29,
+      "end": 1.59
+    },
+    {
+      "word": "bukan",
+      "start": 1.59,
+      "end": 1.85
+    },
+    {
+      "word": "laptop",
+      "start": 1.85,
+      "end": 2.19
+    },
+    {
+      "word": "rusak,",
+      "start": 2.19,
+      "end": 2.67
+    },
+    {
+      "word": "tapi",
+      "start": 2.67,
+      "end": 3.33
+    },
+    {
+      "word": "sensasi",
+      "start": 3.33,
+      "end": 4.01
+    },
+    {
+      "word": "nyata",
+      "start": 4.01,
+      "end": 4.53
+    },
+    {
+      "word": "dari",
+      "start": 4.53,
+      "end": 4.91
+    },
+    {
+      "word": "frekuensi",
+      "start": 4.91,
+      "end": 5.53
+    },
+    {
+      "word": "listrik",
+      "start": 5.53,
+      "end": 5.87
+    },
+    {
+      "word": "50Hz",
+      "start": 5.87,
+      "end": 6.65
+    },
+    {
+      "word": "di",
+      "start": 6.65,
+      "end": 6.93
+    },
+    {
+      "word": "jari",
+      "start": 6.93,
+      "end": 7.17
+    },
+    {
+      "word": "mu.",
+      "start": 7.17,
+      "end": 7.37
+    },
+    {
+      "word": "Sekarang",
+      "start": 7.83,
+      "end": 8.35
+    },
+    {
+      "word": "kamu",
+      "start": 8.35,
+      "end": 8.49
+    },
+    {
+      "word": "paham!",
+      "start": 8.49,
+      "end": 8.95
+    }
+  ]
+]

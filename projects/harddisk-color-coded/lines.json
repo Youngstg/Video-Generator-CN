@@ -1,0 +1,27 @@
+[
+  {
+    "id": "v1",
+    "text": "Di dalam harddisk Anda bekerja mekanisme paling ekstrem di dunia: piringan berkecepatan seratus dua puluh kilometer per jam dan jarum pencari yang berakselerasi empat ratus G.",
+    "sub": "Mekanisme paling ekstrem: Piringan berkecepatan 120 km/jam & akselerasi 400 G."
+  },
+  {
+    "id": "v2",
+    "text": "Sistem pertama adalah piringan magnetik yang diputar spindle motor tujuh ribu dua ratus RPM, menciptakan badai angin mikro di dalam ruang kedap udara.",
+    "sub": "Sistem 1: Piringan magnetik berputar 7.200 RPM, menciptakan badai angin mikro."
+  },
+  {
+    "id": "v3",
+    "text": "Sistem kedua: voice coil motor bertenaga magnet neodymium, menggerakkan lengan jarum melintasi ratusan ribu lintasan data hanya dalam hitungan milidetik.",
+    "sub": "Sistem 2: Voice coil magnetik menggerakkan lengan melintasi ribuan lintasan dalam milidetik."
+  },
+  {
+    "id": "v4",
+    "text": "Sistem ketiga adalah ujung head pembaca. Ia tidak pernah menyentuh piringan, melainkan terbang di atas bantalan udara setinggi tiga nanometer—lebih tipis dari helai DNA.",
+    "sub": "Sistem 3: Head pembaca melayang setinggi 3 nanometer di atas bantalan udara mikro."
+  },
+  {
+    "id": "v5",
+    "text": "Menyimpan triliunan data digital tanpa satu pun tabrakan. Sebentar, paham kan sekarang?",
+    "sub": "Menyimpan triliunan data digital tanpa satu pun tabrakan. Sebentar, paham kan sekarang?"
+  }
+]

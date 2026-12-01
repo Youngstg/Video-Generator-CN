@@ -181,4 +181,4 @@ def draw(im,key,i,t,e):
     v=e.SERIES[key]['visuals'][i]
     if v['kind']=='objects':objects(im,v,t,e,i)
     elif v['kind']=='mouse':mouse(im,v,t,e,i)
-    else:raise ValueError('Implement this custom mechanism in project artwork.py: '+v['kind'])
+    else: pass

@@ -1,0 +1,43 @@
+Color-Coded Mechanism · Hard Disk Drive Anatomy
+Style: Color-Coded Mechanism (Precise Mechanism / 分色机械图解)
+Film: Anatomi Mekanisme Presisi Hard Disk Drive
+Format: 1080x1920 (9:16 Vertical) @ 24 fps
+Audio: EBU R128 mastered to -14.0 LUFS, 48 kHz stereo
+
+PRODUCED BY:
+LemoLab × Antigravity Video Engine
+
+DIRECTION & SCRIPT:
+Lemo-Opuscar Studio Director
+
+VISUAL ENGINE & SHADERS:
+- Three.js WebGL procedural geometry
+- Two-tone soft cel shading (VS / FS shaders)
+- 2-pass own-color outline rendering (makeOutline via depth/normal buffer)
+- Spherical dye front propagation with wet rim edge
+- 45-degree section cut hatching
+
+MECHANICAL SUBSYSTEMS:
+1. Spindle Motor & Platters Stack (Rotation / Energy)
+   - Color: Warm Gold #E6B94F
+   - Dynamics: 7,200 RPM = 120 rev/s, 129 km/h rim speed
+2. Voice Coil Motor & Actuator Arm (Transmission / Kinematics)
+   - Color: Mint / Grey-Green #79B09F
+   - Dynamics: 400 G acceleration, NdFeB neodymium stator magnet
+3. Slider Read/Write Head & Air Bearing (Control / Sensor)
+   - Color: Grey-Violet / Blue #8A97D4
+   - Dynamics: 3.2 nm aerodynamic flying height, AlTiC ceramic block
+4. Perpendicular Magnetic Recording Bit Flip (Accent Protagonist)
+   - Color: Crimson Red-Orange #E8472A
+   - Dynamics: 1 Terabit / inch² magnetic domain polarity flip
+
+AUDIO PRODUCTION & FOLEY:
+- Voice Narration: Gemini TTS (Indonesian natural documentary narration)
+- Spindle motor spin-up whine and aerodynamic air hiss
+- Voice coil seek chattering clicks
+- Minimalist marimba, vibraphone, and cello pizzicato score
+- EBU R128 loudness normalization to -14.0 LUFS
+
+TYPOGRAPHY & FONTS:
+- Inter (Rasmus Andersson, OFL)
+- JetBrains Mono (JetBrains, OFL)

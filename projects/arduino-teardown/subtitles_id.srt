@@ -1,0 +1,24 @@
+1
+00:00:00,800 --> 00:00:11,170
+Papan legendaris penggerak revolusi jutaan engineer & robotika. Kenapa Arduino Uno begitu ikonik? Mari kita bongkar.
+
+2
+00:00:12,370 --> 00:00:23,590
+Lapisan 1: Mikrokontroler ATmega328P DIP-28 socketed @ 16 MHz & 32 KB Flash.
+
+3
+00:00:24,790 --> 00:00:35,560
+Port USB Type-B stainless steel & chip ATmega16U2 jembatan komunikasi serial ke PC.
+
+4
+00:00:36,760 --> 00:00:48,090
+DC Barrel Jack 7–12V, regulator ganda 5V & 3.3V, serta PTC Polyfuse 500 mA.
+
+5
+00:00:49,290 --> 00:00:59,590
+14 digital I/O & 6 analog input pada PCB FR-4: 68.6 × 53.4 × 1.6 mm.
+
+6
+00:01:00,790 --> 00:01:07,080
+Cek skematik resmi Arduino Uno di arduino.cc. Sebentar, paham kan sekarang?
+

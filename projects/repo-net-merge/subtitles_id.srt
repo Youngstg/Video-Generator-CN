@@ -1,0 +1,23 @@
+1
+00:00:00,400 --> 00:00:05,070
+Pernah terjebak puluhan repo yang saling bertubrukan saat digabung?
+
+2
+00:00:05,200 --> 00:00:12,560
+Ribuan commit bertumpuk, dependensi melenceng, dan konflik di mana-mana.
+
+3
+00:00:13,000 --> 00:00:21,220
+Solusinya: Repository Net-Merge. Menghitung vektor selisih perubahan bersih.
+
+4
+00:00:21,200 --> 00:00:27,690
+Semua commit redundan dipadatkan menjadi satu cabang utama yang bersih.
+
+5
+00:00:28,000 --> 00:00:34,790
+Hasilnya: 0 Konflik. 14.800 commit diringkas jadi 1 pohon kode atomik.
+
+6
+00:00:35,200 --> 00:00:41,450
+Satu sumber kebenaran untuk seluruh tim. Sebentar, paham kan sekarang?

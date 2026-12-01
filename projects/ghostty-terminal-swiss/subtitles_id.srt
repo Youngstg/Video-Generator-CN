@@ -1,0 +1,24 @@
+1
+00:00:01,000 --> 00:00:12,580
+Setelah membangun HashiCorp, Mitchell Hashimoto kembali menciptakan mahakarya baru: Ghostty, terminal emulator kelas dunia.
+
+2
+00:00:15,000 --> 00:00:27,330
+Aturan satu. Dibangun murni bahasa Zig: tanpa alur tersembunyi, tanpa garbage collector, memori dikendalikan eksplisit lewat arena allocator.
+
+3
+00:00:29,000 --> 00:00:40,729
+Aturan dua. Interoperabilitas C tanpa FFI: Zig mengimpor pustaka HarfBuzz dan FreeType langsung dengan overhead nol nanodetik.
+
+4
+00:00:43,000 --> 00:00:56,109
+Aturan tiga. Tipografi tanpa cacat: garis tabel dirender sebagai geometri vektor langsung, serta ligatur kode kompleks via HarfBuzz.
+
+5
+00:00:59,000 --> 00:01:10,209
+Aturan empat. Akselerasi grafis Metal & OpenGL: respons ketukan 2 milidetik dan pergerakan mulus 120 FPS.
+
+6
+00:01:13,000 --> 00:01:19,000
+Terminal bukan lagi sekadar layar hitam kuno. Ghostty adalah standar baru komputasi modern.
+

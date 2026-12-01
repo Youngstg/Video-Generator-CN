@@ -18,8 +18,27 @@ Apply the latest preferences in [series-context.md](references/series-context.md
 - Use a curious opening, engaged middle and warmer, slightly slower ending with a resolved cadence. Do not rush to fit the duration or accept flat narration as final.
 - Default to free-only production. Use original/licensed assets and bundled OFL fonts; never buy credits or assume Pro chat access includes a TTS API.
 
-- **Text never leaves its box.** Build boxes from text (`e.chip`) or fit text into boxes (`e.box_text`); never draw a box and position text by hand. `studio.py lint` is a hard gate; see design.md.
-- **Eye-catching, still on-brand.** One focal subject per scene, a strong hook, varied compositions, one dark focus scene and meaningful motion every ~2 s; design.md lists the toolkit.
+- **The Hit Formula (Golden Standard):**
+  - Model every episode on the series' top viral hits (**"Cabut Router 10 Detik"** and **"Password Sama Hash Berbeda"**).
+  - Open with a **Relatable Everyday Paradox Hook** (a universal habit, myth, or counter-intuitive puzzle).
+  - Translate abstract code/network logic into **Intuitive Physical Metaphors** (NAT = reservation guestbook, Salt = kitchen seasoning, Capacitor = draining bucket).
+  - Deliver a **Genuine Deep-Tech "Aha!" Moment** (unveil the exact hardware/protocol cause, e.g. capacitor 10s drain curve, SHA/bcrypt salt crippling rainbow tables).
+  - Anchor visuals to **Recognizable Object Anatomy** (cutaway of PCB, capacitors, blender, chip grids) with `mood: "dark"` on Scene 4 (Mechanism).
+  - Resolve with a **Warm, Punchy Cadence** ("Sekarang kamu paham!").
+
+- **Anti-AI Slop Directive (No Fake 'LIVE' Dots / Generic Glowing Orbs):**
+  - Strictly avoid generic decorative pulsing circles, red/green glowing dots resembling "🔴 LIVE", fake radar sweeps, or meaningless floating particles that look like cheap AI slop.
+  - Every visual must represent authentic, recognizable IT/hardware/protocol reality: actual PCB traces, real pinouts, physical connectors (HDMI, USB, Schuko 3-pin, Type-C), circuit schematics (capacitors, diodes, grounds), physical anatomy, or structured diagnostic UI.
+  - If an indicator or status is needed, use crisp engineering badges (`STATUS: ON`, `0V DC`, `1000 Hz`) with technical typography (JetBrains Mono) and functional context, NOT meaningless flashing/pulsing dots.
+
+- **Legibility, Mobile Scale & Zero-Overflow SVG (Hard Rules):**
+  - **No unreadable micro-text:** Headers 68–88 px, subtitles 55 px, object labels & badges >= 26–36 px. Absolute floor for secondary tokens is 24 px. Never use desktop font sizes (9–18 px); they shrink to illegible micro-print (< 1 mm) on phone screens.
+  - **Budget the words, not the pixels:** A vertical 9:16 video is not a desktop slide deck. Never cram long paragraphs, multi-sentence descriptions, or dense spec tables into illustration cards. Keep callouts short and punchy (<= 2–4 words per badge/chip). The spoken narration explains the story; visuals show the object and mechanism with bold, clean tags.
+  - **SVG Text Never Auto-Wraps:** SVG `<text>` elements NEVER wrap automatically. Any string longer than 20–25 characters in columns/cards or 35 characters in header pills will overflow horizontally and pierce borders unless broken into separate lines (`<tspan>` or separate `<text>` tags with explicit `y` offsets).
+  - **Header Pill Sizing Rule:** Any header pill with >= 35 characters at 13–14 px font requires at least `width="430-460"` to prevent text from piercing the rounded endcaps.
+  - **Zero Collision Guarantee:** Never draw text over thick wires, lines, or icons. Never let multi-column cards overlap horizontally. Verify padding >= 20-30 px.
+  - **Text never leaves its box:** Always ensure at least 20–30 px padding around text. Never draw a container box and place text manually with unchecked `d.text()`. Build boxes from text (`e.chip`) or fit text with `e.box_text`, or strictly verify width with `font.getlength(text) <= box_width - 2 * padding`. `studio.py lint` is a hard gate; see [design.md](references/design.md).
+- **Eye-catching, still on-brand.** One focal hero subject per scene (50–70% width), a strong hook, varied compositions, one dark focus scene and meaningful motion every ~2 s; design.md lists the toolkit.
 
 Do not deliver SRT, script, thumbnail, titles, hashtags, reports, source project, ZIP or 16:9 video by default. Keep working files internally for revision and verification. Topic proposals and brief status replies are allowed when requested; do not dump a publishing pack into the final reply.
 
@@ -27,7 +46,7 @@ Do not deliver SRT, script, thumbnail, titles, hashtags, reports, source project
 
 Inspect the latest user instructions and existing `series.json`, `production.json`, `history.json`, source project and process status. Recover earlier assets through the host's file capabilities when needed; old scratch paths may have expired.
 
-- For **topic proposals**, compare history and propose fresh angles with a hook, mechanism, visual idea and primary source. Stop for selection only when topic approval was requested.
+- For **topic proposals**, compare history and strictly consult [topic-blacklist.md](references/topic-blacklist.md) to exclude rejected angles. Prioritize deep software, OS, network protocol, algorithm, data structure, and system architecture paradoxes with a relatable hook, clear mechanism, recognizable anatomy visual, and primary source. Stop for selection only when topic approval was requested.
 - For an **approved topic**, proceed without asking again. For **continue**, resume the first incomplete step and preserve numbering.
 - For a **revision**, preserve what was accepted. New voice requires new alignment/timing; new visuals require actual object review and rerendering.
 
@@ -37,7 +56,15 @@ Use the newest shared ledger. If unavailable, read `assets/history-seed.json`; i
 
 Check primary sources: official documentation, standards, papers, original incident reports or the team's own explanation. Browse for current AI/API/LLM claims. Record each claim, URL, verification date and caveat in project `sources.md`; set source review true only after checking.
 
-Write roughly 145–180 words across seven connected beats: hook, background, analogy, mechanism, consequence, caveat, ending. Actual speech duration is authoritative. Simplify dense sentences rather than accelerating them. Preserve essential caveats in the narration, not only in notes. Distinguish metaphors from physical architecture. End with a satisfying conclusion; use a gentle CTA only when appropriate/requested.
+Write roughly 145–180 words across seven connected beats: hook, background, analogy, mechanism, consequence, caveat, ending.
+Follow the **Hit Video Formula** (proven in "Router 10 Detik" & "Hash"):
+- **Beat 1 (Hook):** Relatable everyday contradiction, myth, or habit (avoid academic textbook definitions).
+- **Beat 2 (Background):** Unpack the real hardware/system behind it (e.g. router has its own CPU & RAM).
+- **Beat 3 (Analogy):** Concrete physical metaphor (e.g. NAT table as a restaurant guestbook, salt as kitchen spice).
+- **Beat 4 (Mechanism - Dark Scene):** Reveal the root problem/bottleneck (e.g. stale sessions jamming memory, rainbow tables cracking un-salted hashes).
+- **Beat 5 (The "Aha!" Insight):** Scientific/engineering truth (e.g. capacitor discharging from 12V to 0V takes 10s; 16-byte salt scrambles every hash).
+- **Beat 6 (Consequence/Recovery):** Clear new state (e.g. fresh reboot, clean RAM, un-crackable database).
+- **Beat 7 (Ending):** Warmer, resolved cadence with practical closure ("Sekarang kamu paham!"). Actual speech duration is authoritative. Simplify dense sentences rather than accelerating them. Preserve essential caveats in the narration, not only in notes. Distinguish metaphors from physical architecture. End with a satisfying conclusion; use a gentle CTA only when appropriate/requested.
 
 ## 3. Illustrate before narrating
 
@@ -92,6 +119,27 @@ If no expressive free voice is available, finish the internal script, artwork an
 
 ## 5. Render and review
 
+Render vertical 9:16 video using either the **Remotion engine (Recommended: React/TypeScript + Remotion Studio preview)** or the classic **Pillow engine**:
+
+### Option A: Remotion Engine (Recommended)
+Remotion uses React, CSS flexbox auto-layout, spring physics, and Chromium rendering to eliminate text overflow bugs and provide live studio preview.
+
+```bash
+# 1. Prepare timeline, cues and export props to Remotion
+python <skill>/scripts/studio.py prepare <project> --key episode
+python <skill>/scripts/studio.py export-remotion <project> --key episode
+
+# 2. Live preview with interactive timeline scrubbing in your browser (localhost:3000)
+python <skill>/scripts/studio.py preview-remotion <project> --key episode
+
+# 3. Render vertical MP4 with Remotion
+python <skill>/scripts/studio.py render-remotion <project> --key episode
+# or: python <skill>/scripts/studio.py render <project> --key episode --engine remotion
+```
+
+### Option B: Classic Python Engine (Pillow)
+Direct pixel-stream rendering via Python Pillow buffer piped into FFmpeg:
+
 ```bash
 python <skill>/scripts/studio.py prepare <project> --key episode
 python <skill>/scripts/studio.py render <project> --key episode --draft --workers 2
@@ -99,6 +147,16 @@ python <skill>/scripts/studio.py validate <project> --key episode
 ```
 
 Watch the encoded opening, mechanism and ending; inspect `qa/<key>_encoded.jpg`. `render` re-runs the lint on every real subtitle frame and refuses to continue on failure. Check silhouette recognition, meaningful causal motion, actual caption synchronization, hook strength in the first 1.5 s, safe areas and readability at phone size. Listen for voice expression, a distinct ending, pronunciation, music balance and clean joins. Technical checks cannot judge these qualities.
+
+### Mandatory Pre-Delivery Keyframe Inspection (Pengecekan Visual Wajib):
+Before marking an episode delivered or moving to the next task, extract keyframes from all 7 scenes using FFmpeg:
+```bash
+ffmpeg -y -ss <sec> -i <output_video.mp4> -vframes 1 -q:v 2 <check_scene_N.png>
+```
+Inspect every scene frame to verify:
+1. **Zero Text Overflow:** No text pierces header pills, cards, or canvas margins.
+2. **Zero Collision:** No text sits directly on top of wires/lines; multi-column cards don't collide.
+3. **No AI Slop:** No generic round pulsing dots, fake "LIVE" badges, or meaningless decorative glowing orbs.
 
 Record observations/timestamps in internal `qa/review.md`. Set source/voice/visual review flags only after actual review of every included episode. Reset affected flags when inputs change. Use at most two render workers by default. Wait for encoders to exit, verify complete frame counts and full decode, then atomically publish files; existence alone is not completion.
 

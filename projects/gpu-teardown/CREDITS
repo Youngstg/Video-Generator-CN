@@ -1,0 +1,21 @@
+# CREDITS: Membongkar GPU NVIDIA (NVIDIA RTX GPU Teardown)
+
+An Exploded Teardown short film produced with Lemo-Opuscar for *Sebentar, Paham.*
+
+## Visuals & 3D Engineering
+- Procedural 3D CAD modeling, shaders, lighting, and timeline orchestration in Three.js r170 (MIT License).
+- Post-processing pipeline (SSAA, Screen-space Ambient Occlusion, Bloom, Vignette) from Lemo-Opuscar core engine.
+- Mechanical layout, layer separation hierarchy, and dimensioning based on published reference architecture of NVIDIA AD102 / GeForce RTX 4090.
+
+## Audio & Music
+- Procedural score & foley engine: Tuned mallets, bowed vibraphone, sub-bass, and mechanical foley generated using `core.audio.sampler` and `core.audio.sfx`.
+- Acoustic samples from FreePats Project (GPL v2 / Public Domain).
+- Mastered to EBU R128 (-14.0 LUFS, True Peak < -1.0 dBFS) via FFmpeg loudnorm.
+
+## Voiceover & Subtitles
+- Narration: Indonesian TTS generated with Gemini TTS (`gemini-2.5-flash-preview-tts`, Voice `Kore`).
+- Subtitles burned in and exported as `subtitles_id.srt`.
+
+## Typography
+- **Inter** by Rasmus Andersson (SIL Open Font License 1.1)
+- **JetBrains Mono** by JetBrains (SIL Open Font License 1.1)

@@ -1,0 +1,53 @@
+Created At: 2026-11-13T12:44:01+07:00
+Completed At: 2026-11-13T12:44:01+07:00
+Showing lines 1-50 of 145
+1: {
+2:   "episode": {
+3:     "number": 67,
+4:     "filename": "67_Video_Funfact",
+5:     "title": "Sakelar Lampu / Kipas Dinyalakan, Layar Monitor Kok Kedip Hitam?",
+6:     "branding": "SEBENTAR, PAHAM.",
+7:     "theme": {
+8:       "bg": "#F5F0E5",
+9:       "ink": "#193C32",
+10:       "accent": "#28735E",
+11:       "soft": "#B6D6BE",
+12:       "dark": "#193C32"
+13:     },
+14:     "scripts": [
+15:       "TODO: Hook",
+16:       "TODO: Latar belakang",
+17:       "TODO: Analogi",
+18:       "TODO: Mekanisme",
+19:       "TODO: Konsekuensi",
+20:       "TODO: Batasan",
+21:       "TODO: Penutup"
+22:     ],
+23:     "headers": [
+24:       [
+25:         "HOOK",
+26:         "TODO"
+27:       ],
+28:       [
+29:         "LATAR BELAKANG",
+30:         "TODO"
+31:       ],
+32:       [
+33:         "ANALOGI",
+34:         "TODO"
+35:       ],
+36:       [
+37:         "MEKANISME",
+38:         "TODO"
+39:       ],
+40:       [
+41:         "KONSEKUENSI",
+42:         "TODO"
+43:       ],
+44:       [
+45:         "BATASAN",
+46:         "TODO"
+47:       ],
+48:       [
+49:         "PENUTUP",
+50:         "TODO"

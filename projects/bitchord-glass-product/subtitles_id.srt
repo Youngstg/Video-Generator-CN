@@ -1,0 +1,20 @@
+1
+00:00:01,000 --> 00:00:11,310
+Katalog tak terbatas YouTube Music berpadu dengan keanggunan desain Apple Music: Kenalkan BitChord.
+
+2
+00:00:13,000 --> 00:00:22,769
+Antarmuka kaca buram cair dengan gradien dinamis dan lirik animasi sinkron kata-per-kata.
+
+3
+00:00:26,500 --> 00:00:37,500
+Mesin suara murni: Dukungan USB DAC bit-perfect dan integrasi streaming Hi-Res Lossless tanpa kompresi.
+
+4
+00:00:41,000 --> 00:00:49,959
+Transisi cerdas Automix mencocokkan tempo lagu, dan tombol Best Part melompat ke momen terbaik.
+
+5
+00:00:53,000 --> 00:01:01,779
+Tanpa iklan, tanpa biaya langganan, 100% open-source: BitChord adalah standar baru musik modern.
+

@@ -1,0 +1,20 @@
+{
+  "name": "opus-studio-remotion-hybrid",
+  "version": "1.0.0",
+  "description": "Hybrid Remotion + Lemo-Opuscar deterministic Canvas/React video engine",
+  "scripts": {
+    "start": "remotion preview src/index.ts",
+    "render": "remotion render src/index.ts OpusFilm"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.220",
+    "@remotion/player": "^4.0.220",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.220"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "typescript": "^5.4.5"
+  }
+}

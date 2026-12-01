@@ -1,0 +1,52 @@
+{
+  "cues": [
+    {
+      "id": "v1",
+      "t0": 0.5,
+      "t1": 6.41,
+      "dur": 5.76,
+      "text": "PlayStation 5 di PC tanpa emulator? Kenapa banyak yang mengira mustahil?",
+      "sub": "PlayStation 5 di PC tanpa emulator? Kenapa banyak yang mengira mustahil?"
+    },
+    {
+      "id": "v2",
+      "t0": 6.8,
+      "t1": 14.11,
+      "dur": 7.16,
+      "text": "Karena emulator biasa terjebak menerjemahkan ribuan syscall rumit dan instruksi asing yang bikin berat.",
+      "sub": "Emulator biasa terjebak menerjemahkan ribuan syscall dan instruksi asing yang berat."
+    },
+    {
+      "id": "v3",
+      "t0": 14.5,
+      "t1": 23.73,
+      "dur": 9.08,
+      "text": "Tapi AnyPS5 beda. Ini bukan emulator, melainkan Ahead-of-Time Relinker yang memotong semua hambatan itu.",
+      "sub": "Tapi AnyPS5 beda. Ini Ahead-of-Time Relinker yang memotong semua hambatan itu."
+    },
+    {
+      "id": "v4",
+      "t0": 24.2,
+      "t1": 31.43,
+      "dur": 7.08,
+      "text": "NID sistem di-patch, shader RDNA 2 diubah ke SPIR-V Vulkan, langsung menyatu ke PC.",
+      "sub": "NID sistem di-patch, shader RDNA 2 diubah ke SPIR-V Vulkan, langsung menyatu ke PC."
+    },
+    {
+      "id": "v5",
+      "t0": 32.0,
+      "t1": 38.4,
+      "dur": 6.25,
+      "text": "Hasilnya: nol persen overhead. Game berjalan murni sebagai native executable!",
+      "sub": "Hasilnya: nol persen overhead. Game berjalan murni sebagai native executable!"
+    },
+    {
+      "id": "v6",
+      "t0": 39.0,
+      "t1": 43.61,
+      "dur": 4.46,
+      "text": "Cek AnyPS5 di GitHub. Sebentar, paham kan sekarang?",
+      "sub": "Cek AnyPS5 di GitHub. Sebentar, paham kan sekarang?"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+Color-Coded Mechanism · USB Wireless Dongle Connection
+Style: Color-Coded Mechanism (Precise Mechanism / 分色机械图解)
+Film: Anatomi Transmisi Paket USB Wireless Nano Dongle 2.4 GHz
+Format: 1080x1920 (9:16 Vertical) @ 24 fps
+Audio: EBU R128 mastered to -14.0 LUFS, 48 kHz stereo
+
+PRODUCED BY:
+LemoLab × Antigravity Video Engine
+
+DIRECTION & SCRIPT:
+Lemo-Opuscar Studio Director
+
+VISUAL ENGINE & SHADERS:
+- Three.js WebGL procedural geometry
+- Two-tone soft cel shading (VS / FS custom shaders)
+- 2-pass own-color outline rendering (film-outline.js via depth/normal buffer)
+- Spherical dye front propagation with wet rim edge
+- 45-degree section cut hatching with planar clipping
+- Dynamic camera tracking and slow-motion RF burst kinematics
+
+ELECTRO-MECHANICAL SUBSYSTEMS:
+1. USB Host Interface & Power Bus (Power / Bus)
+   - Color: Warm Gold #E6B94F
+   - Dynamics: 5V VBUS rail, 4 spring contacts, 12 Mbps D+/D- enumeration
+2. RF Transceiver SoC & 16 MHz Quartz Crystal (Processing / Clock)
+   - Color: Mint / Grey-Green #79B09F
+   - Dynamics: 79-channel FHSS, GFSK baseband modem, QFN-24 silicon die
+3. 50 Ohm Matching Network & Meandered Inverted-F Antenna (Radiation)
+   - Color: Grey-Violet / Blue #8A97D4
+   - Dynamics: 6-segment MIFA trace, lambda/4 resonance, spherical wavefronts
+4. 2.4 GHz RF Packet Burst & CRC16 OK Handshake (Accent Protagonist)
+   - Color: Crimson Red-Orange #E8472A
+   - Dynamics: 32-byte packet transmission, sub-millisecond response latency
+
+AUDIO PRODUCTION & FOLEY:
+- Voice Narration: Gemini TTS (Indonesian natural documentary narration, voice: Kore)
+- USB mechanical insertion latch click and contact wiping
+- 5V power bus capacitor charge hum
+- 2.4 GHz RF frequency-hopping chirps and packet burst pulses
+- Minimalist marimba, vibraphone, and cello pizzicato score
+- EBU R128 loudness normalization to -14.0 LUFS
+
+TYPOGRAPHY & FONTS:
+- Inter (Rasmus Andersson, OFL)
+- JetBrains Mono (JetBrains, OFL)

@@ -1,0 +1,23 @@
+1
+00:00:00,500 --> 00:00:12,420
+Microcontroller $3 yang menggerakkan jutaan IoT di dunia. Kenapa ESP32 begitu sakti? Mari kita bongkar.
+
+2
+00:00:13,500 --> 00:00:24,260
+Lapisan 1: RF Shield Can nikel 0.2 mm, isolasi interferensi EMI frekuensi 2.4 GHz.
+
+3
+00:00:25,500 --> 00:00:38,590
+Di dalam: SoC ESP32-D0WD Dual-Core Xtensa LX6 @ 240 MHz & 4 MB QSPI Flash.
+
+4
+00:00:40,000 --> 00:00:48,880
+Di atas PCB FR-4: Antena PCB MIFA terukir untuk Wi-Fi 802.11 b/g/n & BLE.
+
+5
+00:00:50,000 --> 00:00:60,560
+38 castellation pin terhubung presisi, modul mengunci kembali: 25.5 × 18.0 × 3.1 mm.
+
+6
+00:01:01,500 --> 00:01:07,900
+Cek datasheet ESP32 di espressif.com. Sebentar, paham kan sekarang?

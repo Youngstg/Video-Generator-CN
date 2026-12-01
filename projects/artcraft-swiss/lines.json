@@ -1,0 +1,44 @@
+[
+  {
+    "id": "v1",
+    "t": 0.5,
+    "dur": 11.96,
+    "lead": "OPEN SOURCE RADAR // ARTCRAFT",
+    "text": "Bayangkan software sekelas Photoshop dan Figma, tapi tanpa langganan, ukuran di bawah seratus megabyte, dan dibuat murni pakai Rust. Kenalkan: ArtCraft."
+  },
+  {
+    "id": "v2",
+    "t": 13.5,
+    "dur": 7.04,
+    "lead": "ATURAN 01 // BUANG WEB WRAPPER",
+    "text": "Pertama, buang web wrapper. Tidak ada Chromium atau Electron yang membebani memori."
+  },
+  {
+    "id": "v3",
+    "t": 21.5,
+    "dur": 10.20,
+    "lead": "ATURAN 02 // REKONSTRUKSI RUST",
+    "text": "Kedua, rekonstruksi seluruh suite. FigCraft, PhotoCraft, FilmCraft, hingga GridCraft dalam satu fondasi."
+  },
+  {
+    "id": "v4",
+    "t": 33.0,
+    "dur": 10.04,
+    "lead": "ATURAN 03 // OTONOMI AI VIA MCP",
+    "text": "Ketiga, integrasi penuh kecerdasan buatan. Setiap aplikasi digerakkan langsung oleh AI agent lewat protokol MCP."
+  },
+  {
+    "id": "v5",
+    "t": 44.5,
+    "dur": 6.96,
+    "lead": "STATUS // HASIL EKOSISTEM",
+    "text": "Hasilnya: nol rupiah, nol pelacakan cloud, dan performa natif instan."
+  },
+  {
+    "id": "v6",
+    "t": 53.0,
+    "dur": 4.48,
+    "lead": "SELESAI // KUNJUNGI GITHUB",
+    "text": "Cek ArtCraft di GitHub. Sebentar, paham kan sekarang?"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "v1",
+    "start": 1.8,
+    "end": 8.78,
+    "dur": 6.98,
+    "text": "Pernahkah asisten coding AI Anda mendadak mati di tengah solusi rumit, hanya karena terkena limit kuota empat dua sembilan?",
+    "sub": "Pernahkah asisten AI coding Anda mendadak mati akibat limit kuota 429?"
+  },
+  {
+    "id": "v2",
+    "start": 14.0,
+    "end": 21.68,
+    "dur": 7.68,
+    "text": "Inilah sembilan router: local AI gateway open-source yang berjalan senyap di komputer Anda pada port dua puluh seratus dua puluh delapan.",
+    "sub": "Inilah 9Router: Local AI Gateway open-source pada port 20128."
+  },
+  {
+    "id": "v3",
+    "start": 26.5,
+    "end": 34.37,
+    "dur": 7.87,
+    "text": "Bukan hanya satu penyedia, ia menyatukan lebih dari empat puluh provider dan seratus model AI ke dalam satu antarmuka universal.",
+    "sub": "Menghubungkan 40+ provider dan 100+ model AI ke satu antarmuka."
+  },
+  {
+    "id": "v4",
+    "start": 39.0,
+    "end": 47.52,
+    "dur": 8.52,
+    "text": "Melalui smart three-tier fallback, saat kuota utama habis, aliran dialihkan otomatis dalam hitungan milidetik tanpa menghentikan kerja Anda.",
+    "sub": "Smart 3-Tier Fallback: Aliran dialihkan otomatis dalam hitungan milidetik."
+  },
+  {
+    "id": "v5",
+    "start": 51.5,
+    "end": 58.56,
+    "dur": 7.06,
+    "text": "Nol milidetik downtime, kendali penuh di tangan Anda. Sebentar, paham kan sekarang?",
+    "sub": "0 ms downtime, kendali penuh di tangan Anda. 9Router."
+  }
+]

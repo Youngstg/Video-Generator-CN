@@ -1,0 +1,157 @@
+/* Film text layer & Color-Coded Mechanism Callouts */
+* { box-sizing: border-box; }
+.fk { position: absolute; white-space: nowrap; }
+.head { position: absolute; transform-origin: 0 0; white-space: nowrap; }
+.head.t1 { font: 650 64px/1.04 "Inter", sans-serif; letter-spacing: -.028em; }
+
+/* Callout pin labels */
+.callout {
+  position: absolute;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+.tag-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font: 700 13px/1 "Plex Mono", monospace;
+  letter-spacing: 0.05em;
+  background: rgba(243, 240, 234, 0.95);
+  margin-bottom: 6px;
+  box-shadow: 0 2px 6px rgba(37, 40, 45, 0.08);
+}
+.callout .title {
+  font: 700 24px/1.2 "Inter", sans-serif;
+  color: #25282D;
+  letter-spacing: -0.015em;
+}
+.callout .desc {
+  font: 500 16px/1.35 "Inter", sans-serif;
+  color: #5E5A54;
+  margin-top: 4px;
+}
+
+/* Stat banner (e.g. 5,400x speed multiplier) */
+.stat-banner {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #D1CCC2;
+  border-radius: 16px;
+  padding: 24px 32px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(37, 40, 45, 0.08);
+  pointer-events: none;
+  z-index: 10;
+}
+.stat-number {
+  font: 800 110px/1 "Inter", sans-serif;
+  letter-spacing: -0.04em;
+}
+.stat-label {
+  font: 700 18px/1 "Plex Mono", monospace;
+  letter-spacing: 0.12em;
+  color: #25282D;
+  margin-top: 10px;
+}
+.stat-sub {
+  font: 500 16px/1.4 "Inter", sans-serif;
+  color: #6F6A62;
+  margin-top: 6px;
+}
+
+/* Climax Slow-motion Box */
+.climax-box {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #E8472A;
+  border-radius: 16px;
+  padding: 24px 32px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(232, 71, 42, 0.15);
+  pointer-events: none;
+  z-index: 10;
+}
+.slowmo-tag {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font: 800 15px/1 "Plex Mono", monospace;
+  letter-spacing: 0.1em;
+  background: #FFF5F2;
+  margin-bottom: 12px;
+}
+.climax-title {
+  font: 700 30px/1.2 "Inter", sans-serif;
+  color: #25282D;
+}
+.climax-desc {
+  font: 500 18px/1.35 "Inter", sans-serif;
+  color: #5E5A54;
+  margin-top: 8px;
+}
+
+/* Drawing Title Block */
+.title-block {
+  position: absolute;
+  width: 720px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #25282D;
+  border-radius: 8px;
+  padding: 18px 24px;
+  box-shadow: 0 6px 18px rgba(37, 40, 45, 0.08);
+  pointer-events: none;
+  z-index: 10;
+}
+.tb-row {
+  display: flex;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid #E2DDD5;
+}
+.tb-row:last-child {
+  border-bottom: none;
+}
+.tb-label {
+  width: 140px;
+  font: 600 12px/1 "Plex Mono", monospace;
+  letter-spacing: 0.14em;
+  color: #8C867D;
+  text-transform: uppercase;
+}
+.tb-val {
+  font: 600 18px/1.2 "Inter", sans-serif;
+  color: #25282D;
+}
+
+/* Subtitle toast */
+.sub-toast {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 50px;
+  background: rgba(37, 40, 45, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 20;
+}
+.sub-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #E6B94F;
+  box-shadow: 0 0 10px #E6B94F;
+  flex-shrink: 0;
+}
+.sub-text {
+  font: 600 22px/1.35 "Inter", sans-serif;
+  color: #FAF8F3;
+  letter-spacing: -0.01em;
+}
