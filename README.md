@@ -1,63 +1,103 @@
-# Sebentar, Paham. — Skill v2.1.1
+# Video Generator Studio — Code-Driven Film & Motion Graphics Workspace
 
-Paket skill portabel untuk Codex dan Antigravity, diperbarui 11 Oktober 2026.
+Repositori produksi video berbasis kode (*code-to-video*) untuk **Antigravity / Codex / Claude** (mendukung Windows PowerShell & Unix). Menggabungkan **99 gaya visual Lemo-Opuscar** (HTML5 Canvas2D, WebGL2, Three.js), timeline **Remotion (React/TypeScript)**, narasi Bahasa Indonesia ekspresif **Gemini TTS** (`faster-whisper` / `ffmpeg atempo`), *procedural foley & score*, serta mastering audio standar distribusi **−14 LUFS**.
 
-## Perubahan v2.1.1 — hemat kuota TTS
+---
 
-Kuota gratis TTS dibatasi per **permintaan** (per menit dan per hari), bukan panjang teks. Sebelumnya satu episode memakai tujuh permintaan (satu per scene). Sekarang:
+## Arsitektur & Skill di `.agents/skills/`
 
-- `voice.py gemini`: **satu permintaan per episode** untuk seluruh narasi (gaya per bagian lewat `speech_metadata`), dengan `--dry-run` gratis, tanpa pengulangan otomatis, dan buku catatan lokal (`tts-ledger.json`) yang menolak melewati batas harian.
-- `voice.py align-full` dan `voice.py split`: menyelaraskan satu take lalu memotongnya menjadi tujuh klip beserta timestamp per scene. Bisa dipakai untuk penyedia mana pun (ElevenLabs, web), bukan hanya Gemini.
-- `voice.py quota`: pemakaian hari ini dan waktu reset berikutnya (tengah malam Pasifik, ditampilkan dalam WIB).
-- Aturan fallback per episode utuh, dan catatan bahwa grafik "Rate limits by model" di AI Studio menampilkan **puncak 28 hari**, bukan sisa jatah.
-- Dependensi opsional: `scripts/requirements-tts.txt`.
+| Skill | Peran Utama | Komponen Inti di Repo |
+|---|---|---|
+| **Lemo-Opuscar** | Engine film berbasis kode dengan 99 `STYLE.md` (Swiss Motion Graphics, Glass Product Render, Exploded Teardown, Blueprint, Engraving, Keynote, dll.) | [SKILL.md](.agents/skills/lemo-opuscar/SKILL.md), `scripts/setup.sh`, `scripts/lemo-sh.ps1`, `scripts/shims/` |
+| **Opus Studio** | Studio terpadu yang menggabungkan visual Lemo-Opuscar, preview timeline **Remotion Hybrid**, *procedural foley*, dan mastering **−14 LUFS** | [SKILL.md](.agents/skills/opus-studio/SKILL.md), `assets/remotion-hybrid-template/`, `scripts/opus_audio.py`, `scripts/opus_mux.ps1` |
+| **Sebentar, Paham.** | Engine video edukasi vertikal IT berbahasa Indonesia (Python Pillow engine + template **Remotion**, linter anti-overflow, TTS hemat kuota) | [SKILL.md](.agents/skills/sebentar-paham-video/SKILL.md), `assets/remotion-template/`, `assets/template/`, `scripts/studio.py`, `scripts/voice.py` |
+| **TikTok Research** | Riset konten *outlier* dan formula *hook* dari akun target via Apify | [SKILL.md](.agents/skills/tiktok-research/SKILL.md), `scripts/fetch_tiktok.py`, `scripts/analyze_posts.py`, `.claude/context/tiktok-accounts.md` |
+| **Local Video Analyzer** | Ekstraksi frame (`ffmpeg`) & transkripsi lokal (`faster-whisper`) untuk analisis *hook* secara offline tanpa Gemini API | [SKILL.md](.agents/skills/local-video-analyzer/SKILL.md), `scripts/analyze_videos.py` |
 
-## Perubahan v2.1.0 — lebih menarik, teks tidak lagi keluar kotak
+---
 
-**Teks tidak keluar kotak (perbaikan akar masalah)**
+## Prasyarat & Setup di Mesin Baru
 
-- `fit()` dulu mengecilkan teks di bawah 48 px lalu `txt()` memaksanya kembali ke 48 px, sehingga teks melebihi kotak. Sekarang `fit()` berhenti di 48 px dan memunculkan error yang jelas.
-- `label()` dulu tidak mengecek posisi terhadap tepi layar. Sekarang label dipecah maksimal dua baris dan ditolak bila terlalu dekat tepi.
-- `studio.py check` dulu mengukur header dengan font berat 400, padahal render memakai 700, sehingga lebar dilaporkan terlalu kecil. Sekarang ukurannya sama dengan render.
-- Helper baru `chip()` (kotak dibuat dari teks) dan `box_text()` (teks dimuat ke kotak tetap) menggantikan pola "gambar kotak lalu letakkan teks manual".
-- Perintah baru `studio.py lint` merekam semua teks dan kotak, lalu menggagalkan: teks melewati kotak, keluar kanvas, menimpa teks lain, atau masuk zona subtitle. Berjalan otomatis di `storyboard` dan `render` (termasuk setiap frame subtitle), dan wajib bersih sebelum `deliver`. Frame yang gagal disimpan dengan kotak merah di `qa/`.
+### 1. Prasyarat Sistem
+- **Node.js 20+** & **npm**
+- **Python 3.11+**
+- **FFmpeg / FFprobe 7+**
+- **Environment variables** (simpan di `.env` atau shell; `.env` sudah di-ignore di `.gitignore`):
+  - `GEMINI_API_KEY` (untuk sintesis suara Gemini TTS & analisis riset)
+  - `APIFY_TOKEN` (opsional, untuk skill `tiktok-research`)
 
-**Lebih eye-catching (tetap gaya pastel editorial)**
+### 2. Instalasi Lemo-Opuscar Library (`$LIB`)
+Repo ini menyimpan wrapper `.agents/skills/lemo-opuscar/`; library inti (`lemomo-ai/lemo-opuscar` beserta `core/render/`, `styles/`, `node_modules/`, dan `.venv/`) diunduh & disiapkan ke `~/lemo-opuscar` melalui skrip setup:
 
-- Subtitle karaoke: kata yang sedang diucapkan disorot.
-- Backdrop berlapis (spot, rings, blobs, grid, sparkle) dengan pusat mengikuti objek.
-- Highlight marker yang menggambar dirinya di bawah baris kedua header.
-- Objek muncul dengan efek pop, mengambang halus, dan punya bayangan lembut; panah menggambar dirinya lalu dialiri titik.
-- Mode `mood: "dark"` untuk satu scene fokus (scene mekanisme).
-- Transisi bervariasi (`push`, `zoom`, `dissolve`) yang memudar lewat warna latar, sehingga dua header tidak pernah bertumpuk.
-- Resep komposisi baru: `hero_closeup`, `split_compare`, `flow_three`; panduan hook, satu fokus per scene, dan variasi komposisi di `references/design.md`.
+**Windows (PowerShell):**
+```powershell
+powershell -ExecutionPolicy Bypass -File ".agents/skills/lemo-opuscar/scripts/lemo-sh.ps1" ".agents/skills/lemo-opuscar/scripts/setup.sh"
+powershell -ExecutionPolicy Bypass -File ".agents/skills/lemo-opuscar/scripts/lemo-sh.ps1" ".agents/skills/lemo-opuscar/scripts/setup.sh" deps
+```
 
-Proyek lama tidak berubah otomatis. Salin `engine.py`, `artwork.py`, dan `illustrations.py` ke salinan proyek, lalu jalankan `lint`.
+*(Opsional: tambahkan `voice` atau `music` di akhir perintah `deps` bila membutuhkan Kokoro TTS offline atau `numba` untuk `pluck.py`.)*
 
-## Perubahan versi ini
-
-- Ilustrasi objek yang dapat dikenali: Bumi, satelit, mouse, dan objek sesuai topik.
-- Animasi menjelaskan proses; kartu teks generik tidak menjadi visual utama.
-- Satu fun fact dengan latar belakang, bahasa Indonesia santai, dan istilah teknis Inggris.
-- Gaya pastel, subtitle sinkron, tanpa progress bar, serta arahan narasi ekspresif.
-- Hasil produksi hanya MP4 vertikal 1080×1920, 30 fps, dan WAV narasi bersih.
-
-## Pakai di proyek
-
-1. Ekstrak ZIP ini.
-2. Salin folder `.agents` ke root proyek/repository kamu. Folder ini harus tetap ikut saat mengunggah ke GitHub.
-3. Minta agent membaca `.agents/skills/sebentar-paham-video/SKILL.md` dan mengikuti petunjuknya.
-4. Untuk pemasangan global, ikuti `references/portability.md` di dalam skill.
-
-Jika sebelumnya sudah memasang versi lama, ganti hanya folder `sebentar-paham-video` setelah menyimpan perubahan pribadimu. Jangan menghapus proyek video atau aset produksi yang sudah dibuat.
-
-## Menjalankan engine
-
-Diperlukan Python 3.10+, FFmpeg/FFprobe, serta dependency dalam `scripts/requirements.txt`.
+### 3. Instalasi Template Remotion & Python Engine
+Untuk menggunakan template Remotion atau engine *Sebentar, Paham.* secara lokal (`node_modules/` dikecualikan dari Git):
 
 ```bash
+# Remotion Template (Sebentar, Paham.)
+(cd .agents/skills/sebentar-paham-video/assets/remotion-template && npm install)
+
+# Remotion Hybrid Template (Opus Studio)
+(cd .agents/skills/opus-studio/assets/remotion-hybrid-template && npm install)
+
+# Python dependencies untuk Sebentar, Paham.
 python -m pip install -r .agents/skills/sebentar-paham-video/scripts/requirements.txt
 python .agents/skills/sebentar-paham-video/scripts/studio.py doctor
 ```
 
-Skill berisi instruksi, engine, ilustrasi, contoh, dan font beserta lisensinya. Suara ekspresif memerlukan provider TTS yang tersedia tanpa biaya tambahan atau audio yang disediakan. Paket ini tidak menyertakan API key, akses berbayar, atau video final.
+---
+
+## Daftar Proyek Video (`projects/`)
+
+Repo ini menyimpan kode sumber lengkap tiap film (`film.js` / `engine.js`, `index.html`, `ease.js`, `gen_gemini_voice.py` / `gen_voice.py`, `process_voice.py`, `mix.py`, `FACTS.md`, `TREATMENT.md`, dan `subtitles_id.srt`):
+
+- **Swiss Motion Graphics:**
+  - `zed-editor-swiss` — Zed Editor (Rust & GPU acceleration vs VS Code)
+  - `ghostty-terminal-swiss` — Ghostty Terminal (Zig & tipografi terminal)
+  - `discord-rust-swiss` — Migrasi Discord ke Rust dari Electron
+  - `hermes-agent-swiss` — Hermes Agent (Nous Research: self-improving skills, Markdown + SQLite FTS5, gateway lintas platform, model-agnostic)
+  - `artcraft-swiss` — Swiss Motion showcase
+- **Glass Product Render (3D Three.js):**
+  - `bitchord-glass-product` — BitChord Audio Engine
+  - `vision-pro-glass-product` — Apple Vision Pro (kaca laminasi 3D kurva, Dual Knit Band, exploded view, optik pancake, audio spasial)
+- **Teardown, Blueprint, Engraving & Lainnya:**
+  - `arduino-teardown`, `esp32-teardown`, `gpu-teardown`
+  - `first-camera-blueprint`, `first-computer-blueprint`
+  - `cpu-engraving-vertical`, `gpu-engraving`, `gpu-engraving-vertical`
+  - `automatic-watch-mechanism`, `harddisk-color-coded`, `dongle-connection`
+  - `9router-keynote`, `app-flow-assembly-line`, `network-net-merge`, `repo-anyps5`, `repo-net-merge`
+
+---
+
+## Cara Render Ulang Proyek
+
+Contoh untuk proyek Lemo-Opuscar (misal `hermes-agent-swiss` atau `vision-pro-glass-product`):
+
+1. **Generate & proses narasi suara** (membutuhkan `GEMINI_API_KEY`):
+   ```powershell
+   & "$env:USERPROFILE\lemo-opuscar\.venv\Scripts\python.exe" "projects/hermes-agent-swiss/gen_gemini_voice.py"
+   & "$env:USERPROFILE\lemo-opuscar\.venv\Scripts\python.exe" "projects/hermes-agent-swiss/process_voice.py"
+   & "$env:USERPROFILE\lemo-opuscar\.venv\Scripts\python.exe" "projects/hermes-agent-swiss/mix.py"
+   ```
+2. **Render still preview & video penuh (24 fps, 1080×1920):**
+   ```powershell
+   node "$env:USERPROFILE\lemo-opuscar\core\render\still.mjs" "$PWD\projects\hermes-agent-swiss" 6.0 24.0 53.0 --size 1080x1920
+   node "$env:USERPROFILE\lemo-opuscar\core\render\video.mjs" "$PWD\projects\hermes-agent-swiss" --size 1080x1920 --fps 24 --workers 3
+   ```
+3. **Mux audio + video ke MP4 final:**
+   ```powershell
+   ffmpeg -y -i "projects/hermes-agent-swiss/out/video.mp4" -i "projects/hermes-agent-swiss/out/mix.wav" -c:v copy -c:a aac -b:a 320k -shortest "projects/hermes-agent-swiss/out/final.mp4"
+   ```
+
+---
+
+## Kebijakan `.gitignore` & Keamanan
+- File sensitif (`.env`, `.env.*`, `tiktok_tokens.json`, `*token*.json`) selalu di-ignore; API key hanya dibaca dari *environment variable* saat runtime.
+- File media hasil render dan dependensi berat (`*.mp4`, `*.wav`, `OUTPUT_VIDEO_FINAL/`, `out/`, `voices/`, `stills/`, `node_modules/`, `__pycache__/`, `temp/`) dikecualikan agar repositori tetap ringkas dan cepat di-clone.
